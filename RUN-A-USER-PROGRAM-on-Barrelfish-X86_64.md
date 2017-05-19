@@ -24,7 +24,7 @@ $ ../hake/hake.sh -s .. -a x86_64
 # change the menu.lst (/barrelfish/build/platforms/x86/menu.lst.x86_64)
 add:
     #examples
-    module  /x86_64/sbin/examples/xmpl-hello
+>     module  /x86_64/sbin/examples/xmpl-hello
     module  /x86_64/sbin/examples/xmpl-thread core=0 10
     module  /x86_64/sbin/examples/xmpl-spawn core=0 10 2
     module  /x86_64/sbin/examples/xmpl-span core=0 1
