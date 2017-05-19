@@ -12,15 +12,15 @@ change:
                           "monitor",
                           "ramfsd",
 			  "examples",
-			  "examples/xmpl-hello",
-			  "examples/xmpl-msg",
-			  "examples/xmpl-call-response",
-			  "examples/xmpl-rpc_rpc",
-			  "examples/xmpl-rpc_msg",
-			  "examples/xmpl-span",
-			  "examples/xmpl-spawn",
-			  "examples/xmpl-thc-binding",
-			  "examples/xmpl-thread" ]]
+                          "examples/xmpl-hello",
+                          "examples/xmpl-msg",
+                          "examples/xmpl-call-response",
+                          "examples/xmpl-rpc_rpc",
+                          "examples/xmpl-rpc_msg",
+                          "examples/xmpl-span",
+                          "examples/xmpl-spawn",
+                          "examples/xmpl-thc-binding",
+                          "examples/xmpl-thread" ]]
 
 # rerun hake
 $ ../hake/hake.sh -s .. -a x86_64
@@ -58,7 +58,7 @@ add:
 
     module  /x86_64/sbin/examples/xmpl-call-response core=1 server
 
-    module /x86_64/sbin/examples/xmpl-call-response core=0 client
+    module  /x86_64/sbin/examples/xmpl-call-response core=0 client
 
 # rebuild Barrelfish
 The user programs run automatically
