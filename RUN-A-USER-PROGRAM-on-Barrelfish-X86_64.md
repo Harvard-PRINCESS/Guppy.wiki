@@ -1,5 +1,5 @@
 # change the Hakefile 
-(location: /barrelfish/platforms/Hakefile)
+(location: **/barrelfish/platforms/Hakefile**)
 
 change:
 
@@ -26,7 +26,7 @@ change:
 $ ../hake/hake.sh -s .. -a x86_64
 
 # change the menu.lst 
-(location: /barrelfish/build/platforms/x86/menu.lst.x86_64)
+(location: **/barrelfish/build/platforms/x86/menu.lst.x86_64**)
 
 add:
 
