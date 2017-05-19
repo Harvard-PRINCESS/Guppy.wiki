@@ -24,7 +24,7 @@ $ ../hake/hake.sh -s .. -a x86_64
 # change the menu.lst (/barrelfish/build/platforms/x86/menu.lst.x86_64)
 add:
     #examples
->     module  /x86_64/sbin/examples/xmpl-hello
+`module  /x86_64/sbin/examples/xmpl-hello
     module  /x86_64/sbin/examples/xmpl-thread core=0 10
     module  /x86_64/sbin/examples/xmpl-spawn core=0 10 2
     module  /x86_64/sbin/examples/xmpl-span core=0 1
@@ -37,7 +37,7 @@ add:
     module  /x86_64/sbin/examples/xmpl-rpc_rpc core=1 server
     module  /x86_64/sbin/examples/xmpl-rpc_rpc core=0 client
     module  /x86_64/sbin/examples/xmpl-call-response core=1 server
-    module /x86_64/sbin/examples/xmpl-call-response core=0 client
+    module /x86_64/sbin/examples/xmpl-call-response core=0 client`
 
 # rebuild Barrelfish
 The user program runs automatically
