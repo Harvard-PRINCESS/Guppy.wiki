@@ -2,10 +2,10 @@ Please check:
 
 [http://wiki.barrelfish.org/Getting_Started](http://wiki.barrelfish.org/Getting_Started)
 
-# clone the repo:
+# clone the repo
 git clone git://git.barrelfish.org/git/barrelfish
 
-# create a build directory and enter it:
+# create a build directory and enter it
 cd barrelfish
 
 mkdir build
