@@ -23,6 +23,7 @@ $ ../hake/hake.sh -s .. -a x86_64
 
 # change the menu.lst (/barrelfish/build/platforms/x86/menu.lst.x86_64)
 add:
+
     #examples
 
     module  /x86_64/sbin/examples/xmpl-hello
