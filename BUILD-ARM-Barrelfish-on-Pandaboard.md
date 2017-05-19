@@ -18,13 +18,13 @@ $ sudo apt-get install build-essential bison flex cmake qemu-system-x86 qemu-sys
 $ cabal install bytestring-trie
 
 # create the required makefile:
-../hake/hake.sh -s ../ -a armv7
+$ ../hake/hake.sh -s ../ -a armv7
 
 # build Barrelfish
-make -j5 PandaboardES
+$ make -j5 PandaboardES
 		
 # run Barrelfish on Pandaboard
-sudo picocom -b 115200 /dev/ttyUSB0
+$ sudo picocom -b 115200 /dev/ttyUSB0
 
-sudo make usbboot_panda (in different terminal)
+$ sudo make usbboot_panda (in different terminal)
 
