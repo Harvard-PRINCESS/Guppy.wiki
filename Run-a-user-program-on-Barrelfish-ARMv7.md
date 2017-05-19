@@ -25,16 +25,16 @@ change:
                         "serial_kernel",
                         "angler",
                         "corectrl",
-			"examples",
-			"examples/xmpl-hello",
-			"examples/xmpl-msg",
-			"examples/xmpl-call-response",
-			"examples/xmpl-rpc_rpc",
-			"examples/xmpl-rpc_msg",
-			"examples/xmpl-span",
-			"examples/xmpl-spawn",
-			"examples/xmpl-thc-binding",
-			"examples/xmpl-thread"
+                        "examples",
+                        "examples/xmpl-hello",
+                        "examples/xmpl-msg",
+                        "examples/xmpl-call-response",
+                        "examples/xmpl-rpc_rpc",
+                        "examples/xmpl-rpc_msg",
+                        "examples/xmpl-span",
+                        "examples/xmpl-spawn",
+                        "examples/xmpl-thc-binding",
+                        "examples/xmpl-thread"
                         ] ]
 
 # rerun hake
