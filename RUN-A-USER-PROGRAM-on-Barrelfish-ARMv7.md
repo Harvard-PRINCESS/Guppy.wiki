@@ -11,16 +11,16 @@ change:
                           "mem_serv",
                           "monitor",
                           "ramfsd",
-			  "examples",
-			  "examples/xmpl-hello",
-			  "examples/xmpl-msg",
-			  "examples/xmpl-call-response",
-			  "examples/xmpl-rpc_rpc",
-			  "examples/xmpl-rpc_msg",
-			  "examples/xmpl-span",
-			  "examples/xmpl-spawn",
-			  "examples/xmpl-thc-binding",
-			  "examples/xmpl-thread" ]]
+                          "examples",
+                          "examples/xmpl-hello",
+                          "examples/xmpl-msg",
+                          "examples/xmpl-call-response",
+                          "examples/xmpl-rpc_rpc",
+                          "examples/xmpl-rpc_msg",
+                          "examples/xmpl-span",
+                          "examples/xmpl-spawn",
+                          "examples/xmpl-thc-binding",
+                          "examples/xmpl-thread" ]]
 
 change:
 
@@ -91,4 +91,5 @@ The user programs run automatically
 
 # Run a user program manually
 $ oncore 0 armv7/sbin/examples/xmpl-hello
+
 **NOTE**: no typo allowed in ARMv7
