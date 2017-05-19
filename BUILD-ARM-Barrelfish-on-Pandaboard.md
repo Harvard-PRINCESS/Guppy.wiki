@@ -1,6 +1,6 @@
 Please check:
 
-[http://wiki.barrelfish.org/Getting_Started](http://wiki.barrelfish.org/Getting_Started)
+[http://wiki.barrelfish.org/PandaBoard](http://wiki.barrelfish.org/PandaBoard)
 
 # clone the repo:
 git clone git://git.barrelfish.org/git/barrelfish
