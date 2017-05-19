@@ -2,10 +2,10 @@ Please check:
 
 [http://wiki.barrelfish.org/PandaBoard](http://wiki.barrelfish.org/PandaBoard)
 
-# clone the repo:
+# clone the repo
 git clone git://git.barrelfish.org/git/barrelfish
 
-# create a build directory and enter it:
+# create a build directory and enter it
 cd barrelfish
 
 mkdir build
