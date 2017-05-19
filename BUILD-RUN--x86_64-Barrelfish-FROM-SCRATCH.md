@@ -4,11 +4,13 @@ Please check:
 
 git clone git://git.barrelfish.org/git/barrelfish
 
+
 cd barrelfish
 
 mkdir build
 
 cd build
+
 
 apt-get install gcc-arm-linux-gnueabi
 
