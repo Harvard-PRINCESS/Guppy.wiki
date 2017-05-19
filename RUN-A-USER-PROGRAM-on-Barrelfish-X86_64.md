@@ -11,7 +11,7 @@ change:
                           "mem_serv",
                           "monitor",
                           "ramfsd",
-			  "examples",
+                          "examples",
                           "examples/xmpl-hello",
                           "examples/xmpl-msg",
                           "examples/xmpl-call-response",
