@@ -3,14 +3,14 @@ Please check:
 [http://wiki.barrelfish.org/Getting_Started](http://wiki.barrelfish.org/Getting_Started)
 
 # clone the repo
-git clone git://git.barrelfish.org/git/barrelfish
+$ git clone git://git.barrelfish.org/git/barrelfish
 
 # create a build directory and enter it
-cd barrelfish
+$ cd barrelfish
 
-mkdir build
+$ mkdir build
 
-cd build
+$ cd build
 
 # get a full build environment on Ubuntu
 $ sudo apt-get install build-essential bison flex cmake qemu-system-x86 qemu-system-arm ghc libghc-src-exts-dev libghc-ghc-paths-dev libghc-parsec3-dev libghc-random-dev libghc-ghc-mtl-dev libghc-src-exts-dev libghc-async-dev gcc-arm-linux-gnueabi g++-arm-linux-gnueabi libgmp3-dev cabal-install curl freebsd-glue libelf-freebsd-dev libusb-1.0-0-dev qemu-utils gcc-aarch64-linux-gnu g++-aarch64-linux-gnu
@@ -18,10 +18,10 @@ $ sudo apt-get install build-essential bison flex cmake qemu-system-x86 qemu-sys
 $ cabal install bytestring-trie
 
 # create the required makefile:
-../hake/hake.sh -s ../ -a x86_64
+$ ../hake/hake.sh -s ../ -a x86_64
 
 # build Barrelfish (basic binaries for X86 or full binaries for X86)
-make -j5 X86_64_Basic (OR make X86_64_Full)
+$ make -j5 X86_64_Basic (OR make X86_64_Full)
 		
 # run Barrelfish on QEMU
-make qemu_x86_64
+$ make qemu_x86_64
