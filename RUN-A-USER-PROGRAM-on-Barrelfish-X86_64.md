@@ -1,4 +1,7 @@
-# change the Hakefile (/barrelfish/platforms/Hakefile)
+# change the Hakefile 
+(location: /barrelfish/platforms/Hakefile)
+
+change:
     modules_common = [ "/sbin/" ++ f | f <- [
                           "init",
                           "skb",
@@ -21,7 +24,9 @@
 # rerun hake
 $ ../hake/hake.sh -s .. -a x86_64
 
-# change the menu.lst (/barrelfish/build/platforms/x86/menu.lst.x86_64)
+# change the menu.lst 
+(location: /barrelfish/build/platforms/x86/menu.lst.x86_64)
+
 add:
 
     #examples
