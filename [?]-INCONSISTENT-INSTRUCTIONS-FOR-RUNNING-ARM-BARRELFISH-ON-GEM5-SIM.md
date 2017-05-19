@@ -1,6 +1,6 @@
 [http://wiki.barrelfish.org/Running_on_gem5](http://wiki.barrelfish.org/Running_on_gem5) says to make this edit to <builddir>/hake/Config.hs:
 
-      armv7_platform = "gem5" (change from armv7_platform = "pandaboard")
+    armv7_platform = "gem5" (change from armv7_platform = "pandaboard")
 
 But Config.hs contains no such line.
 
