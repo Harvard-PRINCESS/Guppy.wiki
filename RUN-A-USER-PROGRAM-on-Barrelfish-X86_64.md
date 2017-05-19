@@ -58,4 +58,4 @@ add:
 The user program runs automatically
 
 # Run user program manually
- > oncore 0 x86_64/sbin/examples/xmpl-hello
+  > oncore 0 x86_64/sbin/examples/xmpl-hello
