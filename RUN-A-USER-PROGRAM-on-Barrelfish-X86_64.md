@@ -2,6 +2,7 @@
 (location: /barrelfish/platforms/Hakefile)
 
 change:
+
     modules_common = [ "/sbin/" ++ f | f <- [
                           "init",
                           "skb",
