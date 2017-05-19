@@ -3,27 +3,6 @@
 
 change:
 
-    modules_common = [ "/sbin/" ++ f | f <- [
-                          "init",
-                          "skb",
-                          "spawnd",
-                          "startd",
-                          "mem_serv",
-                          "monitor",
-                          "ramfsd",
-                          "examples",
-                          "examples/xmpl-hello",
-                          "examples/xmpl-msg",
-                          "examples/xmpl-call-response",
-                          "examples/xmpl-rpc_rpc",
-                          "examples/xmpl-rpc_msg",
-                          "examples/xmpl-span",
-                          "examples/xmpl-spawn",
-                          "examples/xmpl-thc-binding",
-                          "examples/xmpl-thread" ]]
-
-change:
-
     pandaModules = [ "/sbin/" ++ f | f <- [
                         "cpu_omap44xx",
                         "init",
@@ -45,8 +24,18 @@ change:
                         "serial_omap44xx",
                         "serial_kernel",
                         "angler",
-                        "corectrl"
-                        ] ] ++ modules_common
+                        "corectrl",
+			"examples",
+			"examples/xmpl-hello",
+			"examples/xmpl-msg",
+			"examples/xmpl-call-response",
+			"examples/xmpl-rpc_rpc",
+			"examples/xmpl-rpc_msg",
+			"examples/xmpl-span",
+			"examples/xmpl-spawn",
+			"examples/xmpl-thc-binding",
+			"examples/xmpl-thread"
+                        ] ]
 
 # rerun hake
 $ ../hake/hake.sh -s .. -a armv7
