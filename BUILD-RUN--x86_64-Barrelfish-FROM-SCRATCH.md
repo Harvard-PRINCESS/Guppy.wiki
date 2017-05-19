@@ -49,3 +49,9 @@ apt-get install libelf-freebsd-dev
 apt-get install libusb-1.0.0-dev
 
 cabal install bytestring-trie
+
+../hake/hake.sh -s ../ -a x86_64
+
+make X86_64_Basic (OR make X86_64_Full)
+		
+make qemu_x86_64
