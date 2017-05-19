@@ -55,7 +55,7 @@ add:
     module /x86_64/sbin/examples/xmpl-call-response core=0 client
 
 # rebuild Barrelfish
-The user program runs automatically
+The user programs run automatically
 
-# Run user program manually
+# Run a user program manually
 $ oncore 0 x86_64/sbin/examples/xmpl-hello
