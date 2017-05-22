@@ -1,3 +1,5 @@
+(courtesy @ericlu)
+
 look at all the tools in the tools directory it will all be written in filet o
 fish because filet o fish actually explicitly EXECUTES the language, the
 semantics are explicit there is an automagic translation to C once you've
