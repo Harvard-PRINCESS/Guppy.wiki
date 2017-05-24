@@ -36,6 +36,7 @@ change:
                           "ramfsd",
                           "examples",
                           "examples/xmpl-hello",
+                          "examples/xmpl-test",
                           "examples/xmpl-msg",
                           "examples/xmpl-call-response",
                           "examples/xmpl-rpc_rpc",
@@ -56,6 +57,8 @@ add:
     #examples
 
     module  /x86_64/sbin/examples/xmpl-hello
+
+    module  /x86_64/sbin/examples/xmpl-test
 
     module  /x86_64/sbin/examples/xmpl-thread core=0 10
 
