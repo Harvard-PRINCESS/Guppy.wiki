@@ -1,5 +1,6 @@
-#create your example folder _test_
+# create your example folder _test_
 (location: **/barrelfish/usr/examples/xmpl-test**)
+
 ## create a file called **Hakefile** containing:
 `--------------------------------------------------------------------------
 -- Copyright (c) 2007-2010, ETH Zurich.
