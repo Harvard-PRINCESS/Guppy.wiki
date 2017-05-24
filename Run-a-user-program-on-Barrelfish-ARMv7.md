@@ -1,3 +1,26 @@
+# create your example folder _test_
+(location: **/barrelfish/usr/examples/xmpl-test**)
+
+### create a file called _Hakefile_ containing:
+    --------------------------------------------------------------------------
+    -- Copyright (c) 2007-2010, ETH Zurich.
+    -- All rights reserved.
+    --
+    -- This file is distributed under the terms in the attached LICENSE file.
+    -- If you do not find this file, copies can be found by writing to:
+    -- ETH Zurich D-INFK, Haldeneggsteig 4, CH-8092 Zurich. Attn: Systems Group.
+    --
+    -- Hakefile for /usr/example/xmpl-test
+    --
+    --------------------------------------------------------------------------
+
+    [ build application { target = "examples/xmpl-test",
+                          cFiles = [ "test.c" ]
+                        }
+    ]
+
+### create your own test file called _test.c_
+
 # change the Hakefile 
 (location: **/barrelfish/platforms/Hakefile**)
 
@@ -27,6 +50,7 @@ change:
                         "corectrl",
                         "examples",
                         "examples/xmpl-hello",
+                        "examples/xmpl-test",
                         "examples/xmpl-msg",
                         "examples/xmpl-call-response",
                         "examples/xmpl-rpc_rpc",
@@ -41,13 +65,15 @@ change:
 $ ../hake/hake.sh -s .. -a armv7
 
 # change the menu.lst 
-(location: **/barrelfish/build/platforms/arm/menu.lst.armv7_omap44xx**)
+(location: **/barrelfish/hake/menu.lst.armv7_omap44xx**)
 
 add:
 
     #examples
 
     module  /armv7/sbin/examples/xmpl-hello
+
+    module  /armv7/sbin/examples/xmpl-test
 
     module  /armv7/sbin/examples/xmpl-thread core=0 10
 
