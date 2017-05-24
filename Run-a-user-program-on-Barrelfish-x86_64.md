@@ -1,3 +1,61 @@
+#create your example folder _test_
+(location: **/barrelfish/usr/examples/xmpl-test**)
+## create a file called **Hakefile** containing:
+`--------------------------------------------------------------------------
+-- Copyright (c) 2007-2010, ETH Zurich.
+-- All rights reserved.
+--
+-- This file is distributed under the terms in the attached LICENSE file.
+-- If you do not find this file, copies can be found by writing to:
+-- ETH Zurich D-INFK, Haldeneggsteig 4, CH-8092 Zurich. Attn: Systems Group.
+--
+-- Hakefile for /usr/example/xmpl-test
+--
+--------------------------------------------------------------------------
+
+[ build application { target = "examples/xmpl-test",
+                      cFiles = [ "test.c" ]
+                    }
+]`
+
+## create a file called menu.lst containing
+`timeout 0
+
+# spawnd is used to control which cpus are booted
+#
+# "spawnd boot" will use the skb and pci to figure out and
+#  boot all cores in the machine
+#
+# "spawnd boot bootapic-x86_64=1-5" will not use the skb and
+# boot the list of cores passed as argument.
+# The APIC id of the cores to boot should be specified.
+# This list may not include the bsp core id.
+
+title	Barrelfish
+root	(nd)
+kernel	/x86_64/sbin/elver loglevel=3
+module	/x86_64/sbin/cpu loglevel=3
+module	/x86_64/sbin/init
+
+# Domains spawned by init
+module	/x86_64/sbin/mem_serv
+module	/x86_64/sbin/monitor
+
+# Special boot time domains spawned by monitor
+module  /x86_64/sbin/ramfsd boot
+module  /x86_64/sbin/skb boot
+modulenounzip /eclipseclp_ramfs.cpio.gz nospawn
+modulenounzip /skb_ramfs.cpio.gz nospawn
+module  /x86_64/sbin/kaluga boot
+module  /x86_64/sbin/acpi boot
+module  /x86_64/sbin/spawnd boot
+#bootapic-x86_64=1-15
+module  /x86_64/sbin/startd boot
+module /x86_64/sbin/routing_setup boot
+
+# General user domains
+module /x86_64/sbin/examples/xmpl-test`
+
 # change the Hakefile 
 (location: **/barrelfish/platforms/Hakefile**)
 
@@ -26,7 +84,7 @@ change:
 $ ../hake/hake.sh -s .. -a x86_64
 
 # change the menu.lst 
-(location: **/barrelfish/build/platforms/x86/menu.lst.x86_64**)
+(location: **/barrelfish/hake/menu.lst.x86_64**)
 
 add:
 
