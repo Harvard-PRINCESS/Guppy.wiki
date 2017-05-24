@@ -1,7 +1,7 @@
 # create your example folder _test_
 (location: **/barrelfish/usr/examples/xmpl-test**)
 
-## create a file called **Hakefile** containing:
+### create a file called **Hakefile** containing:
     --------------------------------------------------------------------------
     -- Copyright (c) 2007-2010, ETH Zurich.
     -- All rights reserved.
@@ -19,7 +19,7 @@
                         }
     ]
 
-## create a file called menu.lst containing
+### create a file called **menu.lst** containing
     timeout 0
     
     # spawnd is used to control which cpus are booted
@@ -56,6 +56,8 @@
     
     # General user domains
     module /x86_64/sbin/examples/xmpl-test
+
+### create your own test file called **test.c**
 
 # change the Hakefile 
 (location: **/barrelfish/platforms/Hakefile**)
