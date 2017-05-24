@@ -102,6 +102,12 @@ add:
     module  /armv7/sbin/examples/xmpl-call-response core=0 client
 
 # rebuild Barrelfish
+$ make -j5 PandaboardES
+
+$ sudo picocom -b 115200 /dev/ttyUSB0
+
+$ sudo make usbboot_panda (in different terminal)
+
 The user programs run automatically
 
 # Run a user program manually
