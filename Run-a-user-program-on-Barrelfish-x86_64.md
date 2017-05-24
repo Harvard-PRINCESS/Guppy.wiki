@@ -122,6 +122,10 @@ add:
     module  /x86_64/sbin/examples/xmpl-call-response core=0 client
 
 # rebuild Barrelfish
+$ make -j5 X86_64_Basic (OR make X86_64_Full)
+
+$ make qemu_x86_64
+
 The user programs run automatically
 
 # Run a user program manually
