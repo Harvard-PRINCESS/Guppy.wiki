@@ -2,6 +2,10 @@ Please check:
 
 [http://wiki.barrelfish.org/PandaBoard](http://wiki.barrelfish.org/PandaBoard)
 
+# Get a copy of an Ubuntu image. We use Ubuntu 64-bit Server 16.04.2
+VMWare gives 1GB of RAM by default, but this may cause QEMU boot problems.
+Increase RAM if you get a warning from QEMU that it cannot allocate guest memory.
+
 # clone the repo
 $ git clone git://git.barrelfish.org/git/barrelfish
 
