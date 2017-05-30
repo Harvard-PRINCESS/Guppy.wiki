@@ -13,3 +13,7 @@ Skype meeting Friday, June 2 at 11:00am EST.
 - code composer/RDF translation tool from targetDB XML to mackerel?
 
 - is there a significant reason that flounder/mackerel aren't implemented in FoF? (or did they just significantly predate FoF)
+
+- which of the tests in /usr/tests (and enumerated in hake/menu.lst.arch are currently expected to be working for {x86_64 (qemu), armv7 (panda)}
+
+- do any of the ARM/KEIL FVP scripts actually work? if not, what is the primary arm emulator? (qemu vemm board emu, gem5 -- which we have had issues with, ??)
