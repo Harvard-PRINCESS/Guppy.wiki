@@ -10,4 +10,6 @@ Skype meeting Friday, June 2 at 11:00am EST.
 
 - architecture agnostic set of regression tests from usr/tests?
 
--
+- code composer/RDF translation tool from targetDB XML to mackerel?
+
+- is there a significant reason that flounder/mackerel aren't implemented in FoF? (or did they just significantly predate FoF)
