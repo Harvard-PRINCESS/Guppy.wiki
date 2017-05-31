@@ -2,21 +2,29 @@ This is where we keep questions for the Barrelfish team at ETH Zurich
 
 Skype meeting Friday, June 2 at 11:00am EST.
 
-- machine dependence of VFS implementation -- what other normally machine independent layers are incompletely implemented?
-
+## DOCUMENTATION
 - documentation for hamlet?
 
 - working documentation for VM design? existing pdf doc clearly predated implementation by quite a bit
 
 - Capability Management Docs seem to present many implementation options but do not clearly specify the working design (again, they might predate the implementation). We found some nice slides on Capabilities in the materials for the Barrelfish Workshop in Barcelona from 2010. Are there any other such resources (visual things like slides to complement the documentation) that are more recent?
 
-- architecture agnostic set of regression tests from usr/tests?
+## TESTS and BENCHMARKS
+- architecture agnostic set of regression tests from usr/tests? We have found one or two that work on x86_64 but not on ARMv7. For example tests/SKB_CAP_STORAGE works on x86_84 but complains about too high an L1 index on ARMv7.
 
-- code composer/RDF translation tool from targetDB XML to mackerel?
+- which of the tests in /usr/tests (and enumerated in hake/menu.lst.arch are currently expected to be working for {x86_64 (qemu), armv7 (panda)}. 
+
+- 3 to 5 of the programs in usr/test and usr/bench don't work because of the same error: *vfs_bench.0 in alloc_mem() ..//lib/net_interfaces/interface_raw.c:102 Allocating memory region frame failed!*. This happens when a program attempts to vfs_mount() NFS ( as in usr/bench/vfs/vfs_bench.c), or if it calls tftp_client_connect() (as in usr/tests/tftpclient/main.c)
+
+## DSLS
 
 - is there a significant reason that flounder/mackerel aren't implemented in FoF? (or did they just significantly predate FoF)
 
-- which of the tests in /usr/tests (and enumerated in hake/menu.lst.arch are currently expected to be working for {x86_64 (qemu), armv7 (panda)}
+## OTHER
+
+- machine dependence of VFS implementation -- what other normally machine independent layers are incompletely implemented?
+
+- code composer/RDF translation tool from targetDB XML to mackerel?
 
 - do any of the ARM/KEIL FVP scripts actually work? if not, what is the primary arm emulator? (qemu vemm board emu, gem5 -- which we have had issues with, ??)
 
