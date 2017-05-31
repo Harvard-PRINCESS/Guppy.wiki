@@ -8,6 +8,8 @@ Skype meeting Friday, June 2 at 11:00am EST.
 
 - working documentation for VM design? existing pdf doc clearly predated implementation by quite a bit
 
+- Capability Management Docs seem to present many implementation options but do not clearly specify the working design (again, they might predate the implementation). We found some nice slides on Capabilities in the materials for the Barrelfish Workshop in Barcelona from 2010. Are there any other such resources (visual things like slides to complement the documentation) that are more recent?
+
 - architecture agnostic set of regression tests from usr/tests?
 
 - code composer/RDF translation tool from targetDB XML to mackerel?
