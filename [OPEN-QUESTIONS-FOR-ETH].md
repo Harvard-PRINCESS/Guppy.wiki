@@ -10,7 +10,9 @@ Skype meeting Friday, June 2 at 11:00am EST.
 - Capability Management Docs seem to present many implementation options but do not clearly specify the working design (again, they might predate the implementation). We found some nice slides on Capabilities in the materials for the Barrelfish Workshop in Barcelona from 2010. Are there any other such resources (visual things like slides to complement the documentation) that are more recent?
 
 ## TESTS and BENCHMARKS
-- architecture agnostic set of regression tests from usr/tests? We have found one or two that work on x86_64 but not on ARMv7. For example tests/SKB_CAP_STORAGE works on x86_84 but complains about too high an L1 index on ARMv7.
+- architecture agnostic set of regression tests from usr/tests? We have found one or two that work on x86_64 but not on ARMv7.
+
+- tests/SKB_CAP_STORAGE works on x86_84 but complains about too high an L1 index on ARMv7.
 
 - which of the tests in /usr/tests (and enumerated in hake/menu.lst.arch are currently expected to be working for {x86_64 (qemu), armv7 (panda)}. 
 
