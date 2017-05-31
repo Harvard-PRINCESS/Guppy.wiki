@@ -14,7 +14,8 @@ Skype meeting Friday, June 2 at 11:00am EST.
 
 - which of the tests in /usr/tests (and enumerated in hake/menu.lst.arch are currently expected to be working for {x86_64 (qemu), armv7 (panda)}. 
 
-- 3 to 5 of the programs in usr/test and usr/bench don't work because of the same error: *vfs_bench.0 in alloc_mem() ..//lib/net_interfaces/interface_raw.c:102 Allocating memory region frame failed!*. This happens when a program attempts to vfs_mount() NFS ( as in usr/bench/vfs/vfs_bench.c), or if it calls tftp_client_connect() (as in usr/tests/tftpclient/main.c)
+- 3 to 5 of the programs in usr/test and usr/bench don't work because of the same error: *vfs_bench.0 in alloc_mem() ..//lib/net_interfaces/interface_raw.c:102 Allocating memory region frame failed!*. This happens when - a program attempts to vfs_mount(NFS), as in usr/bench/vfs/vfs_bench.c
+- if it calls tftp_client_connect(), as in usr/tests/tftpclient/main.c
 
 ## DSLS
 
