@@ -18,6 +18,8 @@ Skype meeting Friday, June 2 at 11:00am EST.
 
 - 3 to 5 of the programs in usr/test and usr/bench don't work because of the same error: *vfs_bench.0 in alloc_mem() ..//lib/net_interfaces/interface_raw.c:102 Allocating memory region frame failed!* This happens when  a program 1) attempts to vfs_mount(NFS), as in usr/bench/vfs/vfs_bench.c or 2) calls tftp_client_connect(), as in usr/tests/tftpclient/main.c
 
+- on both architectures, schedtest complains about potentially NYI functionality having to do with non-root cnode capability references
+
 ## DSLS
 
 - is there a significant reason that flounder/mackerel aren't implemented in FoF? (or did they just significantly predate FoF)
