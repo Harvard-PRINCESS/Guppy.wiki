@@ -27,33 +27,33 @@ Tests that are not able to run in x86_64:
 
 1. module /x86_64/sbin/net-test
 
-`error msg: 
+error msg: 
 
-net-test.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
+		net-test.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
 
-Allocating memory region frame failed!
+		Allocating memory region frame failed!
 
-Aborted`
+		Aborted
 
 2. module /x86_64/sbin/net_openport_test 50 100
 
 error msg: 
 
-net_openport_tes.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
+		net_openport_tes.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
 
-Allocating memory region frame failed!
+		Allocating memory region frame failed!
 
-Aborted
+		Aborted
 
 3. module /x86_64/sbin/tests/tftpclient
 
 error msg:
 
-tftpclient.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
+		tftpclient.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
 
-Allocating memory region frame failed!
+		Allocating memory region frame failed!
 
-Aborted
+		Aborted
 
 - on both x86_64 and ARMv7, test_create_l1l2_cnodes complains about potentially NYI functionality having to do with non-root cnode capability references
 
