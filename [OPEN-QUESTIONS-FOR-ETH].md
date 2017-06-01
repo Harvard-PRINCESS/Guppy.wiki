@@ -3,22 +3,29 @@ This is where we keep questions for the Barrelfish team at ETH Zurich
 Skype meeting Friday, June 2 at 11:00am EST.
 
 ## DOCUMENTATION
-- documentation for hamlet?
+- Is there documentation for hamlet? If not, is there someone we could talk to so we could help develop that documentation?
 
-- working documentation for VM design? existing pdf doc clearly predated implementation by quite a bit
+- Is there complete documentation for the VM design? The existing pdf doc seems to have predated the implementation.
 
-- Capability Management Docs seem to present many implementation options but do not clearly specify the working design (again, they might predate the implementation). We found some nice slides on Capabilities in the materials for the Barrelfish Workshop in Barcelona from 2010. Are there any other such resources (visual things like slides to complement the documentation) that are more recent?
+- The Capability Management Docs seem to present many implementation options but do not clearly specify the working design (they might predate the implementation). We found some nice slides on Capabilities in the materials for the Barrelfish Workshop in Barcelona from 2010. Is this the actual implementation?  If not, are there any other such resources (visual things like slides to complement the documentation) that are more recent?
 
 ## TESTS and BENCHMARKS
-- architecture agnostic set of regression tests from usr/tests? We have found one or two that work on x86_64 but not on ARMv7.
 
-- tests/SKB_CAP_STORAGE works on x86_84 but complains about too high an L1 index on ARMv7.
+We understand that the benchmark suite has common parts and machine specific parts. Here are some assumptions we've made based on poking around (and would like to have confirmed or corrected):
 
-- which of the tests in /usr/tests (and enumerated in hake/menu.lst.arch are currently expected to be working for {x86_64 (qemu), armv7 (panda)}. 
+- common tests should run on all supported platforms
+
+- things currently in the machine specific tests are things that are not universally implemented, but are expected to be some day.
+
+Depending on the response to the assumptions above, here are some behaviors we didn't quite understand:
+
+- tests/SKB_CAP_STORAGE works on x86_84 but complains about too high an L1 index on ARMv7. 
 
 - 3 to 5 of the programs in usr/test and usr/bench don't work because of the same error: *vfs_bench.0 in alloc_mem() ..//lib/net_interfaces/interface_raw.c:102 Allocating memory region frame failed!* This happens when  a program 1) attempts to vfs_mount(NFS), as in usr/bench/vfs/vfs_bench.c or 2) calls tftp_client_connect(), as in usr/tests/tftpclient/main.c
 
-- on both architectures, schedtest complains about potentially NYI functionality having to do with non-root cnode capability references
+- on both x86_64 and ARMv7, schedtest complains about potentially NYI functionality having to do with non-root cnode capability references
+
+Finally, is there the expectation that there will also be machine specific tests that test functionality simply not available on all supported platforms?
 
 ## DSLS
 
