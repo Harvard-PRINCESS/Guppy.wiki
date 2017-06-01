@@ -27,13 +27,13 @@ Tests that are not able to run in x86_64:
 
 1. module /x86_64/sbin/net-test
 
-error msg: 
+`error msg: 
 
 net-test.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
 
 Allocating memory region frame failed!
 
-Aborted
+Aborted`
 
 2. module /x86_64/sbin/net_openport_test 50 100
 
