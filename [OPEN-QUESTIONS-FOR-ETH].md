@@ -39,8 +39,6 @@ Skype meeting Friday, June 2 at 11:00am EST.
 
 - RE: capabilities and synthesizing new machine dependent code. If we were to insert some capability definitions for a new arch they must meet some common higher level interface. What is that interface? The interface depends on some higher-level code that is necessarily still machine dependent (some archs have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to common-across-archs capabilities.
 
-- There is no hamlet documentation, see above
-
 - The capability management doc mentions several implementation choices here and there, for example how to handle double bookkeeping between per-dispatcher and per-core capability tables. Did they go with one choice? Does it vary arch-to-arch? 
 
 - one question: if u can read filet of fish documents, is this stuff
