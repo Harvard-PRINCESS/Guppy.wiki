@@ -21,7 +21,7 @@ Code
 
 - RE: capabilities and synthesizing new machine dependent code. If we were to insert some capability definitions for a new arch they must meet some common higher level interface. What is that interface? The interface depends on some higher-level code that is necessarily still machine dependent (some archs have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to common-across-archs capabilities.
 
-- Does memory object treatment differ across architectures? (does this have to do with the question above)
+- Does memory object treatment differ across architectures? (does this have to do with the question above) -- how is shared memory coordinated across different cores? more generally do deletions and revocations require the monitor to be some kind of aware of what other archs have done with the things?
 
 - There is no hamlet documentation. This point is mentioned already in the Harvard-Princess/Guppy Wiki page on Questions for the ETH Skype meeting
 
