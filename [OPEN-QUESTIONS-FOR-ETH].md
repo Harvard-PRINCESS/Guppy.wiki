@@ -53,11 +53,6 @@ Finally, is there the expectation that there will also be machine specific tests
 
 - The capability management doc mentions several implementation choices, e.g., how to handle double bookkeeping between per-dispatcher and per-core capability tables. Is the implementation of this management architecture-specific?
 
-- one question: if u can read filet of fish documents, is this stuff
-  implemented in hamlet - some of the keywords are they operational? the types
-  are really just header generators, but it seems odd that they would write
-  hamlet in filet of fish if there are no dynamic semantics - ming wonders if
-  there is no updated documentation because hamlet encodes this stuff
-  automatically now so that you don't have to write a bunch of capability
-  handling code                                                                                                                                                                                             
+- Does hamlet just define types (i.e., static semantics) or does it define types and actions (i.e., dynamic semantics)?
+                                                                                                                                                                                         
 
