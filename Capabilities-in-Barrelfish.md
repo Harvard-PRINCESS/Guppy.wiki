@@ -15,7 +15,7 @@ If I'm going to use capabilities for BF, what should I read?
 - [Capability Management Documentation](http://www.barrelfish.org/publications/TN-013-CapabilityManagement.pdf)
 
 Code
-[barrelfish/capabilities/caps.hl](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.hl) is the hamlet file that defines capabilities. Note that some are common across archs, while some are arch-specific.
+- [barrelfish/capabilities/caps.hl](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.hl) is the hamlet file that defines capabilities. Note that some are common across archs, while some are arch-specific.
 
 ### Questions about capabilities
 
