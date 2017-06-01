@@ -110,7 +110,7 @@ $ sudo make usbboot_panda (in different terminal)
 
 The user programs run automatically
 
-# Run a user program manually
+# Run a user program manually (from the Fish shell after startup)
 $ oncore 0 armv7/sbin/examples/xmpl-hello
 
 **NOTE**: no typo allowed in ARMv7
