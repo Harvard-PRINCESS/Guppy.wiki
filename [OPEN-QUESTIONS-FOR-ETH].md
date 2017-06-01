@@ -55,4 +55,8 @@ Finally, is there the expectation that there will also be machine specific tests
 
 - Does hamlet just define types (i.e., static semantics) or does it define types and actions (i.e., dynamic semantics)?
                                                                                                                                                                                          
+## More general questions
 
+We found the deck on how to port Barrelfish from the Barcelona workshop; are there other kinds of "howto" documents available that might not be on the Wiki or Barrelfish website? (We also welcome pointers to any documents that you think are particularly important for new fishermen?)
+
+Our intended plan is to build a minimal Barrelfish kernel that we can begin to experiment with. Do you have any specific advice on what must go into such a system or what we should avoid putting into such a system?
