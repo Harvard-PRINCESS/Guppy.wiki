@@ -1,0 +1,7 @@
+http://www.barrelfish.org/publications/pas_hotos15.pdf
+
+http://www.barrelfish.org/publications/zellweger-decoupling-cores.pdf
+
+http://www.barrelfish.org/publications/barrelfish_asplos11.pdf
+
+http://www.barrelfish.org/publications/barrelfish_sosp09.pdf
