@@ -26,6 +26,7 @@ Depending on the response to the assumptions above, here are some behaviors we d
 Tests that are not able to run in x86_64:
 
 1. module /x86_64/sbin/net-test
+
 error msg: 
 
 net-test.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
