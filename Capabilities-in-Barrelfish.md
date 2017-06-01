@@ -14,6 +14,9 @@ If I'm going to use capabilities for BF, what should I read?
 - Mothy, "[Capabilities in Barrelfish](https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/workshops/pdfs/20160423-cheri-barrelfish.pdf)" PPT
 - [Capability Management Documentation](http://www.barrelfish.org/publications/TN-013-CapabilityManagement.pdf)
 
+Code
+[barrelfish/capabilities/caps.hl](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.hl) is the hamlet file that defines capabilities. Note that some are common across archs, while some are arch-specific.
+
 ### Questions about capabilities
 
 - RE: capabilities and synthesizing new machine dependent code. If we were to insert some capability definitions for a new arch they must meet some common higher level interface. What is that interface? The interface depends on some higher-level code that is necessarily still machine dependent (some archs have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to common-across-archs capabilities.
