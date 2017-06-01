@@ -1,3 +1,8 @@
+todo(apatel) - 
+figure out hamlet
+summary of capabilities
+more questions for eth
+
 ### Things to read
 
 The conceptual stuff about what capabilities are:
