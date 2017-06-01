@@ -1,4 +1,5 @@
 todo(apatel) - 
+- actually read all this stuff
 - figure out hamlet
 - summary of capabilities
 - more questions for eth
