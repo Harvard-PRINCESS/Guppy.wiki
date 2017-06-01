@@ -93,5 +93,5 @@ $ make qemu_x86_64
 
 The user programs run automatically
 
-# Run a user program manually
-$ oncore 0 x86_64/sbin/examples/xmpl-hello (from the Fish shell after startup)
+# Run a user program manually (from the Fish shell after startup)
+$ oncore 0 x86_64/sbin/examples/xmpl-hello 
