@@ -29,29 +29,34 @@ Finally, is there the expectation that there will also be machine specific tests
 
 ## DSLS
 
-- is there a significant reason that flounder/mackerel aren't implemented in FoF? (or did they just significantly predate FoF)
+- Is there a significant reason that flounder/mackerel aren't implemented in FoF? (or did they just significantly predate FoF)
 
 ## OTHER
 
-- machine dependence of VFS implementation -- what other normally machine independent layers are incompletely implemented?
+- It seems that some file systems are implemented as user level servers and others are compiled into the Monitor. How does one decide which file system belongs in which category?
 
-- code composer/RDF translation tool from targetDB XML to mackerel?
+- What is the tool that translates XML files from vendors into mackerel files?
 
-- do any of the ARM/KEIL FVP scripts actually work? if not, what is the primary arm emulator? (qemu vemm board emu, gem5 -- which we have had issues with, ??)
+- We have not experimented with ARM's FVP; before investing the time, we wanted to check if it is expected that the ARM (Fixed Virtual Platforms) FVP scripts work; is that the case? If not, what (if any) arm emulator have you used? (qemu vemm board emu, gem5, other)?
 
-- quick summary of what is arch specific about lua interpreter? (is it the loader?)
+- What is arch specific about the lua interpreter? (is it the loader?)
 
 ## CAPABILITIES
 
+- Is there a list of capabilities that are not specific to the architecture, but that every architecture must support?
 
-- RE: capabilities and synthesizing new machine dependent code. If we were to insert some capability definitions for a new arch they must meet some common higher level interface. What is that interface? The interface depends on some higher-level code that is necessarily still machine dependent (some archs have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to common-across-archs capabilities.
+- It appears that every architecture also has its own set of capabilities -- is there a list of all those that an architecture must support.
 
-- The capability management doc mentions several implementation choices here and there, for example how to handle double bookkeeping between per-dispatcher and per-core capability tables. Did they go with one choice? Does it vary arch-to-arch? 
+- It appears that there are also capabilities that an architecture may support -- is it true that this list is unbounded (i.e., you can always define a new capability for a new architecture)?
+
+- If we were to insert some capability definitions for a new architecture, it seems that they must meet some common higher level interface. What is that interface (or where do we find it)? The interface depends on some higher-level code that is necessarily still machine dependent (some architectures have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to machine-independent capabilities.
+
+- The capability management doc mentions several implementation choices, e.g., how to handle double bookkeeping between per-dispatcher and per-core capability tables. Is the implementation of this management architecture-specific?
 
 - one question: if u can read filet of fish documents, is this stuff
-  implemented in hamlet - some of the kerywords are they operational? the types
+  implemented in hamlet - some of the keywords are they operational? the types
   are really just header generators, but it seems odd that they would write
-  hamlet in filet of fish if there are no dynamic sematnics - ming wonders if
+  hamlet in filet of fish if there are no dynamic semantics - ming wonders if
   there is no updated documentation because hamlet encodes this stuff
   automatically now so that you don't have to write a bunch of capability
   handling code                                                                                                                                                                                             
