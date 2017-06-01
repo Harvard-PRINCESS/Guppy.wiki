@@ -23,7 +23,38 @@ Depending on the response to the assumptions above, here are some behaviors we d
 
 - 3 to 5 of the programs in usr/test and usr/bench don't work because of the same error: *vfs_bench.0 in alloc_mem() ..//lib/net_interfaces/interface_raw.c:102 Allocating memory region frame failed!* This happens when  a program 1) attempts to vfs_mount(NFS), as in usr/bench/vfs/vfs_bench.c or 2) calls tftp_client_connect(), as in usr/tests/tftpclient/main.c
 
-- on both x86_64 and ARMv7, schedtest complains about potentially NYI functionality having to do with non-root cnode capability references
+Tests that are not able to run in x86_64:
+
+1. module /x86_64/sbin/net-test
+error msg: 
+
+net-test.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
+
+Allocating memory region frame failed!
+
+Aborted
+
+2. module /x86_64/sbin/net_openport_test 50 100
+
+error msg: 
+
+net_openport_tes.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
+
+Allocating memory region frame failed!
+
+Aborted
+
+3. module /x86_64/sbin/tests/tftpclient
+
+error msg:
+
+tftpclient.0 in alloc_mem() ../lib/net_interfaces/interface_raw.c:102
+
+Allocating memory region frame failed!
+
+Aborted
+
+- on both x86_64 and ARMv7, test_create_l1l2_cnodes complains about potentially NYI functionality having to do with non-root cnode capability references
 
 Finally, is there the expectation that there will also be machine specific tests that test functionality simply not available on all supported platforms?
 
