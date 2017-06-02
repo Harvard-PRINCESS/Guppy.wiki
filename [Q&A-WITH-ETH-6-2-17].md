@@ -140,4 +140,4 @@ We found the deck on how to port Barrelfish from the Barcelona workshop; are the
 
 Our intended plan is to build a minimal Barrelfish kernel that we can begin to experiment with. Do you have any specific advice on what must go into such a system or what we should avoid putting into such a system?
 
-> Answer: Order of porting difficulty. First, different board. Next, different SoC. Then, different version of processor. Then, different arch.
+> Answer: Order of porting difficulty. First, different board. Next, different SoC. Then, different version of processor. Then, different arch. This is not a hard and fast ordering. Porting to a "simple" arch such as AVR8 or RISCV32i might be easier than a very complex new SoC. Depends on complexity of target and similarity to existing targets.
