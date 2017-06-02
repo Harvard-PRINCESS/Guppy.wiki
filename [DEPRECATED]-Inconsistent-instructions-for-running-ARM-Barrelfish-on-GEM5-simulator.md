@@ -1,5 +1,7 @@
 ALTERNATIVES TO GEM5: ARM DS-5 A9 FVP (fixed virtual platform). qemu versatile express dev board emulation (VEMM...). 
 
+FEEDBACK FROM MOTHY: "we like arm FVPs"
+
 [http://wiki.barrelfish.org/Running_on_gem5](http://wiki.barrelfish.org/Running_on_gem5) says to make this edit to <builddir>/hake/Config.hs:
 
     armv7_platform = "gem5" (change from armv7_platform = "pandaboard")
