@@ -103,17 +103,21 @@ Finally, is there the expectation that there will also be machine specific tests
 ## CAPABILITIES
 
 - Is there a list of capabilities that are not specific to the architecture, but that every architecture must support?
-> placeholder
+
+> All caps can be used on all archs? Possible: build an ARM paagetable to be passed to an ARM core from x86.
+
 
 - It appears that every architecture also has its own set of capabilities -- is there a list of all those that an architecture must support.
-> placeholder
+
+> See above answer
 
 - It appears that there are also capabilities that an architecture may support -- is it true that this list is unbounded (i.e., you can always define a new capability for a new architecture)?
-> placeholder
+
+> Was this answered?
 
 - If we were to insert some capability definitions for a new architecture, it seems that they must meet some common higher level interface. What is that interface (or where do we find it)? The interface depends on some higher-level code that is necessarily still machine dependent (some architectures have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to machine-independent capabilities.
 
-> placeholder
+> All phys mem referred to by caps. A cap type indicates how mem should be treated/viewed. Some caps refer to DRAM, some refer to devices. These get turned into kernel data structures. a RAM cap only refers to RAM, but can't do anything with it. Once you retype it to Frame, it can be mapped. But usually you retype to some kernel data structure. If there is a boundary between caps that described hardware properties of memory, and caps that describe RAM, it is there.
 
 - The capability management doc mentions several implementation choices, e.g., how to handle double bookkeeping between per-dispatcher and per-core capability tables. Is the implementation of this management architecture-specific?
 
