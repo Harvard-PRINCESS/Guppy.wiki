@@ -11,8 +11,7 @@ A *capability* is a permissions token that grants the possessor to access a data
 >  The good news is that the capability system makes it straightforward
 >  to virtualize the namespace of the process, and Barrelfish's
 >  RBED-based per-core scheduler provides good performance isolation.
-
-- [Mothy](https://lists.inf.ethz.ch/pipermail/barrelfish-users/2015-August/001396.html)
+[Mothy](https://lists.inf.ethz.ch/pipermail/barrelfish-users/2015-August/001396.html)
 
 
 ### Things to read
