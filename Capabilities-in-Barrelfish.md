@@ -49,3 +49,16 @@ Code
 - when you're writing user programs and what is kernel functionality
 - also read communication one, talks about flounder
 - also read barrelfish, a practical guide     
+
+### Answers
+
+From http://www.barrelfish.org/publications/gerber-master-vm.pdf
+
+"The solution we have come up with is to store the physical address of the first page
+table entry of the mapping in the capability as well as the number of pages belonging to
+the mapping and the offset in the physical range identified by the capability. However,
+storing three more 64 bit values in the capabilities means that we have to increase the
+capability size to 128 bytes. On the other hand, we only need one capability per mapping
+and thus the overhead of storing 128 byte sized capabilities is much smaller than for
+shadow page tables. The reason why the mapping state has to be inside the capabilities
+themselves is because capabilities are the only place in-kernel where state can be stored."
