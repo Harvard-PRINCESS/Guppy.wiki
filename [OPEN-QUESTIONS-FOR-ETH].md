@@ -90,14 +90,15 @@ Finally, is there the expectation that there will also be machine specific tests
 
 - What is the tool that translates XML files from vendors into mackerel files?
 
-> It was just a 1-off thing. They manually add annotations.
+> Under no circumstances should you trust those files. It was just a 1-off thing. They manually add annotations.
 
 - We have not experimented with ARM's FVP; before investing the time, we wanted to check if it is expected that the ARM (Fixed Virtual Platforms) FVP scripts work; is that the case? If not, what (if any) arm emulator have you used? (qemu vemm board emu, gem5, other)?
 
-> They will send us a list of hardware/emulators/etc...
+> They recommend ARM Fixed Virtual Platforms. Make debugging easy. They are accurate. Tests run automatically on those things. They like ARM FVP more thean QEMU. They used "Jump 5"(?) in the past.
 
 - What is arch specific about the lua interpreter? (is it the loader?)
-> placeholder
+
+> Lua interpreter may have been a mistake. Nothing uses it except the Lua tests.
 
 ## CAPABILITIES
 
