@@ -2,15 +2,20 @@ This is where we keep questions for the Barrelfish team at ETH Zurich
 
 Skype meeting Friday, June 2 at 11:00am EST.
 
+General advice they just gave: Do not trust any existing docs about capabilities
+
 ## DOCUMENTATION
 - Is there documentation for hamlet? If not, is there someone we could talk to so we could help develop that documentation?
-> placeholder
 
-- Is there complete documentation for the VM design? The existing pdf doc seems to have predated the implementation.
-> placeholder
+> ANSWER: There is no documentation for hamlet. Concrete layout of caps in memory. How can you retype? We are welcome to develop docs. 
+
+- Is there complete documentation for the Virtual Memory design? The existing pdf doc seems to have predated the implementation.
+
+> ANSWER: Very closely tied to capability system. They can send us the latest rejected virtual memory management paper.
 
 - The Capability Management Docs seem to present many implementation options but do not clearly specify the working design (they might predate the implementation). We found some nice slides on Capabilities in the materials for the Barrelfish Workshop in Barcelona from 2010. Is this the actual implementation?  If not, are there any other such resources (visual things like slides to complement the documentation) that are more recent?
-> placeholder
+
+> ANSWER: As above, cap docs on their way
 
 ## TESTS and BENCHMARKS
 
@@ -97,14 +102,17 @@ Finally, is there the expectation that there will also be machine specific tests
 > placeholder
 
 - If we were to insert some capability definitions for a new architecture, it seems that they must meet some common higher level interface. What is that interface (or where do we find it)? The interface depends on some higher-level code that is necessarily still machine dependent (some architectures have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to machine-independent capabilities.
+
 > placeholder
 
 - The capability management doc mentions several implementation choices, e.g., how to handle double bookkeeping between per-dispatcher and per-core capability tables. Is the implementation of this management architecture-specific?
-> placeholder
+
+> ANSWER: As above, do not trust any cap docs.
 
 - Does hamlet just define types (i.e., static semantics) or does it define types and actions (i.e., dynamic semantics)?
-> placeholder
-                                                                                                                                                                                         
+
+> ANSWER: just static, not dynamic
+                                                                                                                             
 ## More general questions
 
 We found the deck on how to port Barrelfish from the Barcelona workshop; are there other kinds of "howto" documents available that might not be on the Wiki or Barrelfish website? (We also welcome pointers to any documents that you think are particularly important for new fishermen?)
