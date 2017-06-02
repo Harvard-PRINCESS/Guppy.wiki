@@ -2,6 +2,8 @@ This is where we keep questions for the Barrelfish team at ETH Zurich
 
 Skype meeting Friday, June 2 at 11:00am EST.
 
+> We want their list of hardware setup.
+
 > General advice they just gave: Do not trust any existing docs about capabilities
 
 ## DOCUMENTATION
@@ -19,7 +21,7 @@ Skype meeting Friday, June 2 at 11:00am EST.
 
 ## TESTS and BENCHMARKS
 
-> General note: There are tests in the tree that haven't run in 5 years or more. The regular tests are a subset of the usr/tests
+> General note: There are tests in the tree that haven't run in 5 years or more. The regular tests are a subset of the usr/tests. They run some regular tests every night.
 
 We understand that the test/benchmark suite has common parts and machine specific parts. Here are some assumptions we've made based on poking around (and would like to have confirmed or corrected):
 
@@ -84,7 +86,7 @@ Finally, is there the expectation that there will also be machine specific tests
 
 - It seems that some file systems are implemented as user level servers and others are compiled into the Monitor. How does one decide which file system belongs in which category?
 
-> placeholder
+> NFS client is compiled in and called directly from VFS, and sends messages to the network stack. The FAT filesystem makes a direct call, which was a student hack.
 
 - What is the tool that translates XML files from vendors into mackerel files?
 > placeholder
