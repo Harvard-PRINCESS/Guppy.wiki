@@ -4,24 +4,31 @@ Skype meeting Friday, June 2 at 11:00am EST.
 
 ## DOCUMENTATION
 - Is there documentation for hamlet? If not, is there someone we could talk to so we could help develop that documentation?
+> placeholder
 
 - Is there complete documentation for the VM design? The existing pdf doc seems to have predated the implementation.
+> placeholder
 
 - The Capability Management Docs seem to present many implementation options but do not clearly specify the working design (they might predate the implementation). We found some nice slides on Capabilities in the materials for the Barrelfish Workshop in Barcelona from 2010. Is this the actual implementation?  If not, are there any other such resources (visual things like slides to complement the documentation) that are more recent?
+> placeholder
 
 ## TESTS and BENCHMARKS
 
 We understand that the benchmark suite has common parts and machine specific parts. Here are some assumptions we've made based on poking around (and would like to have confirmed or corrected):
 
 - common tests should run on all supported platforms
+> placeholder
 
 - things currently in the machine specific tests are things that are not universally implemented, but are expected to be some day.
+> placeholder
 
 Depending on the response to the assumptions above, here are some behaviors we didn't quite understand:
 
 - tests/SKB_CAP_STORAGE works on x86_84 but complains about too high an L1 index on ARMv7. 
+> placeholder
 
 - 3 to 5 of the programs in usr/test and usr/bench don't work because of the same error: *vfs_bench.0 in alloc_mem() ..//lib/net_interfaces/interface_raw.c:102 Allocating memory region frame failed!* This happens when  a program 1) attempts to vfs_mount(NFS), as in usr/bench/vfs/vfs_bench.c or 2) calls tftp_client_connect(), as in usr/tests/tftpclient/main.c
+> placeholder
 
 Tests that are not able to run in x86_64:
 
