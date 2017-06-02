@@ -2,7 +2,7 @@ This is where we keep questions for the Barrelfish team at ETH Zurich
 
 Skype meeting Friday, June 2 at 11:00am EST.
 
-General advice they just gave: Do not trust any existing docs about capabilities
+> General advice they just gave: Do not trust any existing docs about capabilities
 
 ## DOCUMENTATION
 - Is there documentation for hamlet? If not, is there someone we could talk to so we could help develop that documentation?
@@ -19,7 +19,9 @@ General advice they just gave: Do not trust any existing docs about capabilities
 
 ## TESTS and BENCHMARKS
 
-We understand that the benchmark suite has common parts and machine specific parts. Here are some assumptions we've made based on poking around (and would like to have confirmed or corrected):
+> General note: There are tests in the tree that haven't run in 5 years or more. The regular tests are a subset of the usr/tests
+
+We understand that the test/benchmark suite has common parts and machine specific parts. Here are some assumptions we've made based on poking around (and would like to have confirmed or corrected):
 
 - common tests should run on all supported platforms
 > placeholder
