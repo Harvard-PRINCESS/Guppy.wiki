@@ -130,7 +130,7 @@ Finally, is there the expectation that there will also be machine specific tests
 
 - Does hamlet just define types (i.e., static semantics) or does it define types and actions (i.e., dynamic semantics)?
 
-> ANSWER: just static, not dynamic
+> ANSWER: just static, not dynamic. simple retyping constraints (in the definition of type A, i can specify the set of all types S that caps of type A can only be retyped into caps of type b in B. however, in system execution, a cap of type A can only be retyped into type b if it meets additional constraints expressed as code within the implementation of a monitor).
                                                                                                                              
 ## More general questions
 
