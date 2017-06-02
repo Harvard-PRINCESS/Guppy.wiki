@@ -116,7 +116,7 @@ Finally, is there the expectation that there will also be machine specific tests
 
 - It appears that there are also capabilities that an architecture may support -- is it true that this list is unbounded (i.e., you can always define a new capability for a new architecture)?
 
-> Was this answered?
+> Skipped, but I think the answer is yes pursuant to above
 
 - If we were to insert some capability definitions for a new architecture, it seems that they must meet some common higher level interface. What is that interface (or where do we find it)? The interface depends on some higher-level code that is necessarily still machine dependent (some architectures have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to machine-independent capabilities.
 
