@@ -1,4 +1,4 @@
-This is where we keep questions for the Barrelfish team at ETH Zurich
+Minutes from q&a session with Mothy, Simon Gerber, Reto Achermann and [name forgotten, but not gerd].
 
 Skype meeting Friday, June 2 at 11:00am EST.
 
