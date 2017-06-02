@@ -11,6 +11,8 @@ Skype meeting Friday, June 2 at 11:00am EST.
 
 > ANSWER: There is no documentation for hamlet. Concrete layout of caps in memory. How can you retype? We are welcome to develop docs. 
 
+> NOTE: All capability retyping is dynamic and involves destructing and constructing old and new capabilities resp. Retyping constraints are expressed as retyping code within monitor implementations.
+
 - Is there complete documentation for the Virtual Memory design? The existing pdf doc seems to have predated the implementation.
 
 > ANSWER: Very closely tied to capability system. They can send us the latest rejected virtual memory management paper.
