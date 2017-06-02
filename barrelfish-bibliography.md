@@ -5,3 +5,5 @@ http://www.barrelfish.org/publications/zellweger-decoupling-cores.pdf
 http://www.barrelfish.org/publications/barrelfish_asplos11.pdf
 
 http://www.barrelfish.org/publications/barrelfish_sosp09.pdf
+
+http://www.barrelfish.org/publications/gerber-master-vm.pdf
