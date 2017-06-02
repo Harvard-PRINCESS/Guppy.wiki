@@ -1,13 +1,24 @@
-todo(apatel) - 
-- actually read all this stuff
-- figure out hamlet
-- summary of capabilities
-- more questions for eth
+A *capability* is a permissions token that grants the possessor to access a data object. In Barrelfish, all memory-based resources are referred by capabilities.
+
+> The Barrelfish memory system is based on exposing both physical
+> resources and virtual memory mappings directly to application
+> runtimes, rather than hiding them behind a kernel abstraction like
+> Linux does.  This is a rather different tradeoff - to migrate a domain
+> you would need to rebuild the page table mappings yourself, and this
+>  would involve a certain amount of capability (pointer) swizzling at
+>  the far end.
+> 
+>  The good news is that the capability system makes it straightforward
+>  to virtualize the namespace of the process, and Barrelfish's
+>  RBED-based per-core scheduler provides good performance isolation.
+
+- [Mothy](https://lists.inf.ethz.ch/pipermail/barrelfish-users/2015-August/001396.html)
+
 
 ### Things to read
 
-The conceptual stuff about what capabilities are:
 - Levy, *[Capability-Based Computer Systems](http://homes.cs.washington.edu/~levy/capabook/)*, particularly [Chapter 1](http://homes.cs.washington.edu/~levy/capabook/Chapter1.pdf) about capabilities conceptually.
+- [The sel4 capability system](https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/workshops/pdfs/20160423-sel4-capabilities.pdf)
 
 If I'm going to use capabilities for BF, what should I read?
 - Mothy, "[Re: Capabilities in Barrelfish](https://lists.inf.ethz.ch/pipermail/barrelfish-users/2015-August/001396.html)"
