@@ -105,13 +105,9 @@ Finally, is there the expectation that there will also be machine specific tests
 
 ## CAPABILITIES
 
-- Is there a list of capabilities that are not specific to the architecture, but that every architecture must support?
+- Is there a list of capabilities that are not specific to the architecture, but that every architecture must support? We know that there is no Hamlet docs, but: is there some minimum set of caps that must be defined for an arch?
 
-> Possible: build an ARM pagetable to be passed to an ARM core from x86.
-
-- We know that there is no Hamlet docs, but: is there some minimum set of caps that must be defined for an arch?
-
-> Pagetables are the only arch specific caps, that and x86's __did they say something about IO_?___. Except them, all are implemented generically. I can only stick an entry in the PLM4 if it is of type page dir. So different levels of pagetable cap types are to help with correctness assertions.
+> Possible: build an ARM pagetable to be passed to an ARM core from x86. Pagetables are the only arch specific caps, that and x86's __did they say something about IO_?___. Except them, all are implemented generically. Different levels of pagetable cap types within one arch exist to help with correctness assertions. We think the clear answer here is: **every cap is usable by every arch, but some caps are ABOUT some archs**
 
 
 - It appears that every architecture also has its own set of capabilities -- is there a list of all those that an architecture must support.
