@@ -26,19 +26,22 @@ Skype meeting Friday, June 2 at 11:00am EST.
 We understand that the test/benchmark suite has common parts and machine specific parts. Here are some assumptions we've made based on poking around (and would like to have confirmed or corrected):
 
 - common tests should run on all supported platforms
-> placeholder
+
+> Answer: will wait on their test list
 
 - things currently in the machine specific tests are things that are not universally implemented, but are expected to be some day.
 
-> placeholder
+> Answer: will wait on their test list
 
 Depending on the response to the assumptions above, here are some behaviors we didn't quite understand:
 
 - tests/SKB_CAP_STORAGE works on x86_84 but complains about too high an L1 index on ARMv7. 
-> placeholder
+
+> This is in their issue tracker
 
 - 3 to 5 of the programs in usr/test and usr/bench don't work because of the same error: *vfs_bench.0 in alloc_mem() ..//lib/net_interfaces/interface_raw.c:102 Allocating memory region frame failed!* This happens when  a program 1) attempts to vfs_mount(NFS), as in usr/bench/vfs/vfs_bench.c or 2) calls tftp_client_connect(), as in usr/tests/tftpclient/main.c
-> placeholder
+
+> Answer: We are waiting for their list of working tests
 
 Tests that are not able to run in x86_64:
 
@@ -80,31 +83,35 @@ Finally, is there the expectation that there will also be machine specific tests
 
 - Is there a significant reason that flounder/mackerel aren't implemented in FoF? (or did they just significantly predate FoF)
 
-> They did predate FoF. They could be rewritten in FoF. FoF makes unreadable C so maybe it is not a good idea. Except for Ming.
+> Answer: They did predate FoF. They could be rewritten in FoF. FoF makes unreadable C so maybe it is not a good idea. Except for Ming.
 
 ## OTHER
 
 - It seems that some file systems are implemented as user level servers and others are compiled into the Monitor. How does one decide which file system belongs in which category?
 
-> NFS client is compiled in and called directly from VFS, and sends messages to the network stack. The FAT filesystem makes a direct call, which was a student hack.
+> Answer: NFS client is compiled in and called directly from VFS, and sends messages to the network stack. The FAT filesystem makes a direct call, which was a student hack.
 
 - What is the tool that translates XML files from vendors into mackerel files?
 
-> Under no circumstances should you trust those files. It was just a 1-off thing. They manually add annotations.
+> Answer: Under no circumstances should you trust those files. It was just a 1-off thing. They manually add annotations.
 
 - We have not experimented with ARM's FVP; before investing the time, we wanted to check if it is expected that the ARM (Fixed Virtual Platforms) FVP scripts work; is that the case? If not, what (if any) arm emulator have you used? (qemu vemm board emu, gem5, other)?
 
-> They recommend ARM Fixed Virtual Platforms. Make debugging easy. They are accurate. Tests run automatically on those things. They like ARM FVP more thean QEMU. They used "Jump 5"(?) in the past.
+> Answer: They recommend ARM Fixed Virtual Platforms. Make debugging easy. They are accurate. Tests run automatically on those things. They like ARM FVP more thean QEMU. They used "Jump 5"(?) in the past.
 
 - What is arch specific about the lua interpreter? (is it the loader?)
 
-> Lua interpreter may have been a mistake. Nothing uses it except the Lua tests.
+> Answer: Lua interpreter may have been a mistake. Nothing uses it except the Lua tests.
 
 ## CAPABILITIES
 
 - Is there a list of capabilities that are not specific to the architecture, but that every architecture must support?
 
-> All caps can be used on all archs? Possible: build an ARM paagetable to be passed to an ARM core from x86.
+> Possible: build an ARM pagetable to be passed to an ARM core from x86.
+
+- We know that there is no Hamlet docs, but: is there some minimum set of caps that must be defined for an arch?
+
+> Pagetables are the only arch specific caps, that and x86's __did they say something about IO_?___. Except them, all are implemented generically. I can only stick an entry in the PLM4 if it is of type page dir. So different levels of pagetable cap types are to help with correctness assertions.
 
 
 - It appears that every architecture also has its own set of capabilities -- is there a list of all those that an architecture must support.
@@ -119,7 +126,7 @@ Finally, is there the expectation that there will also be machine specific tests
 
 > Answer: All phys mem referred to by caps. A cap type indicates how mem should be treated/viewed. Some caps refer to DRAM, some refer to devices. These get turned into kernel data structures. a RAM cap only refers to RAM, but can't do anything with it. Once you retype it to Frame, it can be mapped. But usually you retype to some kernel data structure. If there is a boundary between caps that described hardware properties of memory, and caps that describe RAM, it is there.
 
-- We know that there is no Hamlet docs, but: is there some minimum set of caps that must be defined for an arch.
+
 
 - The capability management doc mentions several implementation choices, e.g., how to handle double bookkeeping between per-dispatcher and per-core capability tables. Is the implementation of this management architecture-specific?
 
@@ -132,7 +139,9 @@ Finally, is there the expectation that there will also be machine specific tests
 ## More general questions
 
 We found the deck on how to port Barrelfish from the Barcelona workshop; are there other kinds of "howto" documents available that might not be on the Wiki or Barrelfish website? (We also welcome pointers to any documents that you think are particularly important for new fishermen?)
-> placeholder
+
+> Answer:No mention of one.
 
 Our intended plan is to build a minimal Barrelfish kernel that we can begin to experiment with. Do you have any specific advice on what must go into such a system or what we should avoid putting into such a system?
-> placeholder
+
+> Answer:
