@@ -117,7 +117,9 @@ Finally, is there the expectation that there will also be machine specific tests
 
 - If we were to insert some capability definitions for a new architecture, it seems that they must meet some common higher level interface. What is that interface (or where do we find it)? The interface depends on some higher-level code that is necessarily still machine dependent (some architectures have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to machine-independent capabilities.
 
-> All phys mem referred to by caps. A cap type indicates how mem should be treated/viewed. Some caps refer to DRAM, some refer to devices. These get turned into kernel data structures. a RAM cap only refers to RAM, but can't do anything with it. Once you retype it to Frame, it can be mapped. But usually you retype to some kernel data structure. If there is a boundary between caps that described hardware properties of memory, and caps that describe RAM, it is there.
+> Answer: All phys mem referred to by caps. A cap type indicates how mem should be treated/viewed. Some caps refer to DRAM, some refer to devices. These get turned into kernel data structures. a RAM cap only refers to RAM, but can't do anything with it. Once you retype it to Frame, it can be mapped. But usually you retype to some kernel data structure. If there is a boundary between caps that described hardware properties of memory, and caps that describe RAM, it is there.
+
+- We know that there is no Hamlet docs, but: is there some minimum set of caps that must be defined for an arch.
 
 - The capability management doc mentions several implementation choices, e.g., how to handle double bookkeeping between per-dispatcher and per-core capability tables. Is the implementation of this management architecture-specific?
 
