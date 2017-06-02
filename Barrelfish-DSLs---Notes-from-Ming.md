@@ -99,3 +99,9 @@ compiler. To make the implementing the comparison function easier, we also added
 functions that return the address and size of a capability to Hamlet."
 
 the address operator must be dynamic, as physical addresses won't be resolvable until runtime. the size operator should be statically computable, but one can imagine situations where they might not be. i have observed these operators in use in caps.hls. most importantly, these operators are _declarative_ and functional. even if we have to resolve an address at runtime, the corresponding capability field is a const.
+
+it would be nice if cap layout could be specified by hamlet
+
+from http://wiki.barrelfish.org/BarcelonaWorkshop2010?action=AttachFile&do=view&target=porting.pdf
+
+> [kernel] engineer and compiler [engineer] must agree on record layout (and calling convention, as an aside..)
