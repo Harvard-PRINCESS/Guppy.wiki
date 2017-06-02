@@ -86,3 +86,16 @@ whatever fxnality in mackerel...
 
 
 mackerel in libraries in user-level libraries ... a diagram
+
+
+### HAMLET
+
+from http://www.barrelfish.org/publications/gerber-master-vm.pdf
+
+> "Having defined that ordering, we need to implement a comparison function that actually
+uses the ordering. As Barrelfish has a domain specific language (DSL) for its capability
+types (Hamlet), implementing the comparison function meant modifying Hamlet’s DSL
+compiler. To make the implementing the comparison function easier, we also added
+functions that return the address and size of a capability to Hamlet."
+
+the address operator must be dynamic, as physical addresses won't be resolvable until runtime. the size operator should be statically computable, but one can imagine situations where they might not be. i have observed these operators in use in caps.hls. most importantly, these operators are _declarative_ and functional. even if we have to resolve an address at runtime, the corresponding capability field is a const.
