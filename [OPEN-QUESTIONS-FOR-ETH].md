@@ -27,6 +27,7 @@ We understand that the test/benchmark suite has common parts and machine specifi
 > placeholder
 
 - things currently in the machine specific tests are things that are not universally implemented, but are expected to be some day.
+
 > placeholder
 
 Depending on the response to the assumptions above, here are some behaviors we didn't quite understand:
@@ -76,11 +77,13 @@ Finally, is there the expectation that there will also be machine specific tests
 ## DSLS
 
 - Is there a significant reason that flounder/mackerel aren't implemented in FoF? (or did they just significantly predate FoF)
-> placeholder
+
+> They did predate FoF. They could be rewritten in FoF. FoF makes unreadable C so maybe it is not a good idea. Except for Ming.
 
 ## OTHER
 
 - It seems that some file systems are implemented as user level servers and others are compiled into the Monitor. How does one decide which file system belongs in which category?
+
 > placeholder
 
 - What is the tool that translates XML files from vendors into mackerel files?
