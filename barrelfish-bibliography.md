@@ -7,3 +7,5 @@ http://www.barrelfish.org/publications/barrelfish_asplos11.pdf
 http://www.barrelfish.org/publications/barrelfish_sosp09.pdf
 
 http://www.barrelfish.org/publications/gerber-master-vm.pdf
+
+http://www.barrelfish.org/publications/hitz-bachelor-multicore-arm.pdf
