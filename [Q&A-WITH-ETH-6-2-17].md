@@ -97,7 +97,7 @@ Finally, is there the expectation that there will also be machine specific tests
 
 - We have not experimented with ARM's FVP; before investing the time, we wanted to check if it is expected that the ARM (Fixed Virtual Platforms) FVP scripts work; is that the case? If not, what (if any) arm emulator have you used? (qemu vemm board emu, gem5, other)?
 
-> Answer: They recommend ARM Fixed Virtual Platforms. Make debugging easy. They are accurate. Tests run automatically on those things. They like ARM FVP more thean QEMU. They used "Jump 5"(?) in the past.
+> Answer: They recommend ARM Fixed Virtual Platforms. Make debugging easy. They are accurate. Tests run automatically on those things. They like ARM FVP more thean QEMU. They used GEM5 in the past, but both QEMU and GEM5 were found to lack accuracy
 
 - What is arch specific about the lua interpreter? (is it the loader?)
 
