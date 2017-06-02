@@ -37,7 +37,7 @@ Depending on the response to the assumptions above, here are some behaviors we d
 
 - tests/SKB_CAP_STORAGE works on x86_84 but complains about too high an L1 index on ARMv7. 
 
-> This is in their issue tracker
+> Answer: This is in their issue tracker
 
 - 3 to 5 of the programs in usr/test and usr/bench don't work because of the same error: *vfs_bench.0 in alloc_mem() ..//lib/net_interfaces/interface_raw.c:102 Allocating memory region frame failed!* This happens when  a program 1) attempts to vfs_mount(NFS), as in usr/bench/vfs/vfs_bench.c or 2) calls tftp_client_connect(), as in usr/tests/tftpclient/main.c
 
@@ -125,8 +125,6 @@ Finally, is there the expectation that there will also be machine specific tests
 - If we were to insert some capability definitions for a new architecture, it seems that they must meet some common higher level interface. What is that interface (or where do we find it)? The interface depends on some higher-level code that is necessarily still machine dependent (some architectures have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to machine-independent capabilities.
 
 > Answer: All phys mem referred to by caps. A cap type indicates how mem should be treated/viewed. Some caps refer to DRAM, some refer to devices. These get turned into kernel data structures. a RAM cap only refers to RAM, but can't do anything with it. Once you retype it to Frame, it can be mapped. But usually you retype to some kernel data structure. If there is a boundary between caps that described hardware properties of memory, and caps that describe RAM, it is there.
-
-
 
 - The capability management doc mentions several implementation choices, e.g., how to handle double bookkeeping between per-dispatcher and per-core capability tables. Is the implementation of this management architecture-specific?
 
