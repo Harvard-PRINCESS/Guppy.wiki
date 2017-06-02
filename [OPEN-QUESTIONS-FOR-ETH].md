@@ -69,33 +69,46 @@ Finally, is there the expectation that there will also be machine specific tests
 ## DSLS
 
 - Is there a significant reason that flounder/mackerel aren't implemented in FoF? (or did they just significantly predate FoF)
+> placeholder
 
 ## OTHER
 
 - It seems that some file systems are implemented as user level servers and others are compiled into the Monitor. How does one decide which file system belongs in which category?
+> placeholder
 
 - What is the tool that translates XML files from vendors into mackerel files?
+> placeholder
 
 - We have not experimented with ARM's FVP; before investing the time, we wanted to check if it is expected that the ARM (Fixed Virtual Platforms) FVP scripts work; is that the case? If not, what (if any) arm emulator have you used? (qemu vemm board emu, gem5, other)?
+> placeholder
 
 - What is arch specific about the lua interpreter? (is it the loader?)
+> placeholder
 
 ## CAPABILITIES
 
 - Is there a list of capabilities that are not specific to the architecture, but that every architecture must support?
+> placeholder
 
 - It appears that every architecture also has its own set of capabilities -- is there a list of all those that an architecture must support.
+> placeholder
 
 - It appears that there are also capabilities that an architecture may support -- is it true that this list is unbounded (i.e., you can always define a new capability for a new architecture)?
+> placeholder
 
 - If we were to insert some capability definitions for a new architecture, it seems that they must meet some common higher level interface. What is that interface (or where do we find it)? The interface depends on some higher-level code that is necessarily still machine dependent (some architectures have pagetables for example, and some don't). After defining capabilities, how far up must we go until we hit the abstraction line of code that only makes reference to machine-independent capabilities.
+> placeholder
 
 - The capability management doc mentions several implementation choices, e.g., how to handle double bookkeeping between per-dispatcher and per-core capability tables. Is the implementation of this management architecture-specific?
+> placeholder
 
 - Does hamlet just define types (i.e., static semantics) or does it define types and actions (i.e., dynamic semantics)?
+> placeholder
                                                                                                                                                                                          
 ## More general questions
 
 We found the deck on how to port Barrelfish from the Barcelona workshop; are there other kinds of "howto" documents available that might not be on the Wiki or Barrelfish website? (We also welcome pointers to any documents that you think are particularly important for new fishermen?)
+> placeholder
 
 Our intended plan is to build a minimal Barrelfish kernel that we can begin to experiment with. Do you have any specific advice on what must go into such a system or what we should avoid putting into such a system?
+> placeholder
