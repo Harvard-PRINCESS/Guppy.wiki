@@ -5,6 +5,9 @@ in _kernel/arch/x86_64/boot.S_:
 in _kernel/arch/x86_64/init.c_:
 
 * arch_int():
+    * * paging_int() *TODO: READ THIS FUNCTION*
+
+
 
 * text_init():
 
