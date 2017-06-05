@@ -30,4 +30,3 @@ call arch_init()
 * spawn_init_common()
 * call load_init_image()
 * * call multiboot_find_module() to find the init module
-* * 
