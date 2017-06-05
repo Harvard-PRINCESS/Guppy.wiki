@@ -1,6 +1,8 @@
+This code occurs after the GRUB Bootloader (and potentially some linking stuff), up to where barrelfish starts spawning user modules. Most of it just sets up communication between the kernel and the CPU.
+
 in _kernel/arch/x86_64/boot.S_:
 
-* assembly code start point for kernel. Calls arch_init
+* assembly code start point for kernel that runs directly after the bootloader. You can directly send assembly instructions to the CPU at this point, but you don't have any interest kernel functionality. Calls arch_init
 
 in _kernel/arch/x86_64/init.c_:
 
