@@ -2,13 +2,15 @@
 call boot_bsp_core()
 
 # boot_bsp_core() in /kernel/arch/armv7/boot_driver.c
-* grab the multiboot header and find the command line
-* connect to console port
+* assign pointer/cpu_driver_entry/cpu_driver_base
+* grab the multiboot header and find the cmdline
 * initialize the serial port driver
-* get the memory map
+* initialize the spinlock
+* get the memory map and assign RAM region
 * fill in the boot date structure for the CPU driver (initialize KCB here)
+* start bsp core and execute cmdline
 * paging_init()
-* **switch_and_jump()**, turn to arch_init()
+* **switch_and_jump()** target: cpu_driver_entry (switch page tables and turn to arch_init())
 
 # /kernel/arch/armv7/bsp_start.S
 call arch_init()
