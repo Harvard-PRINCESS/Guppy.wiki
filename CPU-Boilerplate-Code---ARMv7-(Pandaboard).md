@@ -11,7 +11,7 @@ call boot_bsp_core()
 * start bsp core and execute cmdline
 * paging_init()
 * **switch_and_jump()** switch page tables and turn to arch_init()
-**target: cpu_driver_entry
+  * target: cpu_driver_entry
 
 # /kernel/arch/armv7/bsp_start.S
 call arch_init()
