@@ -39,9 +39,11 @@ pointer relocate to their virtual address, and low mapping enabled but no longer
 * call arm_kernel_startup()
 
 # arm_kernel_startup() in /kernel/arch/armv7/startup_arch.c
-* call spawn_bsp_init()
+* check whether cpu is bsp or not
+* if yes, check kcb initialized, call spawn_bsp_init()
+* if no, call spawn_app_init()
 * Ming said this is a hack (if cpu_is_bsp() do something, else do something else)
-* try to enable interrupts (_something wrong here_)
+* try to enable interrupts (_they did nothing_)
 
 # spawn_bsp_init() in /kernel/arch/armv7/startup_arch.c
 * spawn_init_common()
