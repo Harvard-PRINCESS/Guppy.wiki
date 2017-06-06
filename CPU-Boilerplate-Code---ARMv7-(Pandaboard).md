@@ -10,6 +10,13 @@ call boot_bsp_core()
 * fill in the boot date structure for the CPU driver (initialize KCB here)
 * start bsp core and execute cmdline
 * paging_init()
+  * l1 entry: l1_low, l1_high
+  * l2 entry: l2_vec
+  * memset to 0
+  * pass the address to boot_core_data structure (CPU driver)
+  * map the first 2GB 1-1 mapping
+  * map the next 1GB 1-1 mapping (RAM)
+
 * **switch_and_jump()** switch page tables and turn to arch_init()
   * target: cpu_driver_entry
 
