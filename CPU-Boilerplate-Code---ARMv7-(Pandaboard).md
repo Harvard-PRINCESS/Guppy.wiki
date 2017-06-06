@@ -47,5 +47,15 @@ pointer relocate to their virtual address, and low mapping enabled but no longer
 
 # spawn_bsp_init() in /kernel/arch/armv7/startup_arch.c
 * spawn_init_common()
-* call load_init_image()
-  * call multiboot_find_module() to find the init module
+  * spawn_module() - spawn the init module
+  * init_page_tables()
+    * create the page table (l1 and l2) and memset to 0 (L1 has 4096 entries and L2 has 256 entries)
+    * caps_create_new() - map page tables into page CN, increase page CN (capability num ?)
+    * connect L1 entries to the corresponding L2 entries
+    * paging_context_switch()
+  * spawn_init_map() - map frames into init process address space (for l2)
+  * create cap to the devices and store it in TASKCN_SLOT_IO (_some problems here_)
+  * initialize dispatcher and get its vspace addr
+  * dump_dispatcher()
+* load_init_image()
+  * call multiboot_find_module() to find the init module <- we need init module here
