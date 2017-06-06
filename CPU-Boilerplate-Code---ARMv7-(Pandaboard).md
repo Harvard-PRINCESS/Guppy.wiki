@@ -24,10 +24,17 @@ call boot_bsp_core()
 call arch_init()
 
 # arch_init() in /kernel/arch/armv7/init.c
-* paging_load_pointers()
-* reinitialize the serial port
-* paging mmu check (_something wrong here_)
-* relocate the KCB
+- execute inside the kernel 
+
+- pointer relocate to their virtual address, and low mapping enabled but no longer be accessed
+* paging_load_pointers() knows where the kernel page tables are
+* reinitialize the serial port - move to high memory
+* get global lock address
+* paging mmu check (_something wrong here, always returns true_)
+* get build ID
+* initialize cmdline (the command in menu.lst)
+* initialize exception stack pointers
+* relocate the KCB to new address (high memory)
 * initialize GIC
 * call arm_kernel_startup()
 
