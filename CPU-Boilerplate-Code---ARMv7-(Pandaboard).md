@@ -24,9 +24,9 @@ call boot_bsp_core()
 call arch_init()
 
 # arch_init() in /kernel/arch/armv7/init.c
-- execute inside the kernel 
+execute inside the kernel 
 
-- pointer relocate to their virtual address, and low mapping enabled but no longer be accessed
+pointer relocate to their virtual address, and low mapping enabled but no longer be accessed
 * paging_load_pointers() knows where the kernel page tables are
 * reinitialize the serial port - move to high memory
 * get global lock address
