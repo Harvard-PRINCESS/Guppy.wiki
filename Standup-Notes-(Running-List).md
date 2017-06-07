@@ -1,4 +1,4 @@
-## Alex, Crystal, Mark, and Ming
+## June 7: Alex, Crystal, Mark, and Ming
 
 - Question from Mark: paging init code for x86_64 is complicated. This week my goal was to keep investigating it. should I keep looking at x86_64, which is super complicated, or should I just team up with Crystal on ARM at this point, especially since you mentioned the whole my_arm thing. And dive right into identifying good areas for synthesis in ARM. Answer: put x86_64 on backlog and work with crystal on ARM
 
