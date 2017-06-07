@@ -24,3 +24,5 @@ Answer: Software engineer at CRA (edited)
 - ming's task this week is hamlet stuff secondary to Alex
 
 - Alex will write a python script for visualizing capability retyping tree
+
+- We should have 10 or 15 minutes back-and-forth standups. Ming wants Wednesdays. Crystal, Mark, and Alex want every day. Ming says okay to trying every day. 12:30pm.
