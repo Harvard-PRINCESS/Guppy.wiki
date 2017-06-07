@@ -26,3 +26,5 @@ Answer: Software engineer at CRA (edited)
 - Alex will write a python script for visualizing capability retyping tree
 
 - We should have 10 or 15 minutes back-and-forth standups. Ming wants Wednesdays. Crystal, Mark, and Alex want every day. Ming says okay to trying every day. 12:30pm.
+
+- In the wiki you can link to issues by typing #issuenumber or Guppy#issuenumber? For other repos try documents#issuenumber.
