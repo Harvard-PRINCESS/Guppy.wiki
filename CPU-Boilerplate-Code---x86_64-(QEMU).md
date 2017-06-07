@@ -6,8 +6,8 @@ in _kernel/arch/x86_64/boot.S_:
 
 in _kernel/arch/x86_64/init.c_:
 
-* arch_int:
-    * paging_int *TODO: READ THIS FUNCTION*
+* arch_init:
+    * paging_init *TODO: READ THIS FUNCTION*
     * relocation of data structures and kernel bookkeeping
     * calls reloc_text_init (aliased as text_init)
 
