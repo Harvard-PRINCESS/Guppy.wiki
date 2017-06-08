@@ -10,8 +10,8 @@
 
 - Alex and I should prep some capability related questions and talk with someone at ETH sooner rather than later: this friday or potentially next week. We mean not to put pressure on the thesis writer, but to ask some questions in a casual way.  Read VM paper before talking to him.
 
-- Ming's questions on Open for Discussion material [Crystal ARM, Mark x86_64]
-1) does bfish have any machine dep sys calls that turn on and off depending on which arch 
+- Ming's questions on Open for Discussion material
+1) does bfish have any machine dep sys calls that turn on and off depending on which arch [Crystal ARM, Mark x86_64]
 2) why doesn't ARM turn off interrupts during boot? These answers should be children of issue #33
 
 - put a ticket on the back log: organize the Guppy wiki with a table of contents, aka organize the side bar. uses slashes in github wiki page names and it will organize them on the menu a certain way
