@@ -1,6 +1,7 @@
 # Hamlet Tutorial
 
 ## What is Hamlet
+
 ## How to write a Hamlet file and understand what it means
 
 Compiling Hamlet (on it's own):
@@ -16,7 +17,18 @@ Running it:
 ```
 
 ## Glossary
-## Code to read
+
+Read page 4 of the cap management documentation. Pages 7-17 has documentation for all the capabilities.
+
+
+## References and code
+
+### Documentation
+
+- [cap management documentation](http://www.barrelfish.org/publications/TN-013-CapabilityManagement.pdf)
+- [capabilities documentation on Guppy wiki ](https://github.com/Harvard-PRINCESS/Guppy/wiki/Capabilities-in-Barrelfish)
+- Mothy, "[Re: Capabilities in Barrelfish](https://lists.inf.ethz.ch/pipermail/barrelfish-users/2015-August/001396.html)"
+- Mothy, "[Capabilities in Barrelfish](https://www.cl.cam.ac.uk/research/security/ctsrd/cheri/workshops/pdfs/20160423-cheri-barrelfish.pdf)" PPT
 
 ### In the source
 
@@ -30,5 +42,8 @@ Running it:
 ### In the build tree
 
 - build/x86_64/capabilities/*.c - Hamlet output C
+
+
+
 
 
