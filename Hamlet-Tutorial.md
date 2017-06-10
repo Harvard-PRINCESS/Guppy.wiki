@@ -20,15 +20,15 @@ Running it:
 
 ### In the source
 
-[capabilities/caps.hl](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.hl) - capabilities definition file
-[include/barrelfish_kpi/capabilities.h](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/include/barrelfish_kpi/capabilities.h) - required capabilities definitions
-[tools/hamlet/Main.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/Main.lhs) - Hamlet executable entry point
-[tools/hamlet/Parser.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/Parser.lhs) - Hamlet syntax specification
-[tools/hamlet/HamletAst.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/HamletAst.lhs) - Hamlet AST...
-[tools/hamlet/HamletBackend.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet - /HamletBackend.lhs) - Hamlet Backend...
+- [capabilities/caps.hl](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.hl) - capabilities definition file
+- [include/barrelfish_kpi/capabilities.h](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/include/barrelfish_kpi/capabilities.h) - required capabilities definitions
+- [tools/hamlet/Main.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/Main.lhs) - Hamlet executable entry point
+- [tools/hamlet/Parser.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/Parser.lhs) - Hamlet syntax specification
+- [tools/hamlet/HamletAst.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/HamletAst.lhs) - Hamlet AST...
+- [tools/hamlet/HamletBackend.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet - /HamletBackend.lhs) - Hamlet Backend...
 
 ### In the build tree
 
-build/x86_64/capabilities/*.c - Hamlet output C
+- build/x86_64/capabilities/*.c - Hamlet output C
 
 
