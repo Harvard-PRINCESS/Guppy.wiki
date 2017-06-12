@@ -34,6 +34,7 @@ Read page 4 of the cap management documentation for a good glossary of capabilit
 ## Hamlet/capabilities documentation
 
 - [Capabilities management design doc/documentation](http://www.barrelfish.org/publications/TN-013-CapabilityManagement.pdf)
+- [Barrelfish Specification (see "capabilities", pg. 17)](http://www.barrelfish.org/publications/TN-010-Spec.pdf)
 - [Capabilities documentation on Guppy wiki ](https://github.com/Harvard-PRINCESS/Guppy/wiki/Capabilities-in-Barrelfish)
 - [exotic DSL species found in the barrel of fish](https://docs.google.com/document/d/1B8qvrml0lCqvGjIJKBdELFpmy8ikB6YLkDtqSnp8Lbc/edit?usp=sharing) - Barrelfish DSL docs (by Eric)
 - Mothy, "[Re: Capabilities in Barrelfish](https://lists.inf.ethz.ch/pipermail/barrelfish-users/2015-August/001396.html)" - Explanation on how to figure out how to hack with capabilities
