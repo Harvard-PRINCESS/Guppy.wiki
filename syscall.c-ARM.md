@@ -16,6 +16,6 @@
 * handle_irq_table_delete: irq function -> arm-specific
 * dispather_dump_ptables: paging_dump_tables() -> arm-specific
 * handle_kcb_clone: clone everthing in KCB
-* handle_invoke
+* handle_invoke: invoke syscall
 * handle_debug_syscall: some are arm-specific and some are generic
-* sys_syscall: syscall dispatch routine
+* sys_syscall: call handle_invoke to invoke syscall
