@@ -27,7 +27,7 @@ Read page 4 of the cap management documentation for a good glossary of capabilit
 ## Diagrams
 
 - [capabilities/caps.png](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.png) - diagram of capabilities in Barrelfish OS master HEAD
-- [doc/000-overview/cap_hierarchy.pdf](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/doc/000-overview/cap_hierarchy.pdf)[doc/000-overview/cap_translation.pdf)
+- [doc/000-overview/cap_hierarchy.pdf](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/doc/000-overview/cap_hierarchy.pdf)
 - [doc/000-overview/cap_translation.pdf](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/doc/000-overview/cap_translation.pdf)
 - [doc/013-capability-mgmt/cap_types.dot](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/doc/013-capability-mgmt/cap_types.dot)
 
