@@ -1,3 +1,9 @@
+![](file:///Users/jingmeihu/Desktop/syscall%20in%20barrelfish.png)
+
+
+
+
+
 # NYI syscall:
 * handle_dispatcher_perfmon
 * handle_mapping_destroy
