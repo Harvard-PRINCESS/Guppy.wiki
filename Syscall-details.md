@@ -56,7 +56,7 @@ entry.S uses multiple _pushq_ to store registers in the stack and get the _rsp_ 
 * kernel_send_start_ipi: x86_64-specific
 * kernel_get_global_phys: mem_to_local_phys() -> x86_64-specific
 
-## x86-specific syscall functions 
+# x86-specific syscall functions 
 * handle_dispatcher_setup_guest
 * handle_vmread/handle_vmwrite/handle_vmptrld/handle_vmclear
 * kernel_add_kcb/kernel_remove_kcb
@@ -72,7 +72,7 @@ entry.S uses multiple _pushq_ to store registers in the stack and get the _rsp_ 
 * handle_ipi_notify_send
 * performance_counter_activate/performance_counter_write/performance_counter_deactivate
 
-## arm-specific syscall functions
+# arm-specific syscall functions
 * handle_dispatcher_perfmon (NYI)
 * handle_kcb_clone
 * monitor_spawn_core
