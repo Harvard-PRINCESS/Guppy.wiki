@@ -1,7 +1,7 @@
 As we discussed, a typical dev workflow (at this point) involves:
 - git pull  
 - *make some changes*
-- git checkout -b new-branch-name
+- git checkout -b new-branch-name (use -b only first time to create branch)
 - git add <files>
 - git commit -m <message>
 - git push origin new-branch-name
