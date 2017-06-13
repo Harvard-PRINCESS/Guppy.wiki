@@ -8,6 +8,6 @@ As we discussed, a typical dev workflow (at this point) involves:
 
 At https://github.com/Harvard-PRINCESS/repo-name, you can view files and revision history for a given branch by selecting it from the branch dropdown menu . Next to that, there is a pull request button for merging your branch with master.
 
-**NOTE/TODO: DO NOT SEND PULL REQUESTS DIRECTLY TO THE BARRELFISH REPO **.  
+** NOTE: DO NOT SEND PULL REQUESTS DIRECTLY TO THE BARRELFISH REPO. **
 It doesn't seem that we have created our two-layer "dev" and "princess barrelfish master" structure yet, have we?
 
