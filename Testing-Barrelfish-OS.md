@@ -11,7 +11,7 @@ http://nairobi-embedded.org/qemu_serial_port_system_console.html
 # List of tests ETH runs
 # List of PRINCESS tests
 # Test harness walk-through
-
+## Test harness (x86_64 QEMU)
 	Tests: [P] passed; [?] don't terminate; __ not passed
 		BarnesHut            SPLASH2 Barnes Hut
 		BompCG               NAS OpenMP Compute gradient
