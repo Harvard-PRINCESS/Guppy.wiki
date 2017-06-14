@@ -32,6 +32,16 @@ Question RE feature branch naming conventions: personal feature branch names sho
 - TODO: should a reviewer have to checkout the branch and confirm that tests pass? Hopefully the answer is no.
 - TBD
 
+### How to create a branch:
+
+- git pull (from dev)
+- *make some changes*
+- git checkout -b new-branch-name (use -b only first time to create branch)
+- git add *files*
+- git commit -m *message*
+- git push origin new-branch-name (assuming origin is Guppy repo)
+
+
 ### How to grab someone's feature branch:
 - git checkout branchname
 - git fetch -a
