@@ -1,20 +1,16 @@
 (wip.. AHP)
 
-## Resources
-http://wiki.barrelfish.org/Harness
-
-https://github.com/Harvard-PRINCESS/barrelfish/tree/master/tools/harness
-
-https://gist.github.com/Liryna/10710751
-
-http://nairobi-embedded.org/qemu_serial_port_system_console.html
-
+## Barrelfish Testing/Development Resources
+- [Barrelfish Practical Guide](http://www.barrelfish.org/publications/TN-018-PracticalGuide.pdf)
+- [Getting started with Barrelfish wiki page](http://wiki.barrelfish.org/Getting_Started)
+- [Programming for Barrelfish wiki page](http://wiki.barrelfish.org/Programming_for_Barrelfish)
+- [`harness`: Barrelfish Test Harness wiki page](http://wiki.barrelfish.org/Harness) ([code](https://github.com/Harvard-PRINCESS/barrelfish/tree/master/tools/harness))
+- [QEMU serial port system console](http://nairobi-embedded.org/qemu_serial_port_system_console.html)
 
 ## List of PRINCESS tests
 ## Test harness walk-through
 ## List of tests ETH runs
 
->
 > The test suites periodically reboot them overnight with a recent
 > diskless Ubuntu image and automatically extract the following files; I
 > can send you any/all of these for a given machine, but I can't figure
