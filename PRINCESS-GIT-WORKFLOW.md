@@ -21,4 +21,5 @@ We will move personal work to dev in the following way:
 - There is also a checklist for *approving* someone's pull request from feature to dev
 - You **cannot** accept your own pull request.
 
-Feature branch naming conventions: personal feature branch names should be of the form personID-featureID (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
+Feature branch naming conventions: personal feature branch names should be of the form  
+personID-featureID (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
