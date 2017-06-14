@@ -28,7 +28,7 @@
 * ETH Q&A - [Q&A with ETH, 2 June 2017](https://github.com/Harvard-PRINCESS/Guppy/wiki/Q&A-with-ETH,-2-June-2017)
 
 ## Internal
-* git branch workflow - [[HOW TO GIT] Branch](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BHOW-TO-GIT%5D-Branch)
+* git branch workflow - [Git Branch How To](https://github.com/Harvard-PRINCESS/Guppy/wiki/Git-Branch-How-To)
 * index - [Topical Index](https://github.com/Harvard-PRINCESS/Guppy/wiki/Topical-Index)
 * standup notes - [[Standup Notes] (Running List)](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BStandup-Notes%5D-(Running-List))
 * test harness - [Testing Barrelfish OS](https://github.com/Harvard-PRINCESS/Guppy/wiki/Testing-Barrelfish-OS)
