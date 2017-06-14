@@ -6,19 +6,23 @@
 * mailing lists - [A List of Project Mailing Lists](https://github.com/Harvard-PRINCESS/Guppy/wiki/A-List-of-Project-Mailing-Lists)
 
 ## Build/Run
-* build on ARMv7/Pandaboard - [Build Barrelfish ARMv7 on Pandaboard](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-ARMv7-on-Pandaboard)
-* build on x86_64/QEMU - [Build Barrelfish x86_64 on QEMU](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-x86_64-on-QEMU)
-* run user programs, ARMv7 - [Run a user program on Barrelfish ARMv7](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-ARMv7)
-* run user programs, x86_64 - [Run a user program on Barrelfish x86_64](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-x86_64)
+* build
+  * on ARMv7/Pandaboard - [Build Barrelfish ARMv7 on Pandaboard](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-ARMv7-on-Pandaboard)
+  * on x86_64/QEMU - [Build Barrelfish x86_64 on QEMU](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-x86_64-on-QEMU)
+* run user programs
+  * on ARMv7 - [Run a user program on Barrelfish ARMv7](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-ARMv7)
+  * on x86_64 - [Run a user program on Barrelfish x86_64](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-x86_64)
 
 ## Code
-* booting, ARMv7 - [CPU Boilerplate Code ARMv7 (Pandaboard)](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---ARMv7-(Pandaboard))
-* booting, x86_64 - [CPU Boilerplate Code x86_64 (QEMU)](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---x86_64-(QEMU))
+* boot process
+  * ARMv7 - [CPU Boilerplate Code ARMv7 (Pandaboard)](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---ARMv7-(Pandaboard))
+  * x86_64 - [CPU Boilerplate Code x86_64 (QEMU)](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---x86_64-(QEMU))
 * functionality mapping - [[OPEN FOR DISCUSSION] Barrelfish Source Tree to Functionality mapping](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BOPEN-FOR-DISCUSSION%5D-Barrelfish-Source-Tree-to-Functionality-mapping)
 * syscalls - [Syscall details](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details)
 
 ## DSLs
-* DSL overview - [Barrelfish DSL Summaries](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSL-Summaries), [Barrelfish DSLs Notes from Ming](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSLs---Notes-from-Ming)
+* overview - [Barrelfish DSL Summaries](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSL-Summaries)
+  * notes - [Barrelfish DSLs Notes from Ming](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSLs---Notes-from-Ming)
 * Hamlet - [Hamlet Tutorial](https://github.com/Harvard-PRINCESS/Guppy/wiki/Hamlet-Tutorial)
 
 # Project Information
