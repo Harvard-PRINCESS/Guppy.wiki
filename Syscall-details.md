@@ -19,6 +19,7 @@ exceptions.S uses _stmda_ to store multiple registers, and pass the address to p
 * monitor_get_platform: platform_get_info() -> arm_omap44xx-specific
 * handle_irq_table_set/handle_irq_table_delete: irq function -> arm-specific
 * dispather_dump_ptables: paging_dump_tables() -> arm-specific
+* dispather_dump_capabilities: debug_print_cababilities() -> generic
 * handle_kcb_clone: clone everthing in KCB
 
 # x86_64
