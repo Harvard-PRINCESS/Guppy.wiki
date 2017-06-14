@@ -46,3 +46,7 @@ Question RE feature branch naming conventions: personal feature branch names sho
 - git checkout branchname
 - git fetch -a
 - git pull origin branchname (assuming origin is the Guppy repo)
+
+### MISC.
+- Guppy master does not have the source tree in it at the moment.
+- how will the checklists for submitting/reviewing pull requests from dev to master differ from feature to dev?
