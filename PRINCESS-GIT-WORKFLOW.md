@@ -1,10 +1,10 @@
-## The Princess Organization has two code repos: the Barrelfish Fork and Guppy.
+### The Princess Organization has two code repos: the Barrelfish Fork and Guppy.
 
-### BARRELFISH FORK
+**BARRELFISH FORK**
 
 The only code we will be putting in here is stuff we want to upstream in ETH Barrelfish. This should not include Princess-specific tools unless they are useful for general Barrelfish purposes. Note that upstreaming requires submitting a pull request to ETH. No single pull request should contain many commits. Therefore we should be selective about what we push to our Barrelfish Fork.
 
-### Guppy:
+**Guppy**:
 
 #### Guppy should have the following branches: 
 
