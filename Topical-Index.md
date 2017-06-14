@@ -25,7 +25,7 @@
 
 ## Communications
 * Challenge Problem 2 discussion - [Phase 2 CP2 LL discussion notes](https://github.com/Harvard-PRINCESS/Guppy/wiki/Phase-2-CP2-LL-discussion-notes)
-* ETH Q&A - [[Q&A WITH ETH 6 2 17]](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BQ&A-WITH-ETH-6-2-17%5D)
+* ETH Q&A - [Q&A with ETH, 2 June 2017](https://github.com/Harvard-PRINCESS/Guppy/wiki/Q&A-with-ETH,-2-June-2017)
 
 ## Internal
 * git branch workflow - [[HOW TO GIT] Branch](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BHOW-TO-GIT%5D-Branch)
