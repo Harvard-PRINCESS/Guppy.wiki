@@ -1,4 +1,4 @@
-### The Princess Organization has two code repos: the Barrelfish Fork and Guppy.
+### Overview of Princess Code Repos: Barrelfish Fork and Guppy.
 
 #### BARRELFISH FORK
 
