@@ -16,7 +16,7 @@ The only code we will be putting in here is stuff we want to upstream in ETH Bar
 
 Question RE feature branch naming conventions: personal feature branch names should be of the form *personID-featureID* (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
 
-We will move personal work to dev in the following way:
+** We will move personal work to dev in the following way: **
 
 - We will submit pull requests from feature branches to dev
 - There is a checklist of things to do *before submitting* a pull request from feature to dev (see below)
