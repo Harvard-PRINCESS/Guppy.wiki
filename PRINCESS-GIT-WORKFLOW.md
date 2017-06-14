@@ -16,7 +16,7 @@ We will maintain the following Guppy branches:
 
 Question RE feature branch naming conventions: personal feature branch names should be of the form *personID-featureID* (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
 
-We will move personal work to dev in the following way:
+### Workflow for moving personal work to dev
 
 - We will submit pull requests from feature branches to dev
 - There is a checklist of things to do *before submitting* a pull request from feature to dev (see below)
