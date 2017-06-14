@@ -10,7 +10,7 @@ We will maintain the following Guppy branches:
 
 - master
 - dev
-- everyone's personal work on "feature branches", with branch names in the form of personID-featureID (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
+- personal work on "feature branches"
 
 master is strictly reserved for "I would demo this code for Lincoln Labs"
 
@@ -21,3 +21,4 @@ We will move personal work to dev in the following way:
 - There is also a checklist for *approving* someone's pull request from feature to dev
 - You **cannot** accept your own pull request.
 
+Feature branch naming conventions: personal feature branch names should be of the form personID-featureID (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
