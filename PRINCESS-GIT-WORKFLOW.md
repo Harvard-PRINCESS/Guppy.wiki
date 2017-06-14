@@ -1,0 +1,18 @@
+## The Princess Organization has two code repos: the Barrelfish Fork and Guppy.
+
+### BARRELFISH FORK
+
+The only code we will be putting in here is stuff we want to upstream in ETH Barrelfish. This should not include Princess-specific tools unless they are useful for general Barrelfish purposes. Note that upstreaming requires submitting a pull request to ETH. No single pull request should contain many commits. Therefore we should be selective about what we push to our Barrelfish Fork.
+
+### Guppy:
+
+#### Guppy should have the following branches: 
+
+- master: strictly reserved for "I would show this code to Lincoln Labs".
+- dev
+- everyone's personal work on "feature branches", with branch names in the form of personID-featureID (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
+
+#### We will move personal work to dev in the following way:
+
+We will submit pull requests from feature branches to dev. There is a checklist of things to do *before submitting* a pull request from feature to dev. There is also a checklist for *approving* someone's pull request from feature to dev. You **cannot** accept your own pull request.
+
