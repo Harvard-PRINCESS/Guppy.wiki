@@ -29,7 +29,7 @@ Question RE feature branch naming conventions: personal feature branch names sho
 - TBD
 
 ### Checklist for approving pull requests from feature to dev branch
-- TODO: should a reviewer have to checkout the branch and confirm that tests pass? Hopefully no.
+- TODO: should a reviewer have to checkout the branch and confirm that tests pass? Hopefully the answer is no.
 - TBD
 
 ### How to grab someone's feature branch:
