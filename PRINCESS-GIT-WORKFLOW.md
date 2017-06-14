@@ -14,7 +14,7 @@ We will maintain the following Guppy branches:
 
 **master is strictly reserved for "I would demo this code for Lincoln Labs"**
 
-Feature branch naming conventions: personal feature branch names should be of the form  
+Question RE feature branch naming conventions: personal feature branch names should be of the form  
 *personID-featureID* (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
 
 We will move personal work to dev in the following way:
