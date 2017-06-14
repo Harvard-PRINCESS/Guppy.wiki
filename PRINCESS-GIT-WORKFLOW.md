@@ -12,7 +12,7 @@ We will maintain the following Guppy branches:
 - dev
 - personal work on "feature branches"
 
-master is strictly reserved for "I would demo this code for Lincoln Labs"
+**master is strictly reserved for "I would demo this code for Lincoln Labs"**
 
 We will move personal work to dev in the following way:
 
