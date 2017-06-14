@@ -24,4 +24,9 @@ We will move personal work to dev in the following way:
 - There is also a checklist for *approving* someone's pull request from feature to dev (see below)
 - You **cannot** accept your own pull request.
 
-### CHECKLIST FOR SUBMITTING PULL REQUEST FROM FEATURE TO DEV
+### Checklist for submitting pull request from feature to dev branch
+- run set of basic user programs (TBD) on all arch/platform combos known to run
+- TODO: how does a submitter choose who to assign as a reviewer?
+- TBD
+
+### Checklist for approving pull requests from feature to dev branch
