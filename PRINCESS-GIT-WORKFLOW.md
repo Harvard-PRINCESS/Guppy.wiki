@@ -8,11 +8,16 @@ The only code we will be putting in here is stuff we want to upstream in ETH Bar
 
 #### We will maintain the following Guppy branches: 
 
-- master: strictly reserved for "I would show this code to Lincoln Labs".
+- master
 - dev
 - everyone's personal work on "feature branches", with branch names in the form of personID-featureID (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
 
+#### master is strictly reserved for "I would demo this code for Lincoln Labs"
+
 #### We will move personal work to dev in the following way:
 
-We will submit pull requests from feature branches to dev. There is a checklist of things to do *before submitting* a pull request from feature to dev. There is also a checklist for *approving* someone's pull request from feature to dev. You **cannot** accept your own pull request.
+- We will submit pull requests from feature branches to dev
+- There is a checklist of things to do *before submitting* a pull request from feature to dev
+- There is also a checklist for *approving* someone's pull request from feature to dev
+- You **cannot** accept your own pull request.
 
