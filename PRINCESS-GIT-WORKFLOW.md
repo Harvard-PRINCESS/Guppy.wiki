@@ -1,4 +1,4 @@
-### Overview of Princess Code Repos: Barrelfish Fork and Guppy.
+### Overview of Princess Code Repos: Barrelfish Fork and Guppy
 
 #### BARRELFISH FORK
 
