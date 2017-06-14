@@ -6,7 +6,7 @@ The only code we will be putting in here is stuff we want to upstream in ETH Bar
 
 #### Guppy
 
-We will maintain the following Guppy branches: 
+**We will maintain the following Guppy branches:**
 
 - master
 - dev
