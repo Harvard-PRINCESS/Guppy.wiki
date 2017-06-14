@@ -29,4 +29,10 @@ Question RE feature branch naming conventions: personal feature branch names sho
 - TBD
 
 ### Checklist for approving pull requests from feature to dev branch
+- TODO: should a reviewer have to checkout the branch and confirm that tests pass? Hopefully no.
 - TBD
+
+### How to grab someone's feature branch:
+- git checkout branchname
+- git fetch -a
+- git pull origin branchname (assuming origin is the Guppy repo)
