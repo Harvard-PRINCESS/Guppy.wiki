@@ -43,7 +43,6 @@ entry.S uses multiple _pushq_ to store registers in the stack and get the _rsp_ 
 * handle_vmwrite: vmwrite() -> x86_64-specific
 * handle_vmptrld: vmptrld() -> x86_64-specific
 * handle_vmclear: vmclear() -> x86_64-specific
-* handle_dispatcher_setup_guest: vmkit_enable_virtualization -> x86_64-specific
 * handle_trace_setup: gen_phys_to_local_phys() and local_phys_to_mem() -> x86_64-specific
 * handle_irqsrc_get_vec_start/handle_irqsrc_get_vec_end -> x86_64-specific
 * handle_irqdest_get_vector/handle_irqdest_get_cpu/handle_irqdest_connect -> x86_64-specific
@@ -58,7 +57,6 @@ entry.S uses multiple _pushq_ to store registers in the stack and get the _rsp_ 
 * kernel_get_global_phys: mem_to_local_phys() -> x86_64-specific
 
 # x86-specific syscall functions 
-* handle_dispatcher_setup_guest
 * handle_vmread/handle_vmwrite/handle_vmptrld/handle_vmclear
 * kernel_add_kcb/kernel_remove_kcb
 * kernel_ipi_delete (NYI)/kernel_ipi_register
