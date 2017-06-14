@@ -12,7 +12,7 @@ We will maintain the following Guppy branches:
 - dev
 - personal work on "feature branches"
 
-**master is strictly reserved for "I would demo this code for Lincoln Labs"**
+**master is strictly reserved for "I would demo this code for Lincoln Labs"**. These commits should be tagged informatively.
 
 Question RE feature branch naming conventions: personal feature branch names should be of the form *personID-featureID* (e.g. mark-ARMv8build or crystal-x86_64-trapframe)
 
