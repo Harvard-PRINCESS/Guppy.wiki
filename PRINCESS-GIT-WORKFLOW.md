@@ -6,7 +6,7 @@ The only code we will be putting in here is stuff we want to upstream in ETH Bar
 
 **Guppy**
 
-#### Guppy should have the following branches: 
+#### We will maintain the following Guppy branches: 
 
 - master: strictly reserved for "I would show this code to Lincoln Labs".
 - dev
