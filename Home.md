@@ -37,4 +37,4 @@ Welcome to the Guppy wiki!
 * git branch workflow - [PRINCESS Git Workflow](https://github.com/Harvard-PRINCESS/Guppy/wiki/PRINCESS-GIT-WORKFLOW)
 * index - [Home](https://github.com/Harvard-PRINCESS/Guppy/wiki/Home)
 * standup notes - [[Standup Notes] (Running List)](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BStandup-Notes%5D-(Running-List))
-* test harness - [Testing Barrelfish OS](https://github.com/Harvard-PRINCESS/Guppy/wiki/Testing-Barrelfish-OS)
+* test harness - [Automated testing for Barrelfish OS: Design](https://github.com/Harvard-PRINCESS/Guppy/wiki/Automated-testing-for-Barrelfish-OS:-Design)
