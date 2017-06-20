@@ -31,7 +31,7 @@ So, you will also want to build Hagfish. I will summarize what I did; hopefully 
 
 5. There is not a / missing, it's `. edksetup.sh`. This sources the script rather than executing it.
 
-6. I executed `find / -name "*aarch64-linux-gnu*" to find the appropriate compiler for the ensuing CROSS_COMPILE line, and the resulting values lead me to run `export CROSS_COMPILE=/usr/bin/aarch64-linux-gnu-`: I think I got these off of one of the packages installed in the course of getting ARMv7 build to happen, so you should have it too. If not, dunno where they can be found; `apt-cache search` doesn't get me anything.
+6. I executed `find / -name "*aarch64-linux-gnu*` to find the appropriate compiler for the ensuing CROSS_COMPILE line, and the resulting values lead me to run `export CROSS_COMPILE=/usr/bin/aarch64-linux-gnu-`: I think I got these off of one of the packages installed in the course of getting ARMv7 build to happen, so you should have it too. If not, dunno where they can be found; `apt-cache search` doesn't get me anything.
 
 7. The build breaks in various locations, to do with inability to find .h files.
   * There's a missing `native-elf-format.h`---I'm not really sure why it's looking for Linux headers given that it's building for AARCH64, and in fact if you supply a native-elf-format.h, the build will break on a redefinition, so I removed this section wholesale.
