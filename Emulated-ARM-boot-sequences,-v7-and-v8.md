@@ -24,7 +24,7 @@ Here are listings of some events in ARMv7 boot and ARMv8 boot which happen at di
 4. **(CPU driver)** `arch_init`, init.c
 * _serial line_ initialized
 
-For reference, see the header comment on `boot_bsp_init`:
+For reference, see the header comment on `boot_bsp_init` for its expectations of the pre boot-driver booter:
 ```
 /* On entry:
 
