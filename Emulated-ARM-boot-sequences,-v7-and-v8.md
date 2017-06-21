@@ -50,4 +50,8 @@ Building: (example for `qemu_a57v`)
 Look for `armv8_generic` and `a57v` as above.
 * Module dependencies for build (`armv8_modules` and `modules_generic`) are communicated by dependency on the platform build rule `QEMU` and on the boot build rule.
 
-For an ARMv8 FVP boot, we'd need a boot image. This could be done by introducing a rule for building the FVP boot driver into kernel/Hakefile. Then one would create a new boot rule in platforms/Hakefile that depends on the generated image file and whatever modules are needed.
+For an ARMv8 FVP boot, we'd need a boot image. This needs something like arm_bootimage which generates a boot image of the appropriate format---not sure if the existing one is appropriate, especially because it does some kind of file trickery to make earlier boot stages unnecessary (it looks like trickery to me because I don't know about ELF or multiboot)... they refer to it as a "static bootloader".
+1. Introduce a rule for building whichever new FVP boot driver has been created into kernel/Hakefile.
+2. Then create a new boot rule in platforms/Hakefile that depends on the generated image file and whatever modules are needed.
+
+Re. creating FVP boot driver---example code given doesn't cover A57 boot, which is what Barrelfish has a CPU driver for. I haven't tried just jamming the given boot code for the A32 or A55 onto the start of boot_entry.S or some such, but I'd also need a means of making the boot image.
