@@ -24,6 +24,28 @@ Here are listings of some events in ARMv7 boot and ARMv8 boot which happen at di
 4. **(CPU driver)** `arch_init`, init.c
 * _serial line_ initialized
 
+For reference, see the header comment on `boot_bsp_init`:
+```
+/* On entry:
+
+   Execution is starting in LOW addresses
+   Pointers to stack and multiboot are LOW addresses
+   Single core running (not guaranteed to be core 0)
+   CPU is in highest implemented exception level
+   MMU enabled, 4k translation granule, 1:1 mapping of all RAM
+   Little-endian mode
+   Core caches (L1&L2) and TLB enabled
+   Non-architectural caches disabled (e.g. L3)
+   Interrupts enabled
+   Generic timer initialized and enabled
+   >= 128KiB stack
+   ACPI tables available
+   Register x0 contains the multiboot magic value
+   Register x1 contains a pointer to multiboot image
+   Register x1 contains a pointer to top entry in the kernel stack
+ */
+```
+
 To get ARMv8 boot on FVPs we would need any of:
 1. A snippet of boot assembly that sets up [MMU, TLB, interrupts, etc.] like EFI + Hagfish does. (More details on requirements listed below...)
 2. Or add code to bring some of those things up in the CPU driver instead, which is where ARMv7 boot gets interrupts initialized.
