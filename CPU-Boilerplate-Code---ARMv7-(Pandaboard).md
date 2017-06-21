@@ -36,6 +36,7 @@ pointer relocate to their virtual address, and low mapping enabled but no longer
 * initialize exception stack pointers
 * relocate the KCB to new address (high memory)
 * initialize GIC
+* enable timer, output the SYS_CLK and frequency info
 * call arm_kernel_startup()
 
 # arm_kernel_startup() in /kernel/arch/armv7/startup_arch.c
