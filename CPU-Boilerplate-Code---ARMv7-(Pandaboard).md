@@ -47,7 +47,7 @@ pointer relocate to their virtual address, and low mapping enabled but no longer
 * try to enable interrupts (_they did nothing_)
 
 # spawn_bsp_init() in /kernel/arch/armv7/startup_arch.c
-This code is creating a DCB for the init process.
+This code is creating a DCB for the init process and then starting that process off.
 * spawn_init_common()
   * spawn_module() - spawn the init module - this does most of the heavy lifting for cap generation - it's also machine-independent, the first machine-independent code that's run. L1 and L2 CNodes are created for various
   * init_page_tables(): architecture-specific PT setup
@@ -64,3 +64,9 @@ This code is creating a DCB for the init process.
 * load_init_image()
   * call multiboot_find_module() to find the init module <- we need init module here
   * for Pandaboard this is armv7/sbin/init, which is built out of the /usr/init directory
+
+The most striking machine dependencies are:
+* device interfaces - these are most plainly visible on inspection of kernel/Hakefile
+  * different .c files are built for the differing boot and CPU drivers for the platforms under the armv7 architecture
+  * Mackerel generates differing header files for the serial line and other devices
+* early memory initialization, which is more CPU architecture dependent
