@@ -72,3 +72,6 @@ capability size to 128 bytes. On the other hand, we only need one capability per
 and thus the overhead of storing 128 byte sized capabilities is much smaller than for
 shadow page tables. The reason why the mapping state has to be inside the capabilities
 themselves is because capabilities are the only place in-kernel where state can be stored."
+
+### Derivation Hierarchy
+https://github.com/Harvard-PRINCESS/Guppy/blob/dev/capabilities/caps.png
