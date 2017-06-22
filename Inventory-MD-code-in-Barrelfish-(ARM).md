@@ -34,7 +34,7 @@
   * vfs_noblockdev - k1om
   * vfs_ramfs - arm
 ## startd
-* only the vfs lib included at build time: 
+* the vfs lib included at build time: 
   * vfs - x86
   * vfs_noblockdev - k1om
   * vfs_ramfs - arm
