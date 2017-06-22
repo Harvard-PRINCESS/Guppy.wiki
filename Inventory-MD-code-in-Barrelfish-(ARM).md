@@ -29,12 +29,12 @@
   * vfs_ramfs - arm
 * int_route_client lib: armv7 blocks driver_start function
 ## spawnd
-* vfs lib: 
+* only the vfs lib included at build time: 
   * vfs - x86
   * vfs_noblockdev - k1om
   * vfs_ramfs - arm
 ## startd
-* vfs lib: 
+* only the vfs lib included at build time: 
   * vfs - x86
   * vfs_noblockdev - k1om
   * vfs_ramfs - arm
