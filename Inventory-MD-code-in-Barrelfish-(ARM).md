@@ -23,7 +23,7 @@
 **octopus: propagate the events; kaluga: respond to those events**
 * arch_startup(): find all the cores, init the octopus, create octopus record for each core
 * omap44xx_startup(): find modules for pandaboard and start functions
-* vfs lib: 
+* vfs lib included at build time: 
   * vfs - x86
   * vfs_noblockdev - k1om
   * vfs_ramfs - arm
