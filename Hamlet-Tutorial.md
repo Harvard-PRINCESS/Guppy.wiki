@@ -7,7 +7,7 @@
 
 Hamlet is the domain-specific language (DSL) for defining the capability type system in Barrelfish.
 
-For example ([capabilities/caps.hl](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.hl)):
+For example ([capabilities/caps.hl](https://github.com/Harvard-PRINCESS/Guppy/blob/master/capabilities/caps.hl)):
 ```
 cap Memory abstract {
     address genpaddr base;  /* Physical base address of Memory object */
@@ -26,10 +26,10 @@ Read page 4 of the cap management documentation for a good glossary of capabilit
 
 ## Diagrams
 
-- [capabilities/caps.png](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.png) - diagram of capabilities in Barrelfish OS master HEAD
-- [doc/000-overview/cap_hierarchy.pdf](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/doc/000-overview/cap_hierarchy.pdf)
-- [doc/000-overview/cap_translation.pdf](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/doc/000-overview/cap_translation.pdf)
-- [doc/013-capability-mgmt/cap_types.dot](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/doc/013-capability-mgmt/cap_types.dot)
+- [capabilities/caps.png](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/capabilities/caps.png) - diagram of capabilities in Barrelfish OS master HEAD
+- [doc/000-overview/cap_hierarchy.pdf](https://github.com/Harvard-PRINCESS/Guppy/blob/master/doc/000-overview/cap_hierarchy.pdf)
+- [doc/000-overview/cap_translation.pdf](https://github.com/Harvard-PRINCESS/Guppy/blob/master/doc/000-overview/cap_translation.pdf)
+- [doc/013-capability-mgmt/cap_types.dot](https://github.com/Harvard-PRINCESS/Guppy/blob/master/doc/013-capability-mgmt/cap_types.dot)
 
 ## Hamlet/capabilities documentation
 
@@ -43,24 +43,24 @@ Read page 4 of the cap management documentation for a good glossary of capabilit
 ### Code Inventory
 
 #### User-level
-- [lib/barrelfish/capabilities.c](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/lib/barrelfish/capabilities.c) - user-level capability management stuff
-- [usr/monitor/capops](https://github.com/Harvard-PRINCESS/barrelfish/tree/master/usr/monitor/capops), [usr/monitor/capops/include](https://github.com/Harvard-PRINCESS/barrelfish/tree/master/usr/monitor/capops/include), [usr/tests/capops](https://github.com/Harvard-PRINCESS/barrelfish/tree/master/usr/tests/capops) - C code for user-level capabilities operations
+- [lib/barrelfish/capabilities.c](https://github.com/Harvard-PRINCESS/Guppy/blob/master/lib/barrelfish/capabilities.c) - user-level capability management stuff
+- [usr/monitor/capops](https://github.com/Harvard-PRINCESS/Guppy/tree/master/usr/monitor/capops), [usr/monitor/capops/include](https://github.com/Harvard-PRINCESS/Guppy/tree/master/usr/monitor/capops/include), [usr/tests/capops](https://github.com/Harvard-PRINCESS/Guppy/tree/master/usr/tests/capops) - C code for user-level capabilities operations
 
 #### Kernel-level
 
-- [capabilities/caps.hl](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.hl) - capabilities definition file
-- [tools/create_static_cap_dot.py](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/ools/create_static_cap_dot.py) - generate a dependency/hierarchy graph from a Hamlet file
-- [kernel/cap_delete.c](https://github.com/Harvard-PRINCESS/barrelfish/tree/master/kernel/cap_delete.c) - Kernel capability delete code
-- [kernel/include/cap_predicates.h](https://github.com/Harvard-PRINCESS/barrelfish/tree/master/kernel/include/cap_predicates.h) - capability pre-declares (?)
-- [include/barrelfish_kpi/capabilities.h](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/include/barrelfish_kpi/capabilities.h) - required capabilities definitions
+- [capabilities/caps.hl](https://github.com/Harvard-PRINCESS/Guppy/blob/master/capabilities/caps.hl) - capabilities definition file
+- [tools/create_static_cap_dot.py](https://github.com/Harvard-PRINCESS/Guppy/blob/master/ools/create_static_cap_dot.py) - generate a dependency/hierarchy graph from a Hamlet file
+- [kernel/cap_delete.c](https://github.com/Harvard-PRINCESS/Guppy/tree/master/kernel/cap_delete.c) - Kernel capability delete code
+- [kernel/include/cap_predicates.h](https://github.com/Harvard-PRINCESS/Guppy/tree/master/kernel/include/cap_predicates.h) - capability pre-declares (?)
+- [include/barrelfish_kpi/capabilities.h](https://github.com/Harvard-PRINCESS/Guppy/blob/master/include/barrelfish_kpi/capabilities.h) - required capabilities definitions
 - build/x86_64/capabilities/*.c - Hamlet capabilities output C
-- [include/arch/x86/barrelfish/iocap_arch.h](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/arch/x86/barrelfish/iocap_arch.h) - IO capabilities for multiple sizes for different architectures
+- [include/arch/x86/barrelfish/iocap_arch.h](https://github.com/Harvard-PRINCESS/Guppy/blob/master/arch/x86/barrelfish/iocap_arch.h) - IO capabilities for multiple sizes for different architectures
 
 #### Hamlet language source
-- [tools/hamlet/Main.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/Main.lhs) - Hamlet executable entry point
-- [tools/hamlet/Parser.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/Parser.lhs) - Hamlet syntax specification
-- [tools/hamlet/HamletAst.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/HamletAst.lhs) - Hamlet AST...
-- [tools/hamlet/HamletBackend.lhs](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/tools/hamlet/HamletBackend.lhs) - Hamlet Backend...
+- [tools/hamlet/Main.lhs](https://github.com/Harvard-PRINCESS/Guppy/blob/master/tools/hamlet/Main.lhs) - Hamlet executable entry point
+- [tools/hamlet/Parser.lhs](https://github.com/Harvard-PRINCESS/Guppy/blob/master/tools/hamlet/Parser.lhs) - Hamlet syntax specification
+- [tools/hamlet/HamletAst.lhs](https://github.com/Harvard-PRINCESS/Guppy/blob/master/tools/hamlet/HamletAst.lhs) - Hamlet AST...
+- [tools/hamlet/HamletBackend.lhs](https://github.com/Harvard-PRINCESS/Guppy/blob/master/tools/hamlet/HamletBackend.lhs) - Hamlet Backend...
 
 For a much longer list of files to read (run in root of Barrelfish repository)...
 
@@ -74,10 +74,10 @@ $ find . -name "*capabilities*" | grep -v ".git" | grep -v "depend"
 
 ## How to write a Hamlet file and understand what it means
 
-- Add your Hamlet code to [capabilities/caps.hl](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/capabilities/caps.hl)  (read the diagrams to see the syntax for how to specify dependency relations).
-- If you want your capability to be required, add your struct header to [include/barrelfish_kpi/capabilities.h](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/include/barrelfish_kpi/capabilities.h).
+- Add your Hamlet code to [capabilities/caps.hl](https://github.com/Harvard-PRINCESS/Guppy/blob/master/capabilities/caps.hl)  (read the diagrams to see the syntax for how to specify dependency relations).
+- If you want your capability to be required, add your struct header to [include/barrelfish_kpi/capabilities.h](https://github.com/Harvard-PRINCESS/Guppy/blob/master/include/barrelfish_kpi/capabilities.h).
 - Add capabilities to your user programs.
-    - For a good example, see [usr/pci/pci.c](https://github.com/Harvard-PRINCESS/barrelfish/blob/master/usr/pci/pci.c)
+    - For a good example, see [usr/pci/pci.c](https://github.com/Harvard-PRINCESS/Guppy/blob/master/usr/pci/pci.c)
     - Read `lib/barrelfish/capabilities.c` and `usr/monitor/capops` to see how to use capabilities in your user code.
 
 Compiling Hamlet (on it's own):
