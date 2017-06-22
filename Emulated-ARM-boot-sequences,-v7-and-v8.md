@@ -76,4 +76,6 @@ For an ARMv8 FVP boot, we'd need a boot image. This needs something like arm_boo
 1. Introduce a rule for building whichever new FVP boot driver has been created into kernel/Hakefile.
 2. Then create a new boot rule in platforms/Hakefile that depends on the generated image file and whatever modules are needed.
 
-Re. creating FVP boot driver---example code given doesn't cover A57 boot, which is what Barrelfish has a CPU driver for. I haven't tried just jamming the given boot code for the A32 or A55 onto the start of boot_entry.S or some such, but I'd also need a means of making the boot image.
+Re. creating FVP boot driver---example code given doesn't cover A57 boot, which is what Barrelfish has a CPU driver for. I haven't tried just jamming the given boot code for the A32 or A55 onto the start of boot_entry.S or some such. It seems that `arm_bootimage` will function for assembling a boot image for ARMv8 as well; the problem is to find some low-level code for bringing up MMU and such.
+
+We've looked at Das U-Boot code for ARM and Tegra, unclear that there is code that will function for this. I am also wondering about the few fleshed-out ARMv8 boot architectures in there; if ARMv8 is sufficiently standardized, code for those CPUs will work as well.
