@@ -47,16 +47,20 @@ pointer relocate to their virtual address, and low mapping enabled but no longer
 * try to enable interrupts (_they did nothing_)
 
 # spawn_bsp_init() in /kernel/arch/armv7/startup_arch.c
+This code is creating a DCB for the init process.
 * spawn_init_common()
-  * spawn_module() - spawn the init module
-  * init_page_tables()
-    * create the page table (l1 and l2) and memset to 0 (L1 has 4096 entries and L2 has 256 entries)
-    * caps_create_new() - map page tables into page CN, increase page CN (capability num ?)
+  * spawn_module() - spawn the init module - this does most of the heavy lifting for cap generation - it's also machine-independent, the first machine-independent code that's run. L1 and L2 CNodes are created for various
+  * init_page_tables(): architecture-specific PT setup
+    * create L1 and L2 PTs and memset to 0 (L1 has 4096 entries and L2 has 256 entries)
+    * caps_create_new() - the architecture specific PT caps are created here, and the PTs we just made are mapped into them. We're incrementing a pointer each time to lay them out sequentially in memory.
     * connect L1 entries to the corresponding L2 entries
-    * paging_context_switch()
-  * spawn_init_map() - map frames into init process address space (for l2)
+    * paging_context_switch(): activate the freshly constructed page table, dump every cache in the universe
+  * spawn_init_map() - map the dispatcher into virtual memory
+  * find memory-mapped device region
   * create cap to the devices and store it in TASKCN_SLOT_IO (_some problems here_)
-  * initialize dispatcher and get its vspace addr
+  * initialize dispatcher and hand its vspace addr to itself
   * dump_dispatcher()
+  * at this point init's DCB is good to go
 * load_init_image()
   * call multiboot_find_module() to find the init module <- we need init module here
+  * for Pandaboard this is armv7/sbin/init, which is built out of the /usr/init directory
