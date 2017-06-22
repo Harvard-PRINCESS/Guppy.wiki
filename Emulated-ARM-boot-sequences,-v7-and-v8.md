@@ -1,5 +1,7 @@
 ## Gist
-Barrelfish main tree ARMv7 and ARMv8 boot differently. ARMv8 boot has a lot more in the way of state expectations because it's happening following EFI bootloader; ARMv7 has to set everything up from something like scratch.
+The main job of boot through CPU driver setup is to create conditions for the init domain to run: memory gets mapped, interrupts are set up, and the init DCB is created.
+
+Barrelfish main tree ARMv7 and ARMv8 boot differently. ARMv8 boot has way more environmental expectations because it's happening following EFI bootloader; ARMv7 has to set everything up from something like scratch.
 
 ## Boot Sequences
 Here are listings of some events in ARMv7 boot and ARMv8 boot which happen at different times and places. Later stages depend on the setup performed by the earlier ones, and the boot/CPU drivers handle very different things between v7 and v8, so I expect adapting the extant v8 code to boot on an FVP will take some coding.
