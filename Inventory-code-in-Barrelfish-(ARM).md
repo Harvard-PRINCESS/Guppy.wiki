@@ -6,16 +6,9 @@
 # user modules
 
 * [init](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM):-init)
+* [mem_serv](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM):-mem_serv)
+* [monitor](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM):-monitor)
 
-## mem_serv
-* arch-specific MAXSIZEBITS (the max size of memory in allocator)
-* guess_physicall_addr_start(): find the smallest physical address (Pandaboard is different)
-## monitor
-**arch directory is totally MD**
-* the way to initialize monitor running on app core (not bsp core)
-* the way to connect and bind monitor to request handler
-* monitor server setup
-* invoke_monitor_get_arch_id(): get local arch-specific core ID
 ## ramfsd: MI
 ## skb: MI
 ## kaluga
