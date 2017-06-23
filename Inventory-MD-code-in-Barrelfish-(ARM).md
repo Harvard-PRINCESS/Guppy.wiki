@@ -22,6 +22,9 @@ init does many things whose implementations are **machdep** or low level _librar
     * initialize_monitor: monitor IO assignment, monitor system memory cap assignment
   * _LMP_ is used extensively via `lmp_chan.h`
 
+brief direct machdep index: capability invocations
+brief dependency index: lib/barrelfish, lib/mm, lib/spawndomain, LMP
+
 ## mem_serv
 * arch-specific MAXSIZEBITS (the max size of memory in allocator)
 * guess_physicall_addr_start(): find the smallest physical address (Pandaboard is different)
