@@ -23,6 +23,7 @@ init does many things whose implementations are **machdep** or low level _librar
   * _LMP_ is used extensively via `lmp_chan.h`
 
 brief direct machdep index: capability invocations
+
 brief dependency index: lib/barrelfish, lib/mm, lib/spawndomain, LMP
 
 ## mem_serv
