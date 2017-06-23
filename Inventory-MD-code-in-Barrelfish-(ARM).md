@@ -8,7 +8,7 @@
 Init domain code itself is almost totally constant across machines.
 
 Machine-dependent segments:
-* arch-specific paths for monitor and mem_serve modules - `MONITOR_NAME` and `MEM_SERV_NAME` preprocessor `#define`s in [init.c](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/usr/init/init.c#L24)
+* arch-specific paths for monitor and mem_serve modules - `MONITOR_NAME` and `MEM_SERV_NAME` preprocessor #defines in [init.c](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/usr/init/init.c#L24)
 
 Machine-dependent dependencies:
 init does many things whose implementations are **machdep** or rely on low level _libraries_
@@ -19,7 +19,7 @@ init does many things whose implementations are **machdep** or rely on low level
   * [cleaning up](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/usr/init/init.c#L160) the multiboot mapping: [manipulates](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/lib/spawndomain/multiboot.c#L151) **vspaces**, which are machine dependent as heck
   * the initialize fxns live in [spawn.c](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/usr/init/spawn.c) and both rely on _libbarrelfish_
     * initialize_mem_serv
-    * initialize_monitor: monitor IO assignment, monitor system memory cap assignment are also controlled by `#define`s
+    * initialize_monitor: monitor IO assignment, monitor system memory cap assignment are also controlled by #defines
   * _LMP_ is used extensively via `lmp_chan.h`
 
 brief direct machdep index: capability invocations
