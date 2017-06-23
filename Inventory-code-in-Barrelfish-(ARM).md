@@ -8,9 +8,9 @@
 * [init](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM):-init)
 * [mem_serv](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM):-mem_serv)
 * [monitor](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM):-monitor)
+* ramfsd is MI
+* skb is MI
 
-## ramfsd: MI
-## skb: MI
 ## kaluga
 **octopus: propagate the events; kaluga: respond to those events**
 * arch_startup(): find all the cores, init the octopus, create octopus record for each core
