@@ -19,7 +19,7 @@ init does many things whose implementations are **machdep** or rely on low level
   * [cleaning up](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/usr/init/init.c#L160) the multiboot mapping: [manipulates](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/lib/spawndomain/multiboot.c#L151) **vspaces**, which are machine dependent as heck
   * the initialize fxns live in [spawn.c](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/usr/init/spawn.c) and both rely on _libbarrelfish_
     * initialize_mem_serv
-    * initialize_monitor: monitor IO assignment, monitor system memory cap assignment
+    * initialize_monitor: monitor IO assignment, monitor system memory cap assignment are also controlled by `#define`s
   * _LMP_ is used extensively via `lmp_chan.h`
 
 brief direct machdep index: capability invocations
