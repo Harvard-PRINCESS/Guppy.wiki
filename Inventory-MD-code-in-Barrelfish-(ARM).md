@@ -11,7 +11,7 @@ Machine-dependent segments:
 * arch-specific paths for monitor and mem_serve modules - `MONITOR_NAME` and `MEM_SERV_NAME` preprocessor `#define`s in [init.c](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/usr/init/init.c#L24)
 
 Machine-dependent dependencies:
-init does many things whose implementations are **machdep** or low level _libraries_
+init does many things whose implementations are **machdep** or rely on low level _libraries_
 * in [init.c main](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/usr/init/init.c#L253) method: to make modules runnable: arch-specific methods to invoke dispatcher and capability
   * **invoke_kernel_get_code_id** is a system-dependent kernel cap invocation
   * disp_set_core_id from _libbarrelfish_ uses **curdispatcher()** which is machine-dependent - generally, passing to _libbarrelfish_ means you're getting close to machdep stuff
