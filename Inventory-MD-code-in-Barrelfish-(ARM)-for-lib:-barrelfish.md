@@ -16,10 +16,10 @@
 
 * debug.c 
 
-  * debug_dump() - dumps registers that represent dispatcher state. Called from lib/barrelfish/dispatch.c
-  * debug_call_chain() - not used. commented in lib/barrelfish/dispatch.c
-  * debug_print_save_area() - calls debug_dump. Called from lib/barrelfish/dispatch.c
-  * **summary**: these three functions are called from lib/barrelfish/dispatch.c. Their definitions are selected by the Hake system choosing the correct lib/barrelfish/arch/[insert arch name] folder and not by gross arch ifdefs in lib/barrelfish/dispatch.c
+  * debug_dump() - dumps registers that represent dispatcher state.
+  * debug_call_chain() - not used.
+  * debug_print_save_area() - calls debug_dump.
+  * **summary**: these three functions are only mentioned in lib/barrelfish/dispatch.c. Their definitions are selected by the Hake system choosing the correct lib/barrelfish/arch/[insert arch name] folder and not by gross arch ifdefs in lib/barrelfish/dispatch.c
 
 * dispatch.c
 
