@@ -5,6 +5,10 @@
 
 # user modules
 
+(ideally the pages will also contain: high-level functionality, list of arch-dependent portions, their high-level functionality, and links to lib descriptions)
+
+## factored out
+
 * [init](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM):-init)
 * [mem_serv](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM):-mem_serv)
 * [monitor](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM):-monitor)
