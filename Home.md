@@ -30,11 +30,11 @@ Welcome to the Guppy wiki!
 # Project Information
 
 ## Communications
-* Challenge Problem 2 discussion - [Phase 2 CP2 LL discussion notes](https://github.com/Harvard-PRINCESS/Guppy/wiki/Phase-2-CP2-LL-discussion-notes)
-* ETH Q&A - [Q&A with ETH, 2 June 2017](https://github.com/Harvard-PRINCESS/Guppy/wiki/Q&A-with-ETH,-2-June-2017)
+* [Phase 2 CP2 LL discussion notes](https://github.com/Harvard-PRINCESS/Guppy/wiki/Phase-2-CP2-LL-discussion-notes)
+* [Q&A with ETH, 2 June 2017](https://github.com/Harvard-PRINCESS/Guppy/wiki/Q&A-with-ETH,-2-June-2017)
 
 ## Internal
-* [PRINCESS Git Workflow](https://github.com/Harvard-PRINCESS/Guppy/wiki/PRINCESS-GIT-WORKFLOW)
 * [Home](https://github.com/Harvard-PRINCESS/Guppy/wiki/Home)
+* [PRINCESS Git Workflow](https://github.com/Harvard-PRINCESS/Guppy/wiki/PRINCESS-GIT-WORKFLOW)
 * [Standup Notes (Running List)](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BStandup-Notes%5D-(Running-List))
 * [Automated testing for Barrelfish OS: Design](https://github.com/Harvard-PRINCESS/Guppy/wiki/Automated-testing-for-Barrelfish-OS:-Design)
