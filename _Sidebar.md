@@ -7,11 +7,11 @@
 
 ## Build/Run
 * build
-  * on ARMv7/Pandaboard - [Build Barrelfish ARMv7 on Pandaboard](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-ARMv7-on-Pandaboard)
-  * on x86_64/QEMU - [Build Barrelfish x86_64 on QEMU](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-x86_64-on-QEMU)
+  * [Build Barrelfish ARMv7 on Pandaboard](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-ARMv7-on-Pandaboard)
+  * [Build Barrelfish x86_64 on QEMU](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-x86_64-on-QEMU)
 * run user programs
-  * on ARMv7 - [Run a user program on Barrelfish ARMv7](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-ARMv7)
-  * on x86_64 - [Run a user program on Barrelfish x86_64](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-x86_64)
+  * [Run a user program on Barrelfish ARMv7](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-ARMv7)
+  * [Run a user program on Barrelfish x86_64](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-x86_64)
 
 ## Code
 * boot process
