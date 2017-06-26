@@ -1,3 +1,6 @@
+* [spawndomain](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM)-for-lib:-spawndomain)
+* [barrelfish](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM)-for-lib:-barrelfish)
+
 # acpica 
 * not designed for armv7
 # pci 
@@ -13,14 +16,6 @@
 * execution on an alternative stack (assembly code included)
 * AWE execution (assembly code included)
 * per-thread state
-# spawndomain 
-**(it has arch directory)**
-* the way to load elf image
-  * different binary loaded
-  * different section header type
-* the way to setup dispatcher registers
-* use spawn_setup_vspace() to call vspace_create() to setup vspace, different VNode type to create in memory\
-* use spawn_determine_cputype() to return cpu type of the image 
 # bench 
 **(it has arch directory)**
 * the way to initialize benchmark library
@@ -31,15 +26,6 @@
 * newlib:
   * libc
   * libm
-# barrelfish 
-**(it has arch directory)**
-* domain.c 
-  * x86 share LDT state between all dispatchers, but ARM doesn't have LDT 
-  * spanning a domain fails in ARM
-* dispatcher context switch (low level C code)
-* vnode setup and page mappings
-* system call wrappers
-* debug stuff
 # numa
 * different page size
 # posixcompat
