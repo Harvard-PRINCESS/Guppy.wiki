@@ -1,4 +1,9 @@
-# acpica & pci & acpi_client - not designed for armv7
+# acpica 
+* not designed for armv7
+# pci 
+* not designed for armv7
+# acpi_client 
+* not designed for armv7
 # octopus
 * 32-bit arch needs (uint32_t) constraint
 # pager
