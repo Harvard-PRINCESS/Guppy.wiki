@@ -28,11 +28,11 @@
 ## Project Information
 
 ### Communications
-* Challenge Problem 2 discussion - [Phase 2 CP2 LL discussion notes](https://github.com/Harvard-PRINCESS/Guppy/wiki/Phase-2-CP2-LL-discussion-notes)
-* ETH Q&A - [Q&A with ETH, 2 June 2017](https://github.com/Harvard-PRINCESS/Guppy/wiki/Q&A-with-ETH,-2-June-2017)
+* [Phase 2 CP2 LL discussion notes](https://github.com/Harvard-PRINCESS/Guppy/wiki/Phase-2-CP2-LL-discussion-notes)
+* [Q&A with ETH, 2 June 2017](https://github.com/Harvard-PRINCESS/Guppy/wiki/Q&A-with-ETH,-2-June-2017)
 
 ### Internal
-* git branch workflow - [PRINCESS Git Workflow](https://github.com/Harvard-PRINCESS/Guppy/wiki/PRINCESS-GIT-WORKFLOW)
-* index - [Home](https://github.com/Harvard-PRINCESS/Guppy/wiki/Home)
-* standup notes - [[Standup Notes] (Running List)](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BStandup-Notes%5D-(Running-List))
-* test harness - [Automated testing for Barrelfish OS: Design](https://github.com/Harvard-PRINCESS/Guppy/wiki/Automated-testing-for-Barrelfish-OS:-Design)
+* [PRINCESS Git Workflow](https://github.com/Harvard-PRINCESS/Guppy/wiki/PRINCESS-GIT-WORKFLOW)
+* [Home](https://github.com/Harvard-PRINCESS/Guppy/wiki/Home)
+* [Standup Notes (Running List)](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BStandup-Notes%5D-(Running-List))
+* [Automated testing for Barrelfish OS: Design](https://github.com/Harvard-PRINCESS/Guppy/wiki/Automated-testing-for-Barrelfish-OS:-Design)
