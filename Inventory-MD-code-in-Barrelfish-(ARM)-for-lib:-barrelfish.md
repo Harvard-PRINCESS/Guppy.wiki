@@ -21,23 +21,6 @@
   * debug_print_save_area() - calls debug_dump.
   * **summary**: these three functions are only mentioned in lib/barrelfish/dispatch.c. Their definitions are selected by the Hake system choosing the correct lib/barrelfish/arch/[insert arch name] folder and not by gross arch ifdefs in lib/barrelfish/dispatch.c
 
-* dispatch.c
-
-  * run_entry()
-  * pagefault_entry()
-  * disabled_pagefault_entry()
-  * trap_entry()
-  * disp_resume_context_epilog()
-  * disp_switch_epilog()
-  * disp_save_epilog()
-  * disp_save_rm_kcb_epilog()
-  * disp_resume_context()
-  * disp_save_context()
-  * disp_resume()
-  * disp_switch()
-  * disp_save()
-  * disp_save_rm_kcb()
-  * disp_arch_init()
 
 * entry.S
 
@@ -45,6 +28,22 @@
   * pagefault_entry()
   * disabled_pagefault_entry()
   * trap_entry() 
+  * **summary**: these functions are loaded as function pointers to the dispatcher handle in disp_arch_init() in lib/barrelfish/arch/arm/dispatch.c
+
+* dispatch.c
+
+  * disp_resume_context_epilog()
+  * disp_switch_epilog()
+  * disp_save_epilog()
+  * disp_save_rm_kcb_epilog()
+  * disp_resume_context() - loaded as function pointer to dispatcher handle in disp_arch_init() in lib/barrelfish/arch/arm/dispatch.c
+  * disp_save_context()
+  * disp_resume()
+  * disp_switch()
+  * disp_save()
+  * disp_save_rm_kcb()
+
+  * disp_arch_init() - This function handles the MD dispatcher setup and is called by disp_init_disabled() in lib/barrelfish/dispatch.c, a function that additionally handles some MI dispatcher setup. The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert arch name]/dispatch.c
 
 * pmap_arch.c
 
