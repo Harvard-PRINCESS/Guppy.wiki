@@ -15,10 +15,10 @@
 
 ## Code
 * boot process
-  * ARMv7 - [CPU Boilerplate Code ARMv7 (Pandaboard)](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---ARMv7-(Pandaboard))
-  * x86_64 - [CPU Boilerplate Code x86_64 (QEMU)](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---x86_64-(QEMU))
-* functionality mapping - [[OPEN FOR DISCUSSION] Barrelfish Source Tree to Functionality mapping](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BOPEN-FOR-DISCUSSION%5D-Barrelfish-Source-Tree-to-Functionality-mapping)
-* syscalls - [Syscall details](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details)
+  * [CPU Boilerplate Code ARMv7 Pandaboard](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---ARMv7-(Pandaboard))
+  * [CPU Boilerplate Code x86_64 QEMU](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---x86_64-(QEMU))
+* [OPEN FOR DISCUSSION: Barrelfish Source Tree to Functionality mapping](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BOPEN-FOR-DISCUSSION%5D-Barrelfish-Source-Tree-to-Functionality-mapping)
+* [Syscall details](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details)
 
 ## DSLs
 * [Barrelfish DSL Summaries](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSL-Summaries)
@@ -32,7 +32,7 @@
 * [Q&A with ETH, 2 June 2017](https://github.com/Harvard-PRINCESS/Guppy/wiki/Q&A-with-ETH,-2-June-2017)
 
 ### Internal
-* [PRINCESS Git Workflow](https://github.com/Harvard-PRINCESS/Guppy/wiki/PRINCESS-GIT-WORKFLOW)
 * [Home](https://github.com/Harvard-PRINCESS/Guppy/wiki/Home)
+* [PRINCESS Git Workflow](https://github.com/Harvard-PRINCESS/Guppy/wiki/PRINCESS-GIT-WORKFLOW)
 * [Standup Notes (Running List)](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BStandup-Notes%5D-(Running-List))
 * [Automated testing for Barrelfish OS: Design](https://github.com/Harvard-PRINCESS/Guppy/wiki/Automated-testing-for-Barrelfish-OS:-Design)
