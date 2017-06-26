@@ -9,3 +9,87 @@
 * vnode setup and page mappings
 * system call wrappers
 * debug stuff
+
+
+
+# Functions defined in lib/barrelfish/arch/armm
+
+* debug.c 
+
+  * debug_dump()
+  * debug_call_chain()
+  * debug_print_save_area()
+
+* dispatch.c
+
+  * run_entry()
+  * pagefault_entry()
+  * disabled_pagefault_entry()
+  * trap_entry()
+  * disp_resume_context_epilog()
+  * disp_switch_epilog()
+  * disp_save_epilog()
+  * disp_save_rm_kcb_epilog()
+  * disp_resume_context()
+  * disp_save_context()
+  * disp_resume()
+  * disp_switch()
+  * disp_save()
+  * disp_save_rm_kcb()
+  * disp_arch_init()
+
+* entry.S
+
+  * run_entry()
+  * pagefault_entry()
+  * disabled_pagefault_entry()
+  * trap_entry() 
+
+* pmap_arch.c
+
+  * vregion_flags_to_kpi_paging_flags()
+  * is_overlapping()
+  * has_vnode()
+  * find_vnode()
+  * inside_region()
+  * remove_vnode()
+  * remove_empty_vnodes()
+  * alloc_vnode()
+  * get_ptable()
+  * find_ptable()
+  * do_single_map()
+  * do_map()
+  * max_slabs_required()
+  * max_slabs_required_large()
+  * refill_slabs()
+  * map()
+  * do_single_unmmap()
+  * unmap()
+  * determine_addr()
+  * determine_addr_raw()
+  * do_single_modify_flags()
+  * modify_flags()
+  * lookup()
+  * serialise()
+  * deserialise()
+  * pmap_init()
+  * pmap_current_init()
+
+* sys_debug.c
+
+  * sys_debug_get_tsc_per_ms()
+  * sys_debug_hardware_timer_read()
+  * sys_debug_hardware_timer_hertz_read()
+  * sys_debug_hardware_global_timer_read()
+  * sys_debug_create_irq_src_cap()
+
+* syscall.S
+
+  * syscall()
+  * swi_done()
+
+* syscalls.c
+
+  * sys_armv7_cache_clean_pou()
+  * sys_armv7_cache_clean_poc()
+  * sys_armv7_cache_invalidate()
