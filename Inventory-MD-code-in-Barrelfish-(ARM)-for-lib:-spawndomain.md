@@ -12,8 +12,41 @@ To outline the init workflow for spawning:
 2. by inspecting the produced spawninfo object, copy capabilities (`cap_copy`, in [lib/barrelfish](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM)-for-lib:-barrelfish) not spawndomain) over to the spawned dispatcher---for instance the root cnode cap, in the case of the memory server, or the kernel cap + a number of task-related caps, in the case of the monitor. in both cases endpoint caps are also passed along by modifying the spawninfo object.
 3. finally, `spawn_run` and `spawn_free` are called. `spawn_run` just makes a call to `invoke_dispatcher`; `spawn_free` destroys certain caps---these were used in the generation of the DCB and are no longer needed locally.
 
-## arch-specific
-**spawndomain has an arch directory**
+## spawninfo struct exegesis
+The top few entries---rootcn, taskcn, segcn, and pagecn---are used to store references to critical CNodes used by the dispatcher (details to follow). Many of these are set up in `spawn_setup_cspace`; others in `spawn_dispatcher_frame`.
+
+* rootcn is the root L1 CNode of the new dispatcher's cspace.
+* taskcn is an L2 CNode holding a diverse variety of caps---see [here](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/barrelfish_kpi/init.h#L80) for enum listing. In the spawninfo struct, taskcn serves as a quick reference to the CNode referred to by the first slot of rootcn.
+* rootcn_cap is a capability to the L1 CNode.
+* dispframe is a capability to the piece of memory used by the dispatcher.
+
+## functions
+* spawndomain exposes four endpoints for spawning new domains:
+  * `spawn_load_image`
+  * `spawn_load_with_args`
+  * `spawn_load_with_bootinfo`
+  * `spawn_span_domain`
+* `spawn_setup_cspace` is used by all four endpoints to set up the initial cspace layout
+* `spawn_setup_dispatcher` initializes much of the rest of the dispatcher
+
+### spawn_setup_cspace
+CSpace setup is a major part of dispatcher setup. Following is an overview of the sequence of events:
+1. root CNode rootcn is created
+2. task CNode taskcn is created
+3. slot_alloc CNode (?) is created under root
+4. slot_alloc is called to allocate memory for DCB
+5. `dispatcher_create` is invoked to retype this memory to a dispatcher---this allows the cap to be invoked to start off the dispatcher but _does not_ initialize the dispatcher; this occurs later in the spawn process
+6. the DCB cap is also installed into a slot in taskcn
+7. the dispatcher receives an endpoint to itself by retyping the DCB cap into a slot in taskcn
+8. child tracing (?) is set up
+9. RAM is allocated, and basecn (?) becomes populated by one large retyped RAM type
+
+### spawn_setup_dispatcher
+
+
+## arch-specific functions
+**spawndomain has an arch directory!**
+
 * the way to load elf image
   * different binary loaded
   * different section header type
