@@ -18,7 +18,7 @@
   * [CPU Boilerplate Code ARMv7 Pandaboard](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---ARMv7-(Pandaboard))
   * [CPU Boilerplate Code x86_64 QEMU](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---x86_64-(QEMU))
 * [OPEN FOR DISCUSSION: Barrelfish Source Tree to Functionality mapping](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BOPEN-FOR-DISCUSSION%5D-Barrelfish-Source-Tree-to-Functionality-mapping)
-* [Syscall details](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details)
+* [Inventory of ARM Bfish code](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-code-in-Barrelfish-(ARM))
 
 ## DSLs
 * [Barrelfish DSL Summaries](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSL-Summaries)
