@@ -21,7 +21,7 @@
   * **summary**: these three functions are only mentioned in lib/barrelfish/dispatch.c. Their definitions are selected by the Hake system choosing the correct lib/barrelfish/arch/[insert arch name] folder and not by gross arch ifdefs in lib/barrelfish/dispatch.c
 
 
-* **entry.S**: This file contains four assembly functions, all of which's pointers are loaded into the dispatcher handle during dispatcher setup (disp_arch_init() in lib/barrelfish/arch/arm/dispatch.c)
+* **entry.S**: This file contains four assembly functions, all of whose pointers are loaded into the dispatcher handle during MD dispatcher setup by disp_arch_init() in lib/barrelfish/arch/arm/dispatch.c.
   * run_entry() - sets up and calls disp_run()
   * pagefault_entry() - sets up and calls disp_pagefault()
   * disabled_pagefault_entry() -  sets up and calls disp_pagefault_disabled()
@@ -40,7 +40,7 @@
   * disp_save()
   * disp_save_rm_kcb()
 
-  * disp_arch_init() - This function handles the MD dispatcher setup and is called by disp_init_disabled() in lib/barrelfish/dispatch.c, which also handles additional MI setup. MD dispatcher setup involves registering pointers in the dispatcher handle to several functions. These include the four listed above in entry.S, as well as disp_resume_context() mentioend just above in this bullet list.
+  * disp_arch_init() - This function handles the MD dispatcher setup and is called by disp_init_disabled() in lib/barrelfish/dispatch.c, which also handles additional MI setup. MD dispatcher setup involves registering pointers in the dispatcher handle to several functions. These include the four listed above in entry.S, as well as disp_resume_context() mentioned just above in this bullet list.
 
 
 The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert arch name]/dispatch.c.
