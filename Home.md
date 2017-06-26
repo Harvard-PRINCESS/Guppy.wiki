@@ -23,8 +23,8 @@ Welcome to the Guppy wiki!
 * syscalls - [Syscall details](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details)
 
 ## DSLs
-* overview - [Barrelfish DSL Summaries](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSL-Summaries)
-  * notes - [Barrelfish DSLs Notes from Ming](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSLs---Notes-from-Ming)
+* [DSL Summaries](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSL-Summaries)
+  * [DSLs Notes from Ming](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSLs---Notes-from-Ming)
 * Hamlet - [Hamlet Tutorial](https://github.com/Harvard-PRINCESS/Guppy/wiki/Hamlet-Tutorial)
 
 # Project Information
