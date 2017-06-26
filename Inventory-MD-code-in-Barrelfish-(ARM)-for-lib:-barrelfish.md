@@ -16,7 +16,7 @@
 
 * debug.c 
 
-  * debug_dump()
+  * debug_dump() - dumps registers that represent dispatcher state. Called from lib/barrelfish/dispatch.c
   * debug_call_chain()
   * debug_print_save_area()
 
