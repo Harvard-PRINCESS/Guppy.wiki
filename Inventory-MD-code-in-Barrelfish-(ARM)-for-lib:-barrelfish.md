@@ -95,3 +95,91 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
   * sys_armv7_cache_clean_pou()
   * sys_armv7_cache_clean_poc()
   * sys_armv7_cache_invalidate()
+
+# Functions defined in lib/barrelfish and used in /usr (modules)
+  **ignore /usr/bench, /usr/tests, /usr/example modules**
+ ### bulk_transfer.c
+ * bulk_init():
+   * module bcached/service.c: new_client_handler() init a new client handler and get remove_trigger_response
+ * bulk_create():
+   * module replay/master.c: slaves_connect() create new bulk and initialize bulk transfer for slave
+ * bulk_alloc():
+   * module replay/master.c: slave_push_work() allocate bulk and push work for slave
+ * bulk_buf_copy():
+   * module replay/master.c: slave_push_work() copy data to bulk buffer and push work for slave
+ * bulk_free():
+   * module replay/master.c: task_completed_handler() task done and free bulk; slave_push_work() free bulk before error return
+
+ ### capabilities.c
+ * cap_retype():
+   * module acpi/acpi_allocators.c: acpi_allocators_init() initialize the acpi allocators
+   * module init/init.c: main() create endpoint type to self
+   * module init/mem_alloc.c: initialize_ram_alloc() setup local memory allocator for init module to use
+   * module monitor/main.c: boot_app_core() create the self endpoint and retype dispatcher to self endpoint
+   * module kaluga/start_pci.c: pci_change_event() create int_scr cap for irq
+   * module drivers/cpuboot/common.c: create_or_get_kcp_cap() create kcp cap
+ * cap_delete(): * error handle
+   * module arrakismon/vmkitmon.c: spawn_with_caps_handler()
+   * module monitor/capops/copy.c: request_copy__rx(); capops_copy()
+   * module monitor/capops/capsend.c: find_cap__rx_handler() delete temporary cap
+   * module monitor/capops/delete.c: send_new_ram_cap()
+   * module monitor/capops/retrieve.c: retrieve_request__rx()
+   * module mem_serv/mem_serv.c: allocate_response_done()
+   * module kaluga/start_cpu.c: delete_inheritcn() delete associated inherit cnode
+   * module mem_serv_dist/hybrid_support.c: allocate_reponse_done()
+   * module mem_serv_dist/thc_support.c: percore_allocate_handler()
+   * module drivers/e10k/e10k_qdriver.c: idc_terminate_queue()
+   * module drivers/solarflare/sfn5122f_qdriver.c: terminate_queue_0()
+   * module spawnd/service.c: spawn_with_caps_common()
+ * cap_revoke():
+   * module spawnd/service.c: cleanup_cap() revoke cap and then destroy it
+ * cap_destroy():
+   * module acpi/acpica_osglue.c: AcpiOsUnmapMemory()
+   * module arrakismon/vmkitmon.c: spawn_arrakis()
+   * module monitor/ump_support.c, boot.c, queue.c, inter.c, multihop_support.c, domain.c, monitor_server.c
+   * module monitor/capops/copy.c: recv_copy_result__fwd(); recv_copy_result__src()
+   * module monitor/capops/capsend.c: update_owner__rx_handler()
+   * module monitor/capops/move.c: free_owner_recv_cap()
+   * module ramfsd/main.c: multiboot_cap_reply() move cap into multiboot cnode and delete src
+   * module ramfsd/service.c: ramfs_bulk_init() error handle
+   * module mem_serv_dist/mem_serv.c: slab_refill() error handle
+   * module bcached/main.c: create_cache_mem() error handle
+   * module drivers: arch-specific boot_arch.c
+   * module drivers/xeon_phi/interphi.c: error handle
+   * module spawnd/service.c: error handle
+ * cnode_create_l2():
+   * module acpi/acpi_allocators.c: acpi_allocators_init() cnode create
+   * kaluga/start_pci.c: pci_change_event()
+   * drives/xeon_phi/main_card.c: boot_cores() create argument cnode to pass coreboot cap
+ * cnode_create_raw():
+   * module ramfsd/main.c: bootstrap() create the module cnode
+ * vnode_create():
+   * module acpi/inter_vtd.c: vtd_create_identity_domain()
+   * module vnode_map_test/vnode_map_test.c: main() create vnode for each level
+   * module vmkitmon/guest.c: spawn_guest_domain()
+ * frame_create():
+   * module arrakismon/guest.c: alloc_guest_mem(), guest_setup()
+   * module mem_serv/mem_serv.c: mem_allocate_handler() create new frame and refill slab allocator
+   * module mem_serv_dist/mem_serv.c: slab_refill()
+   * module vmkitmon/guest.c: alloc_guest_mem(), guest_setup()
+ * dispatcher_create():
+   * module vmkitmon/guest.c: spawn_guest_domain()
+ * endpoint_create():
+   * module arrakismon/guest.c: spawn_guest_domain()
+   * module vmkitmon/guest.c: spawn_guest_domain()
+   * module monitor/boot.c: boot_core_request() allocate notification caps
+   * module monitor/domain.c: domain_mgmt_init() register notification endpoint with kernel
+   * module monitor: arch-specific boot.c
+ * frame_alloc():
+   * module skb/testapps/map.c: init_mem(), alloc_mem()
+   * module acpi/inter_vtd.c
+   * module arrakismon/guest.c
+   * module monitor: arch-specific inter.c
+   * module vnode_map_test/vnode_map_test.c: main() allocate frame cap
+   * module vmkitmon/guest.c
+   * vnode_map_32/vnode_map_32.c: main() allocate frame cap
+   * drivers: driver-specific code
+ * devframe_type():
+   * module acpi/intel_vtd.c: vtd_map_registers()
+   * module pci/pci.c: alloc_device_bar()
+
