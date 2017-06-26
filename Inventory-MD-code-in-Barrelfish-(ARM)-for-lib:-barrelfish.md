@@ -211,4 +211,19 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
 *  barrelfish_usleep():
    * module acpi/acpica_osglue.c
    * module drivers: drive-specific code
-   
+
+### dispatcher.c
+* disp_name(): - print info
+* disp_xeon_phi_id():
+  * module drivers/xeon_phi: return Xeon Phi ID
+
+### domain.c (TODO)
+
+### event_mutex.c
+* event_mutex_enqueue_lock():
+  * module monitor/bfscope_support.c: bfscope_intermon_flush_forward_handler() send msg to bfscope
+  * module bfscope/bfscope.c: bfscope_send_flush_ack_to_monitor() msg communication
+* event_mutex_unlock():
+  * module monitor/bfscope_support.c: bfscope_send_flush_msg_to_bfscope() 
+  * module bfscope/bfscope.c: bfscope_send_flush_ack_cont()
+  
