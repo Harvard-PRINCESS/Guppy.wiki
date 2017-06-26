@@ -1,4 +1,7 @@
 ## init
+
+### code
+
 Init domain code itself is almost totally constant across machines.
 
 Machine-dependent segments:
@@ -18,3 +21,15 @@ init does many things whose implementations are **machdep** or rely on low level
 brief direct machdep index: capability invocations
 
 brief dependency index: lib/barrelfish, lib/mm, lib/spawndomain, LMP
+
+### functionality
+
+The startup process is as follows:
+1. spawn_load_with_bootinfo, part of lib/spawndomain, is called to spin off the memory server
+2. it’s initialized by spawn.c method initialize_mem_serv, which copies over a cap of nature unknown to me
+3. same call to spin off the monitor---after this, bootinfo is no longer used, so it’s unmapped from init’s virtual memory
+4. a variety of caps are copied over to the monitor
+5. LMP receive channels are opened and receive handlers are registered; the relevant caps are handed off to the monitor and memory server
+6. finally the memory server and monitor are started
+7. the main thread proceeds to the event handler copies we’ve registered, init_recv_handler
+8. this waits for caps to come in (how do caps come in through LMP?) and then sends them off to each other, so the monitor and memory server can establish mutual communications
