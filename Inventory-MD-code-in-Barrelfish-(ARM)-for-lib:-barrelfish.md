@@ -12,7 +12,7 @@
 
 
 
-# Functions defined in lib/barrelfish/arch/armm
+# Functions defined in lib/barrelfish/arch/arm
 
 * debug.c 
 
