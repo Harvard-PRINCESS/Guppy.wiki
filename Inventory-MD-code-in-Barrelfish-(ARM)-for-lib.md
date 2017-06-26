@@ -1,6 +1,8 @@
 # acpica & pci & acpi_client - not designed for armv7
 # octopus
 * 32-bit arch needs (uint32_t) constraint
+# pager
+* VSPACE_BEGIN definition: hardcoded for ARM pmap
 # thc
 * stack allocation
 * execution on an alternative stack (assembly code included)
@@ -12,6 +14,8 @@
   * different binary loaded
   * different section header type
 * the way to setup dispatcher registers
+* use spawn_setup_vspace() to call vspace_create() to setup vspace, different VNode type to create in memory\
+* use spawn_determine_cputype() to return cpu type of the image 
 # bench 
 **(it has arch directory)**
 * the way to initialize benchmark library
