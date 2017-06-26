@@ -17,9 +17,9 @@
 * debug.c 
 
   * debug_dump() - dumps registers that represent dispatcher state. Called from lib/barrelfish/dispatch.c
-  * debug_call_chain()
-  * debug_print_save_area()
-
+  * debug_call_chain() - not used. commented in lib/barrelfish/dispatch.c
+  * debug_print_save_area() - calls debug_dump. Called from lib/barrelfish/dispatch.c
+  * SUMMARY: It is apparent that arm's definitions for debug.c (rather than say, x86_64's) is chosen by selecting lib/barrelfish/arch/arm. No arch ifdefs are used within the file.
 * dispatch.c
 
   * run_entry()
