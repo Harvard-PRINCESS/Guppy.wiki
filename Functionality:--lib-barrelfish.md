@@ -1,5 +1,5 @@
-
 # Functions defined in lib/barrelfish and used in /usr (modules)
+  **ignore /usr/bench, /usr/tests, /usr/example modules**
   **ignore /usr/bench, /usr/tests, /usr/example modules**
 ### bulk_transfer.c
 *  bulk_init():
@@ -127,6 +127,49 @@
   * module monitor/bfscope_support.c: bfscope_intermon_flush_forward_handler() send msg to bfscope
   * module bfscope/bfscope.c: bfscope_send_flush_ack_to_monitor() msg communication
 * event_mutex_unlock():
-  * module monitor/bfscope_support.c: bfscope_send_flush_msg_to_bfscope() 
+  * module monitor/bfscope_support.c: bfscope_send_flush_msg_to_bfscope()
   * module bfscope/bfscope.c: bfscope_send_flush_ack_cont()
-  
+
+### event_queue.c
+* event_queue_init():
+  * module monitor/capops/deletestep.c: delete_steps_init()
+  * module monitor/capops/capqueue.c: capqueue_init()
+* event_queue_add)_:
+  * module monitor/capops/deletestep.c
+  * module monitor/include/capqueue.h: capqueue_wait()
+
+### flounder_glue_binding.c
+* messages_wait_and_handle_next()
+  * module block_server/network_client.c, block_server.c, local_server.c, network+server.c
+  * module device_managers/dma, xeon_phi
+  * module vmkitmon/vmkitmon.c
+  * module drivers: driver-specific code
+  * module fbdemo/main.c: fb_client_connect()
+* messages_handler_loop()
+  * module slideshow/main.c: main() start the show and loop the handler
+  * module skb/skb_simple/main.c, skb_main.c, testapps/map.c
+  * module acpi/acpi_main.c
+  * module arrakismon/vmkitmon.c
+  * module ramfsd/main.c: loop the handler after bootstrap()
+  * module boot_perfmon/main.c
+  * module pci/pcimain.c
+  * module device_managers/xeon_phi/service.c
+  * module vmkitmon/vmkitmon.c
+  * module drivers
+  * module spawnd/main.c: loop the handler after construct inital environment
+  * module pixels/pixels.c: loop the handler after listen pixels
+
+### flounder_txqueue.c
+* txq_init():
+  * module device_managers/dma_dma_mgr_svc.c: svc_connect_cb()
+  * module drivers/xeon_phi
+* txq_msg_st_alloc():
+  * module device_managers/dma_dma_mgr_svc.c
+  * module drivers/xeon_phi
+* txq_msg_st_free():
+  * module drivers/xeon_phi
+* txq_send()
+  * module device_managers/dma_dma_mgr_svc.c
+  * module drivers/xeon_phi
+
+
