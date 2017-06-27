@@ -5,15 +5,15 @@ spawndomain is a library for:
 * manipulating arguments
 * copying capabilities
 
-The primary interactions with spawndomain proceed via a `spawninfo` struct.
+The primary interactions with spawndomain proceed via a `spawninfo` struct. This retains referencess to a number of capabilities and capability nodes associated with the incipient dispatcher as it is being constructed.
 
-To outline the init workflow for spawning:
+To outline the workflow for spawning seen in `init`:
 1. call `spawn_load_with_bootinfo` --- to be clear, this is a special-case usage: this is not intended to be used outside init. in a more typical case, what's called seems to be `spawn_load_image` or `spawn_load_with_args`.
 2. by inspecting the produced spawninfo object, copy capabilities (`cap_copy`, in [lib/barrelfish](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM)-for-lib:-barrelfish) not spawndomain) over to the spawned dispatcher---for instance the root cnode cap, in the case of the memory server, or the kernel cap + a number of task-related caps, in the case of the monitor. in both cases endpoint caps are also passed along by modifying the spawninfo object.
 3. finally, `spawn_run` and `spawn_free` are called. `spawn_run` just makes a call to `invoke_dispatcher`; `spawn_free` destroys certain caps---these were used in the generation of the DCB and are no longer needed locally.
 
 ## spawninfo struct exegesis
-The top few entries---rootcn, taskcn, segcn, and pagecn---are used to store references to critical CNodes used by the dispatcher (details to follow). Many of these are set up in `spawn_setup_cspace`; others in `spawn_dispatcher_frame`.
+The top few entries---rootcn, taskcn, segcn, and pagecn---are used to store references to critical CNodes used by the dispatcher (details to follow). These are set up by a sequence of method calls or cap copies.
 
 * rootcn is the root L1 CNode of the new dispatcher's cspace.
 * taskcn is an L2 CNode holding a diverse variety of caps---see [here](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/barrelfish_kpi/init.h#L80) for enum listing. In the spawninfo struct, taskcn serves as a quick reference to the CNode referred to by the first slot of rootcn.
@@ -22,9 +22,9 @@ The top few entries---rootcn, taskcn, segcn, and pagecn---are used to store refe
 
 ## functions
 spawndomain exposes four endpoints for spawning new domains:
-  * `spawn_load_image`
-  * `spawn_load_with_args`
-  * `spawn_load_with_bootinfo`
+  * `spawn_load_image` - loads an ELF image _from binary_ with particular arguments, also sets up environment
+  * `spawn_load_with_args` - loads an ELF image _from module_ with particular arguments
+  * `spawn_load_with_bootinfo` - used by `init`
   * `spawn_span_domain`
 
 The general procedure followed by each one is:
