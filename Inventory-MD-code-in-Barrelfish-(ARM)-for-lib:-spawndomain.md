@@ -26,13 +26,14 @@ spawndomain exposes four endpoints for spawning new domains:
   * `spawn_load_with_args`
   * `spawn_load_with_bootinfo`
   * `spawn_span_domain`
-The general procedure is:
+
+The general procedure followed by each one is:
 * `spawn_setup_cspace` is used by all four endpoints to set up the initial cspace layout
-* `spawn_setup_dispatcher` initializes much of the rest of the dispatcher
 * `spawn_setup_vspace`
+* `spawn_setup_dispatcher` initializes the dispatcher state
 
 ### spawn_setup_cspace
-CSpace setup is a major part of dispatcher setup. Following is an overview of the sequence of events:
+One of the first things to happen in a domain spawn, after module mapping and finding the CPU type (when they occur). Following is an overview of the sequence of events:
 1. root CNode rootcn is created
 2. task CNode taskcn is created
 3. slot_alloc CNode (?) is created under root
@@ -42,9 +43,13 @@ CSpace setup is a major part of dispatcher setup. Following is an overview of th
 7. the dispatcher receives an endpoint to itself by retyping the DCB cap into a slot in taskcn
 8. child tracing (?) is set up
 9. RAM is allocated, and basecn (?) becomes populated by one large retyped RAM type
+Note that none of this has initialized the dispatcher itself: we are populating the spawninfo struct, maintaining pointers to a number of caps and cnodes. Dispatcher initialization occurs in `spawn_setup_dispatcher`.
 
 ### spawn_setup_dispatcher
-This initializes the dispatcher.
+This initializes the dispatcher itself.
+1. the frame (chunk of memory) for the dispatcher is created and mapped into taskcn. dispframe retains a pointer to the capability.
+2. the frame is mapped into a vspace (?)
+3. the initial register state is set, core ID added, "eh information" (?), dispatcher state like disabled
 
 ## arch-specific functions
 **spawndomain has an arch directory!**
