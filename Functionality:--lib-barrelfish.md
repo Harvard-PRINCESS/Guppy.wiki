@@ -138,7 +138,7 @@
   * module monitor/capops/deletestep.c
   * module monitor/include/capqueue.h: capqueue_wait()
 
-### flounder_glue_binding.c
+flounder_glue_binding.c
 * messages_wait_and_handle_next()
   * module block_server/network_client.c, block_server.c, local_server.c, network+server.c
   * module device_managers/dma, xeon_phi
@@ -159,7 +159,7 @@
   * module spawnd/main.c: loop the handler after construct inital environment
   * module pixels/pixels.c: loop the handler after listen pixels
 
-### flounder_txqueue.c
+flounder_txqueue.c
 * txq_init():
   * module device_managers/dma_dma_mgr_svc.c: svc_connect_cb()
   * module drivers/xeon_phi
@@ -172,4 +172,131 @@
   * module device_managers/dma_dma_mgr_svc.c
   * module drivers/xeon_phi
 
+### idc.c
+* idc_init():
+  * module monitor/monitor_server.c: monitor_client_setup_monitor()
+  * module mem_serv/mem_serv.c: main()
 
+### idc_export.c
+* alloc_iref_reply_handler():
+  * module monitor/monitor_server.c
+* idc_export_service():
+  * module monitor/monitor_rpc_server.c: monitor_rpc_init()
+
+### init.c
+* trace_my_setup():
+  * module init/init.c: bootstrap()
+  * monitor/main.c: main()
+  * mem_serv/mem_serv.c: main()
+
+### inthandler.c
+** generic barrelfish library, but arm-specific interrupt handler setup included**
+* inthandler_setup_arm():
+  * module drivers: arm-related drivers: serial, omap44xx, usb
+* inthandler_setup():
+  * module acpi/acpica_osglue.c
+  * module drivers: serial, omap44xx, usb
+
+### lmp_chan.c
+* lmp_chan_accept():
+  * module init/init.c: bootstrap() allocate an incoming LMP endpoint for each spawned domain
+* lmp_chan_alloc_recv_slot():
+  * module init/init.c: bootstrap()
+
+### lmp_endpoints.c
+* lmp_endpoint_register():
+  * module arrakismon/guest.c
+  * module monitor/domain.c
+  * module vmkitmon/guest.c
+* lmp_endpoint_recv():
+  * module arrakismon/guest.c
+  * module monitor/domain.c
+  * module vmkitmon/guest.c
+
+### monitor_client.c
+* monitor_client_lmp_accept():
+  * module monitor/monitor_rpc_server.c
+  * module monitor/monitor_server.c
+  * module mem_serv/mem_serv.c
+* monitor_cap_set_remote():
+  * module mem_serv_dist/mem_serv.c: fill_mm() mark this core as local
+  * module mem_serv_dist/steal.c: steal_and_alloc() mark this core as local
+* get_monitor_rpc_iref_reply():
+  * module monitor/monitor_server.c: get_monitor_rpc_iref_request() get reply from monitor rpc
+* monitor_client_blocking_rpc_init():
+  * module mem_serv/mem_serv.c: main() bind with monitor's blocking rpc channel
+
+### nameservice.c
+* nameservice_lookup():
+  * module vmkitmon/pc16550d.c
+* nameservice_blocking_lookup():
+  * module slideshow/main.c
+  * module block_server_user/bs_connector.c
+  * module skb/testapps/threadalloc.c
+  * module acpi/pcilnk_controller_client.c
+  * module boot_perfmon/connections.c
+  * module fish/fish_common.c
+  * module replay/master.c
+  * module routing_setup/rts.c
+  * module lshw/lshw.c
+  * module drivers
+  * module fbdemo/main.c
+* nameservice_register():
+  * module skb/measurement/datagatherer.c
+  * module acpo/acpo_service.c
+  * module arrakismon/vmkitmon.c
+  * module boot_perfmon/connections.c
+  * module bulk_transfer_passthrough/passthrough.c
+  * module bfscope/bfscope.c
+  * module pci/pcimain.c, pci_service.c
+  * module block_server/local_server.c
+  * module device_managers
+  * module drivers
+  * module replay/slave.c
+  * module bcached/service.c
+  * module routing_setup/rts.c
+  * module spawnd/service.c
+* get_name_iref_reply():
+  * module monitor/monitor_server.c: migrate_dispatcher_request() get name reply
+
+### ram_alloc.c
+* ram_set_affinity():
+  * module netd/main.c
+  * module echoserver/main.c
+  * module mem_serv_dist/mem_serv.c: set_affinity() set core affinity range as the default for ram_alloc
+  * module drivers
+* ram_get_affinity():
+  * module drivers
+* ram_alloc():
+  * module monitor/ram_alloc.c
+  * module mem_serv_dist/mem_serv.c
+  * module drivers
+* ram_available():
+  * module fish/fish_common.c: freecmd() check available ram
+* get_mem_iref_reply():
+  * module monitor/monitor_server.c: get_mem_iref_request() get reply for mem serv
+* ram_alloc_set():
+  * module init/mem_alloc.c
+  * module monitor/main.c: boot_bsp_core() connect and use mem_serv
+  * module monitor/ram_alloc.c: mon_ram_alloc_init()
+  * module mem_serv/mem_serv.c: main() initialize memory allocator
+  * module mem_serv_dist/mem_serv.c: initialize_percore_mem_serv() setup own memory
+  * module startd/spawn.c: set_local_bindings()
+  * module spawnd/service.c: use_local_memserv_handler()
+
+### slab.c
+* slab_grow():
+  * module init/mem_alloc.c
+  * module mem_serv/mem_serv.c
+  * module mem_serv_dist/mem_serv.c
+* slab_alloc():
+  * module mem_serv_dist/mem_serv.c
+* slab_freecount():
+  * module mem_serv/mem_serv.c
+  * module mem_serv_dist/mem_serv.c
+* slab_default_refill():
+  * module acpi/acpi_allocators.c
+  * module kaluga/decive_caps.c
+  * module mem_serv/mem_serv.c
+  * module mem_serv_dist/mem_serv.c
+  * module drivers
