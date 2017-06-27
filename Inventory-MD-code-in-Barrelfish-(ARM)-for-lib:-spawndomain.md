@@ -21,28 +21,30 @@ The top few entries---rootcn, taskcn, segcn, and pagecn---are used to store refe
 * dispframe is a capability to the piece of memory used by the dispatcher.
 
 ## functions
-* spawndomain exposes four endpoints for spawning new domains:
+spawndomain exposes four endpoints for spawning new domains:
   * `spawn_load_image`
   * `spawn_load_with_args`
   * `spawn_load_with_bootinfo`
   * `spawn_span_domain`
+The general procedure is:
 * `spawn_setup_cspace` is used by all four endpoints to set up the initial cspace layout
 * `spawn_setup_dispatcher` initializes much of the rest of the dispatcher
+* `spawn_setup_vspace`
 
 ### spawn_setup_cspace
 CSpace setup is a major part of dispatcher setup. Following is an overview of the sequence of events:
 1. root CNode rootcn is created
 2. task CNode taskcn is created
 3. slot_alloc CNode (?) is created under root
-4. slot_alloc is called to allocate memory for DCB
-5. `dispatcher_create` is invoked to retype this memory to a dispatcher---this allows the cap to be invoked to start off the dispatcher but _does not_ initialize the dispatcher; this occurs later in the spawn process
+4. slot_alloc is called to allocate memory for DCB (producing a memory cap)
+5. `dispatcher_create` is invoked to retype this memory cap to a dispatcher control block cap---this cap may be invoked to start off the dispatcher but the dispatcher itself _is not initialized_; this occurs later in the spawn process
 6. the DCB cap is also installed into a slot in taskcn
 7. the dispatcher receives an endpoint to itself by retyping the DCB cap into a slot in taskcn
 8. child tracing (?) is set up
 9. RAM is allocated, and basecn (?) becomes populated by one large retyped RAM type
 
 ### spawn_setup_dispatcher
-
+This initializes the dispatcher.
 
 ## arch-specific functions
 **spawndomain has an arch directory!**
