@@ -1,5 +1,6 @@
 # Functions defined in lib/barrelfish and used in /usr (modules)
   **ignore /usr/bench, /usr/tests, /usr/example modules**
+
   **ignore /usr/bench, /usr/tests, /usr/example modules**
 ### bulk_transfer.c
 *  bulk_init():
