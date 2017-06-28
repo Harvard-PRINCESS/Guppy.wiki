@@ -33,7 +33,7 @@ Given a module/binary image, these methods prepare a dispatcher control block an
 * `spawn_setup_dispatcher` initializes the dispatcher state
 * **Incomplete, to be continued**
 
-** use cases of each one? **
+**use cases of each one?**
 
 ### spawn_setup_cspace
 One of the first things to happen in a domain spawn, after module mapping and finding the CPU type (when they occur). Following is an overview of the sequence of events:
