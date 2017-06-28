@@ -4,6 +4,7 @@
 
 - [What is Docker?](https://www.docker.com/what-container)
 - [Why Docker?](https://blog.codeship.com/why-docker/)
+- [10 Myths about Docker](https://dev.to/derickbailey/10-myths-about-docker-that-stop-developers-cold)
 - Install Docker: [MacOS](https://docs.docker.com/docker-for-mac/install/), [Ubuntu](https://docs.docker.com/engine/installation/linux/ubuntu/)
 
 For the Guppy project, Docker helps solve questions such as:
