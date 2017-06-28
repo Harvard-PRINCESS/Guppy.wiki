@@ -27,10 +27,13 @@ spawndomain exposes four endpoints for spawning new domains:
   * `spawn_load_with_bootinfo` - used by `init`
   * `spawn_span_domain`
 
-The general procedure followed by each one is:
+Given a module/binary image, these methods prepare a dispatcher control block and dispatcher to a state that supports the rest of lib/barrelfish. The general procedure followed by each one is:
 * `spawn_setup_cspace` is used by all four endpoints to set up the initial cspace layout
 * `spawn_setup_vspace`
 * `spawn_setup_dispatcher` initializes the dispatcher state
+* **Incomplete, to be continued**
+
+** use cases of each one? **
 
 ### spawn_setup_cspace
 One of the first things to happen in a domain spawn, after module mapping and finding the CPU type (when they occur). Following is an overview of the sequence of events:
