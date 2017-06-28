@@ -23,16 +23,15 @@ The first time you run this it will take a long time because it has to install `
 ```
 git checkout ahp_docker_dev
 git pull origin ahp_docker_dev
-docker build -t bf_x86 -f tools/docker/Dockerfile .
-docker run bf_x86
+docker build -t bf_qemu_x86 -f tools/docker/Dockerfile .
+docker run bf_qemu_x86
 ```
 
-For the build to be successful, the following commands must run successfully
+For the build/run to be successful, the following commands must run successfully
 
 - `../hake/hake.sh -s .. -a x86_64 -a armv7`
 - `make -j 5 X86_64_Basic`
-- `make -j 5 X86_64_Full`
-- `make -j 5 PandaboardES`
+- `make qemu_x86_64`
 
 ## Barrelfish Testing Resources
 - [Barrelfish Practical Guide](http://www.barrelfish.org/publications/TN-018-PracticalGuide.pdf)
