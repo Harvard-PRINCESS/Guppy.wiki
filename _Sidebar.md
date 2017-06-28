@@ -40,4 +40,4 @@
 * [Home](https://github.com/Harvard-PRINCESS/Guppy/wiki/Home)
 * [PRINCESS Git Workflow](https://github.com/Harvard-PRINCESS/Guppy/wiki/PRINCESS-GIT-WORKFLOW)
 * [Standup Notes (Running List)](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BStandup-Notes%5D-(Running-List))
-* [Guppy Testing/Developing](https://github.com/Harvard-PRINCESS/Guppy/wiki/Guppy-Testing-Development)
+* [Guppy Testing/Development](https://github.com/Harvard-PRINCESS/Guppy/wiki/Guppy-Testing-Development)
