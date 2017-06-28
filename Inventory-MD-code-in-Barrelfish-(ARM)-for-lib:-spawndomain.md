@@ -25,7 +25,7 @@ spawndomain exposes four endpoints for spawning new domains:
   * `spawn_load_image` - loads an ELF image _from binary_ with particular arguments, also sets up environment
   * `spawn_load_with_args` - loads an ELF image _from module_ with particular arguments
   * `spawn_load_with_bootinfo` - used by `init`
-  * `spawn_span_domain` - "copies" a domain, creating a dispatcher with the same vspace root and dispatcher frame
+  * `spawn_span_domain` - "copies" a domain, creating a dispatcher with the same vspace root and dispatcher frame contents
 
 Given a module/binary image, these methods prepare a dispatcher control block and dispatcher to a state that supports the rest of lib/barrelfish. The general procedure followed by each one is:
 * `spawn_setup_cspace` is used by all four endpoints to set up the initial cspace layout
