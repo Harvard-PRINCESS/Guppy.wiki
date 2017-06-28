@@ -56,6 +56,8 @@
 *  cnode_create_raw():
    * module ramfsd/main.c: bootstrap() create the module cnode
 *  vnode_create():
+
+**NOTE: I think it may have some MD part here, it checks whether the type is VNode_ARM_l1 and then do the allocation**
    * module acpi/inter_vtd.c: vtd_create_identity_domain()
    * module vnode_map_test/vnode_map_test.c: main() create vnode for each level
    * module vmkitmon/guest.c: spawn_guest_domain()
@@ -196,7 +198,7 @@
   * module monitor/capops/deletestep.c
   * module monitor/include/capqueue.h: capqueue_wait()
 
-flounder_glue_binding.c
+### flounder_glue_binding.c
 * messages_wait_and_handle_next()
   * module block_server/network_client.c, block_server.c, local_server.c, network+server.c
   * module device_managers/dma, xeon_phi
@@ -217,7 +219,7 @@ flounder_glue_binding.c
   * module spawnd/main.c: loop the handler after construct inital environment
   * module pixels/pixels.c: loop the handler after listen pixels
 
-flounder_txqueue.c
+### flounder_txqueue.c
 * txq_init():
   * module device_managers/dma_dma_mgr_svc.c: svc_connect_cb()
   * module drivers/xeon_phi
@@ -248,7 +250,7 @@ flounder_txqueue.c
   * mem_serv/mem_serv.c: main()
 
 ### inthandler.c
-** generic barrelfish library, but arm-specific interrupt handler setup included**
+** NOTE: generic barrelfish library, but arm-specific interrupt handler setup included**
 * inthandler_setup_arm():
   * module drivers: arm-related drivers: serial, omap44xx, usb
 * inthandler_setup():
