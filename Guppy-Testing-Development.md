@@ -4,14 +4,33 @@
 
 - [What is Docker?](https://www.docker.com/what-container)
 - [Why Docker?](https://blog.codeship.com/why-docker/)
+- Install Docker: [MacOS](https://docs.docker.com/docker-for-mac/install/), [Ubuntu](https://docs.docker.com/engine/installation/linux/ubuntu/)
 
-### Installation
+For the Guppy project, Docker helps solve questions such as:
 
-- [Install Docker for MacOS](https://docs.docker.com/docker-for-mac/install/)
-- [Install Docker for Ubuntu](https://docs.docker.com/engine/installation/linux/ubuntu/)
-- [Install Docker for Windows](https://docs.docker.com/docker-for-windows/install/)
+- How can I test Guppy on GNU/Linux without needing a full VM or having to ssh into another machine?
+- I found a bug building somebody's branch: how do I know it's a problem with their code and not just that we have differently configured machines?
+- How can others replicate my experiment exactly the way I ran it?
+- How do I test my code without having to manually compile and run everything for every different supported platform?
 
 
+### Getting Started with Guppy + Docker
+
+The following will checkout a Guppy branch with a Docker configuration file (Dockerfile) for Barrelfish on it, and use `docker build` to use that configuration to build an Ubuntu 16.04 Docker *image* containing built Barrelfish (+ dependencies). `docker run` then takes the image and makes a running *container* that is executing Barrlefish OS on QEMU/x86_64.
+
+```
+git checkout ahp_docker_dev
+git pull origin ahp_docker_dev
+docker build -t bf_x86 -f tools/docker/Dockerfile .
+docker run bf_x86
+```
+
+For the build to be successful, the following commands must run successfully
+
+- `../hake/hake.sh -s .. -a x86_64 -a armv7`
+- `make -j 5 X86_64_Basic`
+- `make -j 5 X86_64_Full`
+- `make -j 5 PandaboardES`
 
 ## Barrelfish Testing Resources
 - [Barrelfish Practical Guide](http://www.barrelfish.org/publications/TN-018-PracticalGuide.pdf)
