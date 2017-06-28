@@ -18,6 +18,8 @@ For the Guppy project, Docker helps solve questions such as:
 
 The following will checkout a Guppy branch with a Docker configuration file (Dockerfile) for Barrelfish on it, and use `docker build` to use that configuration to build an Ubuntu 16.04 Docker *image* containing built Barrelfish (+ dependencies). `docker run` then takes the image and makes a running *container* that is executing Barrlefish OS on QEMU/x86_64.
 
+The first time you run this it will take a long time because it has to install `apt` dependencies, etc. - however, because Docker uses a layering concept to build images, every time after that your builds will be faster because a good number of layers are unchanged and can be pulled from Docker's image cache.
+
 ```
 git checkout ahp_docker_dev
 git pull origin ahp_docker_dev
