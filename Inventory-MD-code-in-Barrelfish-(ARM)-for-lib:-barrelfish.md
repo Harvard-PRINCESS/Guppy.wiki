@@ -13,7 +13,7 @@
 
 # Functions defined in lib/barrelfish/arch/arm
 
-* debug.c 
+* **debug.c**
 
   * debug_dump() - dumps registers that represent dispatcher state.
   * debug_call_chain() - not used.
@@ -27,7 +27,7 @@
   * disabled_pagefault_entry() -  sets up and calls disp_pagefault_disabled()
   * trap_entry() - sets up and calls disp_trap()
 
-* dispatch.c
+* **dispatch.c**
 
   * disp_resume_context_epilog()
   * disp_switch_epilog()
@@ -40,14 +40,14 @@
   * disp_save()
   * disp_save_rm_kcb()
 
-  * disp_arch_init() - This function handles the MD dispatcher setup and is called by disp_init_disabled() in lib/barrelfish/dispatch.c, which also handles additional MI setup. MD dispatcher setup involves registering pointers in the dispatcher handle to several functions. Unfortunately [insert description of shared struct stuff later]. These include the four listed above in entry.S, as well as disp_resume_context() mentioned just above in this bullet list.
+  * **disp_arch_init()** - This function handles the MD dispatcher setup and is called by disp_init_disabled() in lib/barrelfish/dispatch.c, which also handles additional MI setup. MD dispatcher setup involves registering pointers in the dispatcher handle to several functions. Unfortunately [insert description of shared struct stuff later]. These include the four listed above in entry.S, as well as disp_resume_context() mentioned just above in this bullet list.
 The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert arch name]/dispatch.c.
 -- 
 
 
 
 
-* pmap_arch.c
+* **pmap_arch.c**
 
   * vregion_flags_to_kpi_paging_flags()
   * is_overlapping()
@@ -77,7 +77,7 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
   * pmap_init()
   * pmap_current_init()
 
-* sys_debug.c
+* **sys_debug.c**
 
   * sys_debug_get_tsc_per_ms()
   * sys_debug_hardware_timer_read()
@@ -85,12 +85,12 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
   * sys_debug_hardware_global_timer_read()
   * sys_debug_create_irq_src_cap()
 
-* syscall.S
+* **syscall.S**
 
   * syscall()
   * swi_done()
 
-* syscalls.c
+* **syscalls.c**
 
   * sys_armv7_cache_clean_pou()
   * sys_armv7_cache_clean_poc()
