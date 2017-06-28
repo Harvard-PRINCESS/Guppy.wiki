@@ -105,3 +105,31 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
   * sys_armv7_cache_clean_pou()
   * sys_armv7_cache_clean_poc()
   * sys_armv7_cache_invalidate()
+
+# Functions defined in lib/barrelfish/vspace
+
+## /vspace/arch/arm - **arm-specific**
+### layout.c
+* vspace_layout_init(): initialize the ARM layout (vspace offset, granularity, size)
+
+## /vspace/
+### vspace.c
+* vspace_current_init(): initialize the current vspace structure
+  * call vspace_layout_init() to setup the layout (arch-specific)
+  * call pmap_init() to initialize current map (arch-specific, under /arch directory)
+  * call vsapce_pinned_init() to initialize pinned memory (generic, in pinned.c)
+
+* vspace_add_vregion(): add new region into vspace
+  * walk from the head of the vspace to the tail and add new region
+* vspace_remove_vregion(): remove a region from vspace
+  * walk from the head of the vspace and remove the given region
+* vspace_init(): initialize a vspace
+  * call vspace_layout_init() to setup the layout (arch-specific)
+* vspace_destroy(): **Not yet implement?**
+* vspace_get_region(): given virtual address, get corresponding region
+  * call vspace_lvaddr_to_genvaddr() to translate lvaddr_t to genvaddr_t (generic, in utils.c)
+  * translate address to genvaddr_t and return the region that locates in the given address
+* vspace_pagefault_handler(): page fault handler
+  * call vspace_lvaddr_to_genvaddr() to translate lvaddr_t to genvaddr_t (generic, in utils.c)
+  * call vregion_pagefault_handler() to handle page fault (generic, in vregion.c)
+  * walk from the head of the vspace, lookup the vregion and forward the fault to it
