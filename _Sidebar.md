@@ -40,4 +40,4 @@
 * [Home](https://github.com/Harvard-PRINCESS/Guppy/wiki/Home)
 * [PRINCESS Git Workflow](https://github.com/Harvard-PRINCESS/Guppy/wiki/PRINCESS-GIT-WORKFLOW)
 * [Standup Notes (Running List)](https://github.com/Harvard-PRINCESS/Guppy/wiki/%5BStandup-Notes%5D-(Running-List))
-* [Automated testing for Barrelfish OS: Design](https://github.com/Harvard-PRINCESS/Guppy/wiki/Automated-testing-for-Barrelfish-OS:-Design)
+* [Guppy Testing/Developing](https://github.com/Harvard-PRINCESS/Guppy/wiki/Guppy-Testing-Development)
