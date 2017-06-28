@@ -119,7 +119,66 @@
 * disp_xeon_phi_id():
   * module drivers/xeon_phi: return Xeon Phi ID
 
-### domain.c (TODO)
+### domain.c
+* domain_new_dispatcher():
+  * module skb/testapps/threadalloc.c: main()
+  * mem_serv_disk/mem_bench_2.c
+* domain_thread_create_on():
+  * module skb/testapps/threadalloc.c
+* disp_set_core_id():
+  * module init/init.c: main() set core id
+  * module monitor/main.c: main() set core id
+* disp_get_core_id():
+  * used in many modules to get running core id
+* disp_get_current_core_id():
+  * module monitor/main(): get current running core id
+* disp_get_domain_id():
+  * module mem_serv_dist/steal.c, mem_serv.c
+* get_default_waitset():
+  * used in many modules to get default waitset
+* set_monitor_binding():
+  * module monitor/monitor_server.c
+  * module mem_serv/mem_serv.c
+* get_monitor_binding():
+  * module mem_serv/mem_serv.c
+  * module ramfsd/service.c, main.c
+  * module bfscope/bfscope.c
+  * module vmkitmon/pc16550d.c
+  * module routing_setup/rts.c
+  * module drivers/cpuboot/main.c
+* set_monitor_blocking_binding():
+  * module acpi/acpi_allocators.c
+  * module arrakismon/vmkitmon.c
+  * module ramfsd/main.c
+  * module kaluga
+  * module pci/pcimain.c
+  * module spawnd/service.c
+  * module drivers
+* get_mem_client():
+  * module monitor/domain.c
+  * module mem_serv_dist/mem_serv.c
+  * module fish/fish_common.c
+* get_current_vspace():
+  * module acpi/acpica_osglue.c
+  * module arrakismon/guest.c
+  * module vmkitmon/guest.c
+* get_current_pmap():
+  * module vnode_map_test/vnode_map_test.c
+  * module vnode_map_32/vnode_map_32.c
+* get_morecore_state():
+  * module drivers/megaraid/megaraid.c
+* get_ram_alloc_state():
+  * module monitor/capops/delete.c
+  * module monitor/domain.c
+* get_ram_alloc_state():
+  * module monitor/capops/delete.c
+  * module monitor/domain.c
+* get_octopus_binding():
+  * module monitor/octopus_client.c
+  * module fish/fish_common.c: nproc() binding octopus and get amount of cores
+  * module drivers/xeon_phi/domain.c
+* get_terminal_state():
+  * module fish/fish_common.c: main()
 
 ### event_mutex.c
 * event_mutex_enqueue_lock():
@@ -137,7 +196,7 @@
   * module monitor/capops/deletestep.c
   * module monitor/include/capqueue.h: capqueue_wait()
 
-### flounder_glue_binding.c
+flounder_glue_binding.c
 * messages_wait_and_handle_next()
   * module block_server/network_client.c, block_server.c, local_server.c, network+server.c
   * module device_managers/dma, xeon_phi
@@ -158,7 +217,7 @@
   * module spawnd/main.c: loop the handler after construct inital environment
   * module pixels/pixels.c: loop the handler after listen pixels
 
-### flounder_txqueue.c
+flounder_txqueue.c
 * txq_init():
   * module device_managers/dma_dma_mgr_svc.c: svc_connect_cb()
   * module drivers/xeon_phi
@@ -189,7 +248,7 @@
   * mem_serv/mem_serv.c: main()
 
 ### inthandler.c
-**generic barrelfish library, but arm-specific interrupt handler setup included**
+** generic barrelfish library, but arm-specific interrupt handler setup included**
 * inthandler_setup_arm():
   * module drivers: arm-related drivers: serial, omap44xx, usb
 * inthandler_setup():
@@ -393,5 +452,53 @@
 * thread_sem_post():
   * module acpi/acpica_osglue.c
 
-### threads.c (TODO)
-### waitset.c (TODO)
+### threads.c
+* thread_create():
+  * module acpi/acpica_osglue.c
+  * module openssh/src/sshd.c
+  * module vmkitmon/guest.c
+* thread_detach():
+  * module acpi/acpica_osglue.c
+  * module vmkitmon/guest.c
+* thread_self():
+  * module acpi/acpica_osglue.c
+* thread_yield():
+  * module skb/measurement/datagatherer.c
+  * module skb/testapps/map.c
+  * module mem_serv_dist/mem_bench_2.c
+  * module block_server/net_benchmark.c
+  * module block_server/network_server.c
+  * module drivers
+* thread_yield_dispatcher():
+  * module arrakismon/guest.c
+  * module mem_serv_dist/sleep.c
+  * module bfscope/bfscope.c
+  * module vmkitmon/guest.c
+  * module tracectrl/tracectrl.c
+* thread_exit():
+  * module drivers
+  
+### waitset.c
+* waitset_init():
+  * module block_server_user/bs_connector.c
+  * module bulk_transfer_passthrough/passthrough.c
+  * module drivers
+* check_for_event():
+  * module replay/master.c: check if there is an pending event
+* event_dispatch():
+  * used in many modules to wait and dispatch next event on given waitset
+* event_dispatch_debug():
+  * module netd/main.c: netd_event_polling_loop
+  * module drivers
+* event_dispatch_non_block():
+  * module webserver/main.c
+  * module bfscope/bfscope.c
+  * module block_server/net_benchmark.c
+  * module tracectrl/tracectrl.c
+  * module drivers
+* waitset_chanstate_init():
+  * module drivers/ahcid/ahcid.c: do_ahci_init()
+* waitset_chan_register():
+  * module drivers/ahcid/ahcid.c: do_ahci_init(), interrupt_handler()
+* waitset_chan_trigger():
+  * module drivers/ahcid/ahcid.c: do_ahci_init(), interrupt_handler()
