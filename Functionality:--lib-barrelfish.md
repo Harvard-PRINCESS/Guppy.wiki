@@ -137,7 +137,7 @@
   * module monitor/capops/deletestep.c
   * module monitor/include/capqueue.h: capqueue_wait()
 
-flounder_glue_binding.c
+### flounder_glue_binding.c
 * messages_wait_and_handle_next()
   * module block_server/network_client.c, block_server.c, local_server.c, network+server.c
   * module device_managers/dma, xeon_phi
