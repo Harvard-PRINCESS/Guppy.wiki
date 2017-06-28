@@ -21,7 +21,7 @@
   * **summary**: these three functions are only mentioned in lib/barrelfish/dispatch.c. Their definitions are selected by the Hake system choosing the correct lib/barrelfish/arch/[insert arch name] folder and not by gross arch ifdefs in lib/barrelfish/dispatch.c
 
 
-* **entry.S**: This file contains four assembly functions, all of whose pointers are loaded into the dispatcher handle during MD dispatcher setup by disp_arch_init() in lib/barrelfish/arch/arm/dispatch.c. Grossly, the functions that are called are up in the lib/barrelfish/dispatch.c layer but do MD stuff.
+* **entry.S**: This file contains four assembly functions, all of whose pointers are loaded into the dispatcher handle during MD dispatcher setup by disp_arch_init() in lib/barrelfish/arch/arm/dispatch.c. Grossly, the functions that are called (disp_run,disp_pagefault,etc...) are up in the lib/barrelfish/dispatch.c layer but do MD stuff.
   * run_entry() - sets up and calls disp_run()
   * pagefault_entry() - sets up and calls disp_pagefault()
   * disabled_pagefault_entry() -  sets up and calls disp_pagefault_disabled()
