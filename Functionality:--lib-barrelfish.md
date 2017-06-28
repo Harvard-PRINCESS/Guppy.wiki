@@ -158,7 +158,7 @@
   * module spawnd/main.c: loop the handler after construct inital environment
   * module pixels/pixels.c: loop the handler after listen pixels
 
-flounder_txqueue.c
+### flounder_txqueue.c
 * txq_init():
   * module device_managers/dma_dma_mgr_svc.c: svc_connect_cb()
   * module drivers/xeon_phi
@@ -189,7 +189,7 @@ flounder_txqueue.c
   * mem_serv/mem_serv.c: main()
 
 ### inthandler.c
-** generic barrelfish library, but arm-specific interrupt handler setup included**
+**generic barrelfish library, but arm-specific interrupt handler setup included**
 * inthandler_setup_arm():
   * module drivers: arm-related drivers: serial, omap44xx, usb
 * inthandler_setup():
