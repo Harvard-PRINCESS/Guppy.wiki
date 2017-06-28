@@ -33,11 +33,17 @@
   * disp_switch_epilog()
   * disp_save_epilog()
   * disp_save_rm_kcb_epilog()
-  * disp_resume_context() - loaded as function pointer to dispatcher handle in disp_arch_init() in lib/barrelfish/arch/arm/dispatch.c
+
+  * disp_resume_context() - loaded as function pointer to dispatcher handle in disp_arch_init() in the same file, but also called by other functions in this file, such as disp_switch(). This makes sense as switching is higher level and requires saving an resuming
+
+
+  * disp_save() - wrapper for disp_save_context() that ensures that dispatcher is disabled, calls disp_save_context(), and sets the program counter to "disp_save_epilog".
+
   * disp_save_context()
   * disp_resume()
-  * disp_switch()
-  * disp_save()
+
+  * disp_switch(): switches execution between two register states. Calls disp_save_context() on the current state and disp_resume context() on a new state.
+
   * disp_save_rm_kcb()
 
   * **disp_arch_init()** - This function handles the MD dispatcher setup and is called by disp_init_disabled() in lib/barrelfish/dispatch.c, which also handles additional MI setup. MD dispatcher setup involves registering pointers in the dispatcher handle to several functions. Unfortunately [insert description of shared struct stuff later]. These include the four listed above in entry.S, as well as disp_resume_context() mentioned just above in this bullet list.
