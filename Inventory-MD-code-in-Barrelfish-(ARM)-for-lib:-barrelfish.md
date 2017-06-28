@@ -29,20 +29,24 @@
 
 * **dispatch.c**
 
+NOTE: I don't know how these first four functions work or where they are defined, but they are used to change, for example, the dispatcher.state.pc register at the end of a function. 
   * disp_resume_context_epilog()
   * disp_switch_epilog()
   * disp_save_epilog()
   * disp_save_rm_kcb_epilog()
 
-  * disp_resume_context() - loaded as function pointer to dispatcher handle in disp_arch_init() in the same file, but also called by other functions in this file, such as disp_switch(). This makes sense as switching is higher level and requires saving an resuming
-
+Dispatcher state saving, resuming, switching code
 
   * disp_save() - wrapper for disp_save_context() that ensures that dispatcher is disabled, calls disp_save_context(), and sets the program counter to "disp_save_epilog".
 
-  * disp_save_context()
-  * disp_resume()
+  * disp_save_context() - saves dispatcher register state
 
-  * disp_switch(): switches execution between two register states. Calls disp_save_context() on the current state and disp_resume context() on a new state.
+  * disp_resume() - wrapper fro disp_resumme_context
+
+  * disp_resume_context() - loaded as function pointer to dispatcher handle in disp_arch_init() in the same file, but also called by other functions in this file, such as disp_switch(). This makes sense as switching is higher level and requires saving an resuming
+
+  * disp_switch(): switches execution between two register states. Calls disp_save_context() on the current state and disp_resume_context() on a new state.
+
 
   * disp_save_rm_kcb()
 
