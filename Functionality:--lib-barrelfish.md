@@ -1,7 +1,5 @@
 # Functions defined in lib/barrelfish and used in /usr (modules)
   **ignore /usr/bench, /usr/tests, /usr/example modules**
-
-  **ignore /usr/bench, /usr/tests, /usr/example modules**
 ### bulk_transfer.c
 *  bulk_init():
    * module bcached/service.c: new_client_handler() init a new client handler and get remove_trigger_response
@@ -301,3 +299,99 @@ flounder_txqueue.c
   * module mem_serv/mem_serv.c
   * module mem_serv_dist/mem_serv.c
   * module drivers
+
+### spawn_client.c
+* spawn_program_with_caps():
+  * module openssh/src/session.c
+  * module kaluga/armv7_startup.c: default_start_function()
+  * module kaluga/driver_startup.c: default_start_function()
+  * module kaluga/start_cpu.c: spawn_program()
+  * module fish/fish_common.c: execute_program()
+  * module angler/angler.c: start_shell()
+  * module drivers
+* spawn_arrakis_program():
+  * module startd/spawn.c: spawn_arrakis_domains()
+* spawn_program():
+  * module kaluga/driver_startup.c
+  * module kaluga/start_int_ctrl.c
+  * module mem_serv_dist/mem_serv.c, mem_bench.c, mem_bench_3.c, mem_bench_4.c, mem_bench_5.c, mem_serv_6.c
+  * module startd/spawn.c
+  * module drivers/usb/usb_manager/usb_driver.c
+* spawn_program_on_all_cores():
+  * module skb/measurement/datagatherer.c
+  * boot_perfmon/spawn.c
+  * module fish/fish_common.c
+* spawn_binding():
+  * module mem_serv_dist/mem_serv.c
+  * module spawnd/service.c
+* spawn_kill():
+  * module drivers/xeon_phi/interphi.c
+* spawn_wait():
+  * module fish/fish_common.c: wait_domain_id()
+* spawn_get_domain_list():
+  * module fish/fish_common.c: ps()
+* spawn_get_status:
+  * module fish/fish_common.c: ps()
+* spawn_dump_capabilities():
+  * module fish/fish_common.c: dump_caps()
+* alloc_inheritcn_with_caps():
+  * module openssh/src/session.c
+  * module kaluga/start_cpu.c: start_boot_driver()
+  * module fish/fish_common.c: main()
+  * module angler/angler.c: start_shell()
+
+### sys_debug.c
+* sys_reboot():
+  * module acpi_acpi_service.c
+* sys_debug_timeslice_counter_read():
+ * module monitor/resource_ctrl.c
+* sys_debug_flush_cache():
+  * module acpi/inter_vtd.c
+  * module drivers/megaraid/megaraid.c
+* sys_debug_send_ipi():
+  * module drivers/cpuboot/main.c
+
+### syscalls.c
+* sys_print():
+  * module drivers/serial/serial_kernel.c, drivers/usb/usb_keyboard/usb_keyboard_driver.c
+* sys_getchar:
+  * module drivers/serial/serial_kernel.c
+
+### terminal.c
+* terminal_write():
+  * module arrakismon/console.c
+  * module arrakismon/pc16550d.c
+  * module vmkitmon/console.c
+* terminal_read():
+  * module arrakismon/keyboard.c
+  * module vmkitmon/keyboard.c
+
+### thread_sync.c
+* thread_cond_init():
+  * module skb/testapps/threadalloc.c
+* thread_cond_wait():
+  * module skb/testapps/threadalloc.c
+* thread_cond_signal():
+  * module skb/testapps/threadalloc.c
+* thread_mutex_init():
+  * module skb/testapps/threadalloc.c
+* thread_mutex_lock():
+  * module skb/testapps/threadalloc.c
+  * module monitor/capops/delete.c
+  * module monitor/domain.c
+* thread_mutex_unlock():
+  * module skb/testapps/threadalloc.c
+  * module monitor/capops/delete.c
+  * module monitor/domain.c
+  * module drivers/solarflare/mcdi_rpc.c
+* thread_sem_init():
+  * module acpi/acpica_osglue.c
+* thread_sem_wait():
+  * module acpi/acpica_osglue.c
+* thread_sem_trywait():
+  * module acpi/acpica_osglue.c
+* thread_sem_post():
+  * module acpi/acpica_osglue.c
+
+### threads.c (TODO)
+### waitset.c (TODO)
