@@ -122,3 +122,10 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
   * call vspace_layout_init() to setup the layout (arch-specific)
 
 (**NOTE: vspace_destroy(): Not yet implement?**)
+
+# Functions defined in lib/barrelfish/include/arch/arm/arch
+### registers.h
+* curgotbase(): set current GOT base (assembly code)
+* registers_set_initial(): initialize arm registers (trapframe)
+### threads.h
+* thread_check_syscall_succeeded(): check the thread with given save area has a successful syscall
