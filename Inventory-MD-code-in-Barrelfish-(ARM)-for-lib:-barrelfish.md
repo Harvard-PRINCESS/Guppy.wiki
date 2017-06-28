@@ -127,5 +127,8 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
 ### registers.h
 * curgotbase(): set current GOT base (assembly code)
 * registers_set_initial(): initialize arm registers (trapframe)
+
+(NOTE: for x86, they defined /target directory which contains pmap_x86.h and registers_target.h. They defined registers_set_initial() functions for x86_32 and x86_64 separately in /target directory)
+
 ### threads.h
 * thread_check_syscall_succeeded(): check the thread with given save area has a successful syscall
