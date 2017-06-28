@@ -37,15 +37,16 @@ NOTE: I don't know how these first four functions work or where they are defined
 
 Dispatcher state saving, resuming, switching code
 
-  * disp_save() - wrapper for disp_save_context() that ensures that dispatcher is disabled, calls disp_save_context(), and sets the program counter to "disp_save_epilog".
+  * disp_save() - wrapper for disp_save_context() that ensures that dispatcher is disabled, calls disp_save_context(), and sets the program counter to "disp_save_epilog". Is usually only caleld by disp_switch, but as a special case when a thread is yielding to itself (next thread is cur thread), disp_save() is called on its own, outside of disp_switch() by *thread_block_and_release_spinlock_disabled() in lib/barrelfish/thread.c
 
   * disp_save_context() - saves dispatcher register state
 
-  * disp_resume() - wrapper fro disp_resumme_context
+  * disp_resume() - Sommetimes used wrapper for disp_resume_context(). disp_resume_context() used directly in disp_switch(). disp_resume() wrapper used in thread_init_disabled(), thread_init_remote(), exception_handler_wrapper(), thread_deliver_exception_disabled(), thread_run_disabled(), thread_exit(), and thread_yield(). **LOOK AT THREAD YIELD. WHY DO TWO ELSE'S FOLLOW AN IF???**
 
   * disp_resume_context() - loaded as function pointer to dispatcher handle in disp_arch_init() in the same file, but also called by other functions in this file, such as disp_switch(). This makes sense as switching is higher level and requires saving an resuming
 
-  * disp_switch(): switches execution between two register states. Calls disp_save_context() on the current state and disp_resume_context() on a new state.
+  * disp_switch(): switches execution between two register states. Calls disp_save_context() on the current state and disp_resume_context() on a new state. Is called by thread_yield() and by 
+thread_block_and_release_spinlock_disabled() in lib/barrelfish/thread.c and by
 
 
   * disp_save_rm_kcb()
