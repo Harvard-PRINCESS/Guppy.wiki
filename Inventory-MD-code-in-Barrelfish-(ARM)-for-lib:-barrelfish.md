@@ -120,4 +120,5 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
   * call vsapce_pinned_init() to initialize pinned memory (generic, in pinned.c)
 * vspace_init(): initialize a vspace
   * call vspace_layout_init() to setup the layout (arch-specific)
-* vspace_destroy(): **Not yet implement?**
+
+(**NOTE: vspace_destroy(): Not yet implement?**)
