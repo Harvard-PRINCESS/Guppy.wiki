@@ -22,7 +22,7 @@
   * [CPU Boilerplate Code x86_64 QEMU](https://github.com/Harvard-PRINCESS/Guppy/wiki/CPU-Boilerplate-Code---x86_64-(QEMU))
 * [Inventory of ARM Barrelfish code](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-code-in-Barrelfish-(ARM))
 * [Inventory of ARM Barrelfish lib code](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM)-for-lib)
-* [Functionality: /lib/barrelfish](https://github.com/Harvard-PRINCESS/Guppy/wiki/Functionality:--lib-barrelfish)
+* [Functionality: lib/barrelfish - interface between lib/barrelfish and user modules](https://github.com/Harvard-PRINCESS/Guppy/wiki/Functionality:--lib-barrelfish---interface-between-lib-barrelfish-and-user-modules)
 
 
 ## DSLs
