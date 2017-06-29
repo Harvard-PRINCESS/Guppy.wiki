@@ -59,7 +59,12 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
 
 * **pmap_arch.c**
 
-  * vregion_flags_to_kpi_paging_flags()
+NOTE: MORE PMAP/VSPACE ARCH CODE IN LIB/BARRELFISH/VSPACE/ARCH/ARM
+
+NOTE: WHILE THIS IS A WALKTHROUGH OF THE LAYOUT FOR ARM, IT'S WORTH NOTING THAT THE EQUIVALENT FOR X86 IS NOT ONLY IN LIB/BARRELFISH/ARCH/x86_64/, BUT IS ALSO IN LIB/BARRELFISH/TARGET/x86_64.
+
+
+  * vregion_flags_to_kpi_paging_flags() 
   * is_overlapping()
   * has_vnode()
   * find_vnode()
@@ -71,10 +76,29 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
   * find_ptable()
   * do_single_map()
   * do_map()
-  * max_slabs_required()
+  * max_slabs_required() - this function just calculates the size of allocation needed
   * max_slabs_required_large()
-  * refill_slabs()
-  * map()
+  * refill_slabs() - fills up space allocated for pmap metadata with metadata. Is called from map().
+
+  * map() - does a mapping of physical to virtual address. 
+
+Mentioned in
+memobj_one_frame_lazy.c
+mmu_aware.c
+pinned.c
+memobj_one_frame.c
+vspace.c
+memobj_fixed.c
+vregion.c
+utils.c
+memobj_numa.c
+memobj_one_frame_one_map.c
+memobj_anon.c
+memobj_pinned.c
+
+
+
+
   * do_single_unmmap()
   * unmap()
   * determine_addr()
@@ -84,8 +108,18 @@ The definition of disp_arch_init() is resolved by lib/barrelfish/arch/[insert ar
   * lookup()
   * serialise()
   * deserialise()
-  * pmap_init()
-  * pmap_current_init()
+
+
+
+
+  * pmap_init() and pmap_current_init()
+
+        *During pmap_init(), the following functions are installed in pmap->f, which is a struct of type pmap_funcs: determine_addr, determine_addr_raw, map, unmap, modify_flags, lookup, serialise, deserialise.
+
+
+
+
+
 
 * **sys_debug.c**
 
