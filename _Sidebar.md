@@ -29,6 +29,7 @@
 * [Barrelfish DSL Summaries](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSL-Summaries)
   * [Barrelfish DSLs Notes from Ming](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSLs---Notes-from-Ming)
 * [Hamlet Tutorial](https://github.com/Harvard-PRINCESS/Guppy/wiki/Hamlet-Tutorial)
+* [Mackerel Tutorial](https://github.com/Harvard-PRINCESS/Guppy/wiki/Mackerel-Tutorial)
 
 ## Project Information
 
