@@ -51,23 +51,23 @@ NOTE: MORE PMAP/VSPACE ARCH CODE IN LIB/BARRELFISH/VSPACE/ARCH/ARM
 NOTE: WHILE THIS IS A WALKTHROUGH OF THE LAYOUT FOR ARM, IT'S WORTH NOTING THAT THE EQUIVALENT FOR X86 IS NOT ONLY IN LIB/BARRELFISH/ARCH/x86_64/, BUT IS ALSO IN LIB/BARRELFISH/TARGET/x86_64.
 
 
-  * vregion_flags_to_kpi_paging_flags() 
-  * is_overlapping()
-  * has_vnode()
-  * find_vnode()
-  * inside_region()
-  * remove_vnode()
-  * remove_empty_vnodes()
-  * alloc_vnode()
-  * get_ptable()
-  * find_ptable()
-  * do_single_map()
-  * do_map()
-  * max_slabs_required() - this function just calculates the size of allocation needed
-  * max_slabs_required_large()
-  * refill_slabs() - fills up space allocated for pmap metadata with metadata. Is called from map().
+  * vregion_flags_to_kpi_paging_flags() - Called by do_single_map(), do_single_modify_flags()
+  * is_overlapping() - check whether two regions overlaps. Called by has_vnode(), find_vnode(), 
+  * has_vnode() - check whether vnode root has entries in the given region. Called by remove_empty_vnodes(), do_single_map()
+  * find_vnode() - find the vnode with the given entry. Called by find_ptable(), do_single_unmmap(), do_single_modify_flags()
+  * inside_region() - check whether region is a child of the given root
+  * remove_vnode() - remove vnode item from the tree of root. Called by remove_empty_vnodes(), do_single_unmmap()
+  * remove_empty_vnodes() - call has_vnode() to check the region is empty as precondition, call vnode_unmap() (/include/barrelfish/capabilities.h) to unmap all vnodes in this region, call remove_vnode() to remove those vnodes. Called by do_single_map()
+  * alloc_vnode() - call vnode_create() (/lib/barrelfish/capabilities.c) to create a new vnode, call vnode_map() (/include/barrelfish/capabilities.h) to add it to pagetable. Called by get_ptable()
+  * get_ptable() - call find_vnode() to check whether the entry is null, call alloc_vnode() to allocate L2 table for L1 entry. Called by do_single_map()
+  * find_ptable() - call ARM_L1_OFFSET() to find index and call find_vnode to find the pagetable for that index. Called by do_single_modify_flags(), do_single_unmap()
+  * do_single_map() - call get_ptable() to get specific pagetable. call vregion_flags_to_kpi_paging_flags() to convert flags. call has_vnode() to check if there is an overlapping mapping. call remove_empty_vnodes() to clean out empty pagetables. call vnode_map() to map entry into pagetable. Called by do_map()
+  * do_map() - call do_single_map() to map each pagetable
+  * max_slabs_required() - this function just calculates the size of allocation needed. Called by map()
+  * max_slabs_required_large() - always returns 1. Called by map()
+  * refill_slabs() - fills up space allocated for pmap metadata with metadata. call do_map() to perform mapping. Called by map().
 
-  * map() - does a mapping of physical to virtual address. 
+  * map() - does a mapping of physical to virtual address. call max_slabs_required(), max_slabs_required_large() and refill_slabs()
 
 Mentioned in
 memobj_one_frame_lazy.c
@@ -84,22 +84,17 @@ memobj_anon.c
 memobj_pinned.c
 
 
-
-
-  * do_single_unmmap()
-  * unmap()
-  * determine_addr()
-  * determine_addr_raw()
-  * do_single_modify_flags()
-  * modify_flags()
-  * lookup()
-  * serialise()
-  * deserialise()
-
-
-
-
-  * pmap_init() and pmap_current_init()
+  * do_single_unmmap() - call find_ptable() to find the specific pagemap, call find_vnode() to find the vnode page, call vnode_unmap() to unmap it, call remove_vnode() to remove the vnode from the pagetable. Called by unmap()
+  * unmap() - call do_single_unmap() to unmap each pagetable
+  * determine_addr() - return address for a given memory object.
+  * determine_addr_raw() - retrieve the address that can be used for mapping
+  * do_single_modify_flags() - call find_ptable() to find pagetable for vnode and call find_vnode() to find it. call vregion_flags_to_kpi_paging_flags() to change the flag. Called by modify_flags()
+  * modify_flags() - call do_single_modify_flags() to modify each flags
+  * lookup() - NYI!
+  * serialise() - NYI!
+  * deserialise() - NYI!
+  * pmap_init() - initialize the pmap object for arm
+  * pmap_current_init() - call get_current_pmap() and do initialization
 
         *During pmap_init(), the following functions are installed in pmap->f, which is a struct of type pmap_funcs: determine_addr, determine_addr_raw, map, unmap, modify_flags, lookup, serialise, deserialise.
 
