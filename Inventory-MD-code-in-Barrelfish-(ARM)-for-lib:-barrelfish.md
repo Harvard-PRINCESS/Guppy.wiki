@@ -52,11 +52,11 @@ NOTE: WHILE THIS IS A WALKTHROUGH OF THE LAYOUT FOR ARM, IT'S WORTH NOTING THAT 
 
 
   * vregion_flags_to_kpi_paging_flags() - Called by do_single_map(), do_single_modify_flags()
-  * is_overlapping() - check whether two regions overlaps. Called by has_vnode(), find_vnode(), 
+  * is_overlapping() - check whether two regions overlaps. Called by has_vnode(), find_vnode()
   * has_vnode() - check whether vnode root has entries in the given region. Called by remove_empty_vnodes(), do_single_map()
-  * find_vnode() - find the vnode with the given entry. Called by find_ptable(), do_single_unmmap(), do_single_modify_flags()
-  * inside_region() - check whether region is a child of the given root
-  * remove_vnode() - remove vnode item from the tree of root. Called by remove_empty_vnodes(), do_single_unmmap()
+  * find_vnode() - call is_overlapping() to check whether there is a vnode with the given entry. Called by find_ptable(), do_single_unmmap(), do_single_modify_flags()
+  * inside_region() - check whether region is a child of the given root. Called by do_single_modify_flags()
+  * remove_vnode() - walk through the linked list from root and remove all the given vnode. Called by remove_empty_vnodes(), do_single_unmmap()
   * remove_empty_vnodes() - call has_vnode() to check the region is empty as precondition, call vnode_unmap() (/include/barrelfish/capabilities.h) to unmap all vnodes in this region, call remove_vnode() to remove those vnodes. Called by do_single_map()
   * alloc_vnode() - call vnode_create() (/lib/barrelfish/capabilities.c) to create a new vnode, call vnode_map() (/include/barrelfish/capabilities.h) to add it to pagetable. Called by get_ptable()
   * get_ptable() - call find_vnode() to check whether the entry is null, call alloc_vnode() to allocate L2 table for L1 entry. Called by do_single_map()
