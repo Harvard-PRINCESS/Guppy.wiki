@@ -4,6 +4,7 @@ call boot_bsp_core()
 # boot_bsp_core() in /kernel/arch/armv7/boot_driver.c
 * assign pointer/cpu_driver_entry/cpu_driver_base
 * grab the multiboot header and find the cmdline
+-------
 * initialize the serial port driver
 * initialize the spinlock
 * get the memory map and assign RAM region
