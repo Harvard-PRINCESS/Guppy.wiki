@@ -1,5 +1,12 @@
 # Guppy Testing/Development
 
+## Existing Guppy testing infrastructure
+
+- `tools/harness/runtests.py` - run an architecture-specific list of tests against a kernel, build if necessary
+- docker - build/run barrelfish in an isolated virtual container (instead of ssh'ing into a physical machine) 
+- Circle CI - continuous integration for build and test harness, runs on every commit to any branch and e-mails result to author
+- `tools/princess_nightly` - nightly build script that will verify compilation of master/dev HEADs, running on nomnomnom.seas.harvard.edu
+
 ## Barrelfish Testing Resources
 - [Barrelfish Practical Guide](http://www.barrelfish.org/publications/TN-018-PracticalGuide.pdf)
 - [Getting started with Barrelfish wiki page](http://wiki.barrelfish.org/Getting_Started)
