@@ -22,16 +22,23 @@ The top few entries---rootcn, taskcn, segcn, and pagecn---are used to store refe
 
 ## functions
 spawndomain exposes four endpoints for spawning new domains:
-  * `spawn_load_image` - loads an ELF image _from binary_ with particular arguments, also sets up environment
+  * `spawn_load_image` - loads an ELF image _from binary_ with particular arguments, also sets up environment, *MD*
   * `spawn_load_with_args` - loads an ELF image _from module_ with particular arguments
   * `spawn_load_with_bootinfo` - used by `init`
   * `spawn_span_domain` - "copies" a domain, creating a dispatcher with the same vspace root and dispatcher frame contents
 
 Given a module/binary image, these methods prepare a dispatcher control block and dispatcher to a state that supports the rest of lib/barrelfish. The general procedure followed by each one is:
 * `spawn_setup_cspace` is used by all four endpoints to set up the initial cspace layout
-* `spawn_setup_vspace`
-* `spawn_setup_dispatcher` initializes the dispatcher state
-* **Incomplete, to be continued**
+* `spawn_setup_vspace` - creates vm pagetables, *MD*
+* `spawn_setup_dispatcher` initializes the dispatcher state, *MI*
+
+Methods for handling CLI arguments (all *MI*):
+
+* `spawn_setup_env`, `spawn_setup_argcn`
+
+Methods for copying capabilities (all *MI*):
+
+* `spawn_setup_inherited_cap`,  `spawn_setup_inherited_caps`
 
 **use cases of each one?**
 
@@ -47,6 +54,10 @@ One of the first things to happen in a domain spawn, after module mapping and fi
 8. child tracing (?) is set up
 9. RAM is allocated, and basecn (?) becomes populated by one large retyped RAM type
 Note that none of this has initialized the dispatcher itself: we are populating the spawninfo struct, maintaining pointers to a number of caps and cnodes. Dispatcher initialization occurs in `spawn_setup_dispatcher`.
+
+### spawn_setup_vspace
+
+This builds VM page tables, is machine dependent because it switches on arch to figure out what kinds of vnodes to create. See [spawn.c#L191](https://github.com/Harvard-PRINCESS/Guppy/blob/master/lib/spawndomain/spawn.c#L191)
 
 ### spawn_setup_dispatcher
 This initializes the dispatcher itself.
