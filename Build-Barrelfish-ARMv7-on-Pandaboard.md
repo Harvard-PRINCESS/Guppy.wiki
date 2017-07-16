@@ -25,11 +25,15 @@ $ cabal install bytestring-trie
 # create the required makefile:
 $ ../hake/hake.sh -s ../ -a armv7
 
-# build Barrelfish
-$ make -j5 PandaboardES
+# build Barrelfish (one of the following)
+$ make -j5 PandaboardES  
+$ make -j5 PandaboardES_Min
 		
 # run Barrelfish on Pandaboard
 $ sudo picocom -b 115200 /dev/ttyUSB0
 
-$ sudo make usbboot_panda (in different terminal)
+# in a different terminal (one of the following)
+$ sudo make usbboot_panda
+$ sudo make usbboot_panda_Min
+
 
