@@ -33,7 +33,7 @@ $ make -j5 PandaboardES_Min
 $ sudo picocom -b 115200 /dev/ttyUSB0
 
 # in a different terminal (one of the following)
-$ sudo make usbboot_panda
+$ sudo make usbboot_panda  
 $ sudo make usbboot_panda_Min
 
 
