@@ -30,7 +30,7 @@ device <name> [lsbfirst|msbfirst] (args) "description"
 };
 ```
 
-`lsbfirst/msbfirst` says the ordering of the bitfields in this device and `args` specifies how you access a device. In Barrleifhs, `devices` have `registers` than live in a particular `address space` that knows about how the registers are laid out. The declarations inside `device` block can be one of the following:
+`lsbfirst/msbfirst` says the ordering of the bitfields in this device and `args` specifies how you access a device (by specifying relevant addresses, referred to farther down in the desc). In Barrelfish, `devices` have `registers` than live in a particular `address space` that knows about how the registers are laid out. The declarations inside `device` block can be one of the following:
 
 - `constants` - just C enums, used for things like saying what values a particular register can take on
 - `register` - describes a hardware register/register set
@@ -46,7 +46,7 @@ From a device spec Mackerel will generate a C header file with the following:
 - a C enum with all the device registers
 - A printf/pretty-print function for the device
 
-For constants/registers/regarrays/address spaces, Mackerel basically does the same thing - generate a struct and some stubs to interact with that (for example with registers generate read/write stubs), and and init/print function declarations. The 
+For constants/registers/regarrays/address spaces, Mackerel basically does the same thing - generate a struct and some stubs to interact with that (for example with registers generate read/write stubs), and and init/print function declarations.
 
 # Caveats for synthesis
 
