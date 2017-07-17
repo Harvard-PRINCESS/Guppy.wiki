@@ -19,10 +19,10 @@ Question RE feature branch naming conventions: personal feature branch names sho
 ### Workflow for integrating changes on dev while you are working on your branch (common situation)
 
 - git status # make sure you are on your branch, and that you have committed/pushed any changes  
-- git merge dev # this will put any changes that have happened in dev on top of your branch, and is effectively a local commit (this may open up the Nano text editor. Save the commit message with "control+x", then "y", then "enter"
+- git merge dev # this will put any changes that have happened in dev on top of your branch, and is effectively a local commit (this may open up the Nano text editor. Save the commit message with "control+x", then "y", then "enter")
 - git push # or more specifically, git push origin branchname
-- now your branch should have updated dev things as well as your work
-- hopefully the changes in dev do not touch the same code as your branch work. If they do, the merge step should be done with care, and merge conflicts should be resolved in whatever way you would like your branch code to be (remember this won't affect dev until you do a pull request later)
+- now your branch should have updated dev code + your branch's work
+- hopefully the changes in dev do not touch the same code as your branch work. If they do, the merge step should be done with care, and merge conflicts should be resolved such that your branch ends up in whatever state you would like it to (remember this won't affect dev until you do a pull request later)
 
 ### Workflow for moving personal work to dev
 
