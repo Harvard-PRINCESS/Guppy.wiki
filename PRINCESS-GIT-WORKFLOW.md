@@ -28,18 +28,13 @@ Question RE feature branch naming conventions: personal feature branch names sho
 ### Workflow for moving personal work to dev
 
 - We will submit pull requests from feature branches to dev
-- There is a checklist of things to do *before submitting* a pull request from feature to dev (see below)
-- There is also a checklist for *approving* someone's pull request from feature to dev (see below)
+- Before submitting a pull request, commit, push, and check Circle CI to make sure that your commit doesn't break anything. At the moment, these tests take 20-30 minutes. You can install Docker locally and follow the instructions in tools/harness/ for a potentially quicker test.
+- Once Circle CI passes, select "pull request". Mention in the pull request that Circle CI passesb and be sure to look at all of the changes involved and confirm that you intend to change everything listed (simply scroll down and look at the diffs)
+- assign relevant reviewers
+- submit the pull request
+- answer any questions sent by reviewers
 - You **cannot** accept your own pull request.
-
-### Checklist for submitting pull request from feature to dev branch
-- run set of basic user programs (TBD) on all arch/platform combos known to run
-- TODO: how does a submitter choose who to assign as a reviewer?
-- TBD
-
-### Checklist for approving pull requests from feature to dev branch
-- TODO: should a reviewer have to checkout the branch and confirm that tests pass? Hopefully the answer is no.
-- TBD
+- reviewers should confirm that Circle CI passes.
 
 ### How to create a branch:
 
