@@ -29,7 +29,8 @@ Question RE feature branch naming conventions: personal feature branch names sho
 
 - We will submit pull requests from feature branches to dev
 - Before submitting a pull request, commit, push, and check Circle CI to make sure that your commit doesn't break anything. At the moment, these tests take 20-30 minutes. You can install Docker locally and follow the instructions in tools/harness/ for a potentially quicker test.
-- Once Circle CI passes, select "pull request". Mention in the pull request that Circle CI passesb and be sure to look at all of the changes involved and confirm that you intend to change everything listed (simply scroll down and look at the diffs)
+- you can just google Circle CI and login with your github ID to see your commit's status.
+- Once Circle CI passes, select "pull request". Mention in the pull request that Circle CI passes and be sure to look at all of the changes involved and confirm that you intend to change everything listed (simply scroll down and look at the diffs)
 - assign relevant reviewers
 - submit the pull request
 - answer any questions sent by reviewers
