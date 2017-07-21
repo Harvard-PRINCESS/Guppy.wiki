@@ -1,6 +1,6 @@
 # Mackerel 
 
-Hardware operating code is low-level: regardless of how spiffy or cool your new programming language may be, working with devices is about doing operations on sequences of bits.
+Working with devices is about doing operations on sequences of bits.
 
 Mackerel is an Interface Definition Language (IDL) for hardware functionality. What it does is generate a C header file with all the functions needed to communicate with any given device.
 
