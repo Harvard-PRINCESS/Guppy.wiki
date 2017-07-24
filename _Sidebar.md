@@ -8,7 +8,7 @@
 ## Build/Run
 * build
   * [Build Barrelfish ARMv7 on Pandaboard](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-ARMv7-on-Pandaboard)
-  * [Build Barrelfish ARMv7 on gem5](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-gem5-ARMv7
+  * [Build Barrelfish ARMv7 on gem5](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-gem5-ARMv7)
   * [Build Barrelfish x86_64 on QEMU](https://github.com/Harvard-PRINCESS/Guppy/wiki/Build-Barrelfish-x86_64-on-QEMU)
 * run user programs
   * [Run a user program on Barrelfish ARMv7](https://github.com/Harvard-PRINCESS/Guppy/wiki/Run-a-user-program-on-Barrelfish-ARMv7)
