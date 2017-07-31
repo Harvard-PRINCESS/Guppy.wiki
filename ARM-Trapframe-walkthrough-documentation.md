@@ -7,10 +7,11 @@ thread/dispatcher subsystems).
 
 
 This is a code walkthrough of the dispatcher "trap frame" handling for the ARM
-architecture in BarrelfishOS. It covers what the important data structures are,
-how they are loaded/saved during an exception/context switch using the ARM
-program status register, and how the exception handler is installed during
-initialization.
+architecture in BarrelfishOS. It covers:
+* what the important data structures for ARM register state management are,
+* how they are used by the CPU driver in an exception handler
+* how they are used in the lib/barrelfish thread subsystem
+* some thoughts on whether we can "capability-ize" these data structures
 
 # Data Structures
 
