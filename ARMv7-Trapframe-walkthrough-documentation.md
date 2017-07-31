@@ -4,10 +4,10 @@ Issue: [#93](https://github.com/Harvard-PRINCESS/Guppy/issues/93)
 
 - The equivalent of `struct trapframe` is `struct registers_arm` in [include/arch/arm/barrelfish_kpi/registers_arch.h](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/arch/arm/barrelfish_kpi/registers_arch.h). 
 
-   - `registers_arm` is a union type which either contains a named
-    set of register names (r0, r1, r2, etc.) or a struct field called
-    `syscall_args` of type ` registers_arm_syscall_args` which contains syscall
-    arguments (arg0, arg1, stack, pc, etc.) in the trapframe. So the union maps r0 -> arg0, r1 -> arg1, etc. (it partially defines the mapping from MD arch trapframe to MI trapframe because you end up accessing the same data whether by `syscall_args` or `register_arm_syscall_args`).
+    - `registers_arm` is a union type which either contains data that can be referenced through either:
+       - a field of type `struct registers_arm_named`, which identifies the data as a set of ARM register names (r0, r1, r2, etc.) 
+       - a field of type `registers_arm_syscall_args` which identifies the data as syscall arguments (arg0, arg1, stack, pc, etc.)
+    - So the union maps r0 -> arg0, r1 -> arg1, etc. (it partially defines the mapping from MD arch trapframe to MI trapframe because you end up accessing the same data whether by `syscall_args` or `register_arm_syscall_args`).
     - How is this struct used in Barrelfish kernel ARM arch code?
         - In [kern/arch/armv7/syscall.c](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c):
             - many of the MI capability system calls (sys_*) are wrapped around
