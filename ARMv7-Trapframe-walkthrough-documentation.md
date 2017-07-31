@@ -1,14 +1,24 @@
 https://github.com/Harvard-PRINCESS/Guppy/issues/93
 
 
-1. understand the organization of arm trapframe in barrelfish
-   - `struct register_arg->syscall_args`: in [include/arch/arm/barrelfish_kpi/registers_arch.h](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/arch/arm/barrelfish_kpi/registers_arch.h), there is defined a union type `register_arg` which either contains a named set of register names (r0, r1, r2, etc.) or a struct field called `syscall_args` of type ` registers_arm_syscall_args` - these are syscall arguments (arg0, arg1, stack, pc, etc.) in the trapframe.
-    - How is this struct used in Barrelfish kernel ARM arch code?
-       - In [kern/arch/armv7/syscall.c](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c):
-           - many of the MI capability system calls (sys_*) are wrapped around by routines (`handle_*()` in this file) that pull the MD arguments from the `registers_arm_syscall_args`
-           - the MD system calls (wrappers) are mapped into MI capabilities/capability operations in the map `invocations` on [L989](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L989)
-               - for example, `handle_copy` ARM-MD system call is mapped to CNodeCmd_Copy system call on ObjType_L1CNode capability.
-           - the function `sys_sysall` on [L1287](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L1287) is the system call dispatch routine - it disables the current DCB, loads `syscall_args` from `arch_registers_state_t` argument, runs the system call, then re-enables the DCB.
+1. understand the organization of arm trapframe in barrelfish `struct
+- `struct register_arm` in [include/arch/arm/barrelfish_kpi/registers_arch.h](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/arch/arm/barrelfish_kpi/registers_arch.h)
+
+   - There is defined a union type `register_arg` which either contains a named
+    set of register names (r0, r1, r2, etc.) or a struct field called
+    `syscall_args` of type ` registers_arm_syscall_args` which contains syscall
+    arguments (arg0, arg1, stack, pc, etc.) in the trapframe.
+        - How is this struct used in Barrelfish kernel ARM arch code?
+        - In [kern/arch/armv7/syscall.c](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c):
+            - many of the MI capability system calls (sys_*) are wrapped around
+            by routines (`handle_*()` in this file) that pull the MD arguments
+            from the `registers_arm_syscall_args`
+            - the MD system calls (wrappers) are mapped into MI
+            capabilities/capability operations in the map `invocations` on
+            [L989](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L989)
+                - for example, `handle_copy` ARM-MD system call is mapped to
+                `CNodeCmd_Copy` system call on ObjType_L1CNode capability.
+            - the function `sys_sysall` on [L1287](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L1287) is the system call dispatch routine - it disables the current DCB, loads `syscall_args` from `arch_registers_state_t` argument, runs the system call, then re-enables the DCB.
     - `arch_registers_state_t`
 2. understand those assembly code that is relevant to syscall and trapframe (especially those registers)
 3. try to refactor the structure of trapframe, change it into capability
