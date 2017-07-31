@@ -2,9 +2,9 @@ Issue: [#93](https://github.com/Harvard-PRINCESS/Guppy/issues/93)
 
 # BarrelfishOS ARM trapframe organization
 
-- The equivalent of `struct trapframe` is `struct register_arm` in [include/arch/arm/barrelfish_kpi/registers_arch.h](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/arch/arm/barrelfish_kpi/registers_arch.h). 
+- The equivalent of `struct trapframe` is `struct registers_arm` in [include/arch/arm/barrelfish_kpi/registers_arch.h](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/arch/arm/barrelfish_kpi/registers_arch.h). 
 
-   - `register_arg` is a union type which either contains a named
+   - `registers_arm` is a union type which either contains a named
     set of register names (r0, r1, r2, etc.) or a struct field called
     `syscall_args` of type ` registers_arm_syscall_args` which contains syscall
     arguments (arg0, arg1, stack, pc, etc.) in the trapframe. So the union maps r0 -> arg0, r1 -> arg1, etc. (it partially defines the mapping from MD arch trapframe to MI trapframe because you end up accessing the same data whether by `syscall_args` or `register_arm_syscall_args`).
