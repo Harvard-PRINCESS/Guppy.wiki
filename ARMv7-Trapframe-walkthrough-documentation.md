@@ -1,7 +1,7 @@
-https://github.com/Harvard-PRINCESS/Guppy/issues/93
+Issue: [#93](https://github.com/Harvard-PRINCESS/Guppy/issues/93)
 
+1. understand the organization of arm trapframe in barrelfish
 
-1. understand the organization of arm trapframe in barrelfish `struct
 - `struct register_arm` in [include/arch/arm/barrelfish_kpi/registers_arch.h](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/arch/arm/barrelfish_kpi/registers_arch.h)
 
    - There is defined a union type `register_arg` which either contains a named
@@ -19,6 +19,7 @@ https://github.com/Harvard-PRINCESS/Guppy/issues/93
                 - for example, `handle_copy` ARM-MD system call is mapped to
                 `CNodeCmd_Copy` system call on ObjType_L1CNode capability.
             - the function `sys_sysall` on [L1287](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L1287) is the system call dispatch routine - it disables the current DCB, loads `syscall_args` from `arch_registers_state_t` argument, runs the system call, then re-enables the DCB.
-    - `arch_registers_state_t`
+- `arch_registers_state_t` - this is just an opaque reference for `registers_arm` - see [registers_arch.h#L94](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/arch/arm/barrelfish_kpi/registers_arch.h#L94)
+
 2. understand those assembly code that is relevant to syscall and trapframe (especially those registers)
 3. try to refactor the structure of trapframe, change it into capability
