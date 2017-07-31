@@ -9,5 +9,6 @@ https://github.com/Harvard-PRINCESS/Guppy/issues/93
            - the MD system calls (wrappers) are mapped into MI capabilities/capability operations in the map `invocations` on [L989](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L989)
                - for example, `handle_copy` ARM-MD system call is mapped to CNodeCmd_Copy system call on ObjType_L1CNode capability.
            - the function `sys_sysall` on [L1287](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L1287) is the system call dispatch routine - it disables the current DCB, loads `syscall_args` from `arch_registers_state_t` argument, runs the system call, then re-enables the DCB.
+    - `arch_registers_state_t`
 2. understand those assembly code that is relevant to syscall and trapframe (especially those registers)
 3. try to refactor the structure of trapframe, change it into capability
