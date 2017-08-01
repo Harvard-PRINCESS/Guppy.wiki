@@ -25,6 +25,7 @@
 * [Inventory of ARM Barrelfish lib code](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM)-for-lib)
 * [Functionality: lib/barrelfish - interface between lib/barrelfish and user modules](https://github.com/Harvard-PRINCESS/Guppy/wiki/Functionality:--lib-barrelfish---interface-between-lib-barrelfish-and-user-modules)
 * [Inventory MD code in Barrelfish (ARM) for lib: spawndomain](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM)-for-lib:-spawndomain)
+* [ARM Trapframe walkthrough](https://github.com/Harvard-PRINCESS/Guppy/wiki/ARM-Trapframe-walkthrough-documentation)
 
 
 ## DSLs
