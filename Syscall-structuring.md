@@ -17,11 +17,14 @@ The contents of the architecture-dependent portions are responsible primarily fo
 For code synthesis: the common arch-dependent portions of the system call layer are mostly responsible for routing arguments between the side facing generic user code (libbarrelfish invocations) and the side facing generic system code: for instance, the argument marshaling can be left up to the synthesizer to decide. The VM portion, unanchored from generic system code, otherwise has to agree with the memory management end of libbarrelfish.
 
 ## TODO
-* list generic and arch-dependent invocation interface
-* list necessary architecture-dependent syscalls/invocations (SYSCALL_DEBUG, VM cap invocations)
+* list generic and arch-dependent barrelfish-side invocation interface
+* subsystem exegeses: debug, printf (kputchar), VM (paging.c)
 
 # Listings
+These look at ARM and x86_64 specifically. These lists are long and tedious but necessary to understand the core structure of Barrelfish. Don't pay so much attention to the ones that aren't common between the two architectures.
+
 For a per-architecture call listing look [here](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details).
+
 ## Generic system call handlers
 It's a good bet that these are the necessary/important ones. Look to the ones supported by ARMv7, which I've labeled [ARM]. All but sys_trace_setup appear in x86_64.
 * [ARM] sys_print
