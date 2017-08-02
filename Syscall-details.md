@@ -1,5 +1,7 @@
 A control flow diagram on the system side of the boundary can be found [here](https://drive.google.com/file/d/0B7WAAHX0_Hl8cm1SbEl2NWlMdGc/view?usp=sharing).
 
+A structural overview can be found [here](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-structuring).
+
 # ARM:
 exceptions.S uses _stmda_ to store multiple registers, and pass the address to param _context_ (struct arch_registers_state_t) to sys_syscall()
 
