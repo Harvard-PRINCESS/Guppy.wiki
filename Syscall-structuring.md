@@ -45,7 +45,8 @@ It's a good bet that these are the necessary/important ones. Look to the ones su
 * [ARM] sys_monitor_delete_foreigns
 * [ARM] sys_monitor_revoke_mark_rels
 
-## Invocations common to both ARMv7 and x86_64
+## Capability invocations
+### Common to both ARMv7 and x86_64
 * CNodeCmd_Copy
 * CNodeCmd_Create
 * CNodeCmd_Delete
@@ -95,12 +96,12 @@ It's a good bet that these are the necessary/important ones. Look to the ones su
 * VNodeCmd_Map
 * VNodeCmd_Unmap
 
-### Invocations specific to ARM
+### Peculiar to ARM
 * DispatcherCmd_PerfMon (though this isn't even implemented...)
 * KCBCmd_Clone
 * KernelCmd_Spawn_core
 
-### Invocations specific to x86_64
+### Peculiar to x86_64
 Many are VM-related.
 * DispatcherCmd_SetupGuest
 * DispatcherCmd_Vmclear
