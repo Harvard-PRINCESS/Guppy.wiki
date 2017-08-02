@@ -25,7 +25,27 @@ These look at ARM and x86_64 specifically. These lists are long and tedious but 
 
 For a per-architecture call listing look [here](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details).
 
-## Generic system call handlers
+## System calls
+### Commonly supported
+* SYSCALL_DEBUG
+* SYSCALL_INVOKE
+* SYSCALL_NOP
+* SYSCALL_PRINT - depends via printf.c on architecture-dependent kputchar
+* SYSCALL_YIELD
+
+### Supported by ARM only
+* SYSCALL_ARMv7_CACHE_CLEAN
+* SYSCALL_ARMv7_CACHE_INVAL
+* SYSCALL_GETCHAR
+
+### Supported by x86_64 only
+* SYSCALL_GET_ABS_TIME
+* SYSCALL_REBOOT
+* SYSCALL_SUSPEND
+* SYSCALL_X86_FPU_TRAP_ON
+* SYSCALL_X86_RELOAD_LDT
+
+## Generic handlers
 It's a good bet that these are the necessary/important ones. Look to the ones supported by ARMv7, which I've labeled [ARM]. All but sys_trace_setup appear in x86_64.
 * [ARM] sys_print
 * [ARM] sys_yield
@@ -145,23 +165,3 @@ Many are VM-related.
 * PerfmonCmd_Deactivate
 * PerfmonCmd_Write
 * RAMCmd_Identify
-
-## System calls
-### Commonly supported
-* SYSCALL_DEBUG
-* SYSCALL_INVOKE
-* SYSCALL_NOP
-* SYSCALL_PRINT - depends via printf.c on architecture-dependent kputchar
-* SYSCALL_YIELD
-
-### Supported by ARM only
-* SYSCALL_ARMv7_CACHE_CLEAN
-* SYSCALL_ARMv7_CACHE_INVAL
-* SYSCALL_GETCHAR
-
-### Supported by x86_64 only
-* SYSCALL_GET_ABS_TIME
-* SYSCALL_REBOOT
-* SYSCALL_SUSPEND
-* SYSCALL_X86_FPU_TRAP_ON
-* SYSCALL_X86_RELOAD_LDT
