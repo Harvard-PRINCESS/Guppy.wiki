@@ -1,4 +1,4 @@
-#Overview
+# Overview
 The Barrelfish system call layer is extensively architecture-dependent but shares a common overall structure across all implemented architectures. The overall structure of the system call layer is as follows:
 * invocations layer in libbarrelfish: this accepts arguments from the user and structures them (e.g. converting types or bitpacking) for the system call layer on the architecture in use.
 * exception handling: first instructions post-trap; saves registers and branches to architecture-specific sys_syscall.
@@ -9,13 +9,13 @@ The contents of the architecture-dependent portions are responsible primarily fo
 
 For code synthesis: the common arch-dependent portions of the system call layer are mostly responsible for routing arguments between the side facing generic user code (libbarrelfish invocations) and the side facing generic system code: for instance, the argument marshaling can be left up to the synthesizer to decide. The VM portion, unanchored from generic system code, otherwise has to agree with the memory management end of libbarrelfish.
 
-TODO:
+## TODO
 * list generic and arch-dependent invocation interface
 * list necessary architecture-dependent syscalls/invocations (SYSCALL_DEBUG, VM cap invocations)
 
-#Listings
+# Listings
 For a per-architecture call listing look [here](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details).
-##Generic system calls
+## Generic system calls
 * sys_print
 * sys_yield
 * sys_suspend
