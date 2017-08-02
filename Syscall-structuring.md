@@ -16,31 +16,31 @@ For code synthesis: the common arch-dependent portions of the system call layer 
 # Listings
 For a per-architecture call listing look [here](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details).
 ## Generic system call handlers
-It's a good bet that these are the necessary/important ones. Look for the ones appearing in both ARM and x86.
-* sys_print
-* sys_yield
+It's a good bet that these are the necessary/important ones. Look to the ones supported by ARM. All but sys_trace_setup appear in x86_64.
+* [ARM] sys_print
+* [ARM] sys_yield
 * sys_suspend
-* sys_monitor_handle_has_descendants
-* sys_dispatcher_dump_ptables
-* sys_dispatcher_dump_capabilities
-* sys_monitor_get_core_id
+* [ARM] sys_monitor_handle_has_descendants
+* [ARM] sys_dispatcher_dump_ptables
+* [ARM] sys_dispatcher_dump_capabilities
+* [ARM] sys_monitor_get_core_id
 * sys_monitor_get_arch_id
-* sys_handle_vnode_identify
-* sys_handle_frame_identify
-* sys_delete
-* sys_revoke
-* sys_get_state
-* sys_get_size_l1cnode
-* sys_trace_setup
-* sys_idcap_identify
+* [ARM] sys_handle_vnode_identify
+* [ARM] sys_handle_frame_identify
+* [ARM] sys_delete
+* [ARM] sys_revoke
+* [ARM] sys_get_state
+* [ARM] sys_get_size_l1cnode
+* sys_trace_setup (unused...)
+* [ARM] sys_idcap_identify
 * sys_kernel_add_kcb
 * sys_kernel_remove_kcb
 * sys_kernel_suspend_kcb_sched
-* sys_handle_kcb_identify
+* [ARM] sys_handle_kcb_identify
 * sys_get_absolute_time
-* sys_monitor_register
-* sys_monitor_domain_id
-* sys_monitor_nullify_cap
-* sys_cap_has_relations
-* sys_monitor_delete_foreigns
-* sys_monitor_revoke_mark_rels
+* [ARM] sys_monitor_register
+* [ARM] sys_monitor_domain_id
+* [ARM] sys_monitor_nullify_cap
+* [ARM] sys_cap_has_relations
+* [ARM] sys_monitor_delete_foreigns
+* [ARM] sys_monitor_revoke_mark_rels
