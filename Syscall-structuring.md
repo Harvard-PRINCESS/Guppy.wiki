@@ -1,6 +1,9 @@
 # Overview
 The Barrelfish system call layer is extensively architecture-dependent but shares a common overall structure across all implemented architectures. The overall structure of the system call layer is as follows:
 * invocations layer in libbarrelfish: this accepts arguments from the user and structures them (e.g. converting types or bitpacking) for the system call layer on the architecture in use.
+  * include/barrelfish/invocations.h for generic ones
+  * include/arch/---/barrelfish/invocations_arch.h for specific ones (overriding the generic one in some cases)
+    * generic invocations.h typically depends on invocations_arch.h via cap_invoke calls: the invocation itself is a system call and is therefore necessarily architecture-specific
 * exception handling: first instructions post-trap; saves registers and branches to architecture-specific sys_syscall.
 * sys_syscall: some setup (e.g. set dispatcher disabled bit), then switch to the appropriate handler by syscall number. argument marshaling for return.
 * most cases are invocations (SYSCALL_INVOKE): these are switched by a large function table to individual "handle_" functions (e.g. handle_dispatcher_setup) which usually pull arguments out of the trapframe to call the generic method (most of which have names prefixed by "sys_" and are found in kernel/syscall.c, though many invocations involving the kernel capability are instead found in kernel/monitor.c). some of these invocations are inherently architecture-dependent, e.g. ones dealing with page table cap invocations.
