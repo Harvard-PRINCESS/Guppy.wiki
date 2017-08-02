@@ -48,6 +48,36 @@ For a per-architecture call listing look [here](https://github.com/Harvard-PRINC
 * SYSCALL_X86_FPU_TRAP_ON
 * SYSCALL_X86_RELOAD_LDT
 
+## Barrelfish invocations
+### Generically available
+* invoke_cnode_copy
+* invoke_cnode_create
+* invoke_cnode_delete
+* invoke_cnode_get_size
+* invoke_cnode_get_state
+* invoke_cnode_mint
+* invoke_cnode_resize
+* invoke_cnode_revoke
+* invoke_dispatcher
+* invoke_dispatcher_dump_capabilities
+* invoke_dispatcher_dump_ptables
+* invoke_dispatcher_properties
+* invoke_frame_identify
+* invoke_kernel_get_core_id
+* invoke_mapping_modify_flags
+* invoke_vnode_identify
+* invoke_vnode_unmap
+
+### Arch-specific but present in both ARMv7 and x86
+The ones that are actually implemented seem to be due to difference in argument count. (Their presence here doesn't immediately suggest that their handlers have architecture-specific implementations: in particular, invoke_cnode_retype seems to go directly to generic kernel/capabilities.c.)
+* invoke_cnode_retype
+* invoke_get_global_paddr
+* invoke_idcap_identify
+* invoke_vnode_map
+* invoke_dispatcher_setup_guest (not implemented in ARMv7: presumably a compilation measure)
+* invoke_iocap_in (not implemented in ARMv7)
+* invoke_iocap_out (not implemented in ARMv7)
+
 ## Generic handlers
 It's a good bet that these are the necessary/important ones. Look to the ones supported by ARMv7, which I've labeled [ARM]. All but sys_trace_setup appear in x86_64.
 * [ARM] sys_print
