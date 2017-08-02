@@ -16,7 +16,7 @@ For code synthesis: the common arch-dependent portions of the system call layer 
 # Listings
 For a per-architecture call listing look [here](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details).
 ## Generic system call handlers
-It's a good bet that these are the necessary/important ones. Look to the ones supported by ARM. All but sys_trace_setup appear in x86_64.
+It's a good bet that these are the necessary/important ones. Look to the ones supported by ARMv7, which I've labeled [ARM]. All but sys_trace_setup appear in x86_64.
 * [ARM] sys_print
 * [ARM] sys_yield
 * sys_suspend
@@ -44,3 +44,93 @@ It's a good bet that these are the necessary/important ones. Look to the ones su
 * [ARM] sys_cap_has_relations
 * [ARM] sys_monitor_delete_foreigns
 * [ARM] sys_monitor_revoke_mark_rels
+
+## Invocations common to both ARMv7 and x86_64
+* CNodeCmd_Copy
+* CNodeCmd_Create
+* CNodeCmd_Delete
+* CNodeCmd_GetSize
+* CNodeCmd_GetState
+* CNodeCmd_Mint
+* CNodeCmd_Resize
+* CNodeCmd_Retype
+* CNodeCmd_Revoke
+* DispatcherCmd_DumpCapabilities
+* DispatcherCmd_DumpPTables
+* DispatcherCmd_Properties
+* DispatcherCmd_Setup
+* FrameCmd_Identify
+* IDCmd_Identify
+* IPICmd_Send_Start
+* IRQTableCmd_Delete
+* IRQTableCmd_Set
+* KernelCmd_Cap_has_relations
+* KernelCmd_Clear_step
+* KernelCmd_Copy_existing
+* KernelCmd_Create_cap
+* KernelCmd_Delete_foreigns
+* KernelCmd_Delete_last
+* KernelCmd_Delete_step
+* KernelCmd_Domain_Id
+* KernelCmd_Get_arch_id
+* KernelCmd_Get_cap_owner
+* KernelCmd_Get_core_id
+* KernelCmd_Get_platform
+* KernelCmd_Has_descendants
+* KernelCmd_Identify_cap
+* KernelCmd_Identify_domains_cap
+* KernelCmd_Is_retypeable
+* KernelCmd_Lock_cap
+* KernelCmd_Nullify_cap
+* KernelCmd_Register
+* KernelCmd_Remote_relations
+* KernelCmd_Retype
+* KernelCmd_Revoke_mark_relations
+* KernelCmd_Revoke_mark_target
+* KernelCmd_Set_cap_owner
+* KernelCmd_Unlock_cap
+* MappingCmd_Destroy
+* MappingCmd_Modify
+* VNodeCmd_Identify
+* VNodeCmd_Map
+* VNodeCmd_Unmap
+
+### Invocations specific to ARM
+* DispatcherCmd_PerfMon (though this isn't even implemented...)
+* KCBCmd_Clone
+* KernelCmd_Spawn_core
+
+### Invocations specific to x86_64
+Many are VM-related.
+* DispatcherCmd_SetupGuest
+* DispatcherCmd_Vmclear
+* DispatcherCmd_Vmptrld
+* DispatcherCmd_Vmread
+* DispatcherCmd_Vmwrite
+* IOCmd_Inb
+* IOCmd_Ind
+* IOCmd_Inw
+* IOCmd_Outb
+* IOCmd_Outd
+* IOCmd_Outw
+* IPICmd_Send_Init
+* IRQDestCmd_Connect
+* IRQDestCmd_GetCpu
+* IRQDestCmd_GetVector
+* IRQSrcCmd_GetVecEnd
+* IRQSrcCmd_GetVecStart
+* IRQTableCmd_Alloc
+* IRQTableCmd_AllocDestCap
+* KernelCmd_Add_kcb
+* KernelCmd_GetGlobalPhys
+* KernelCmd_IPI_Delete
+* KernelCmd_IPI_Register
+* KernelCmd_Remove_kcb
+* KernelCmd_Setup_trace
+* KernelCmd_Suspend_kcb_sched
+* KernelCmd_Sync_timer
+* NotifyCmd_Send
+* PerfmonCmd_Activate
+* PerfmonCmd_Deactivate
+* PerfmonCmd_Write
+* RAMCmd_Identify
