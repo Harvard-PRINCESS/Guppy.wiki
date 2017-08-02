@@ -5,6 +5,10 @@ The Barrelfish system call layer is extensively architecture-dependent but share
   * include/arch/---/barrelfish/invocations_arch.h for specific ones (overriding the generic one in some cases)
     * generic invocations.h typically depends on invocations_arch.h via cap_invoke calls: the invocation itself is a system call and is therefore necessarily architecture-specific
 * exception handling: first instructions post-trap; saves registers and branches to architecture-specific sys_syscall.
+  * kernel/arch/armv7/exceptions.S (which goes to sys_syscall via global object table, which I don't understand)
+  * kernel/arch/armv8/exceptions.S
+  * kernel/arch/x86_64/entry.S
+  * kernel/arch/x86_32/entry.S
 * sys_syscall: some setup (e.g. set dispatcher disabled bit), then switch to the appropriate handler by syscall number. argument marshaling for return.
 * most cases are invocations (SYSCALL_INVOKE): these are switched by a large function table to individual "handle_" functions (e.g. handle_dispatcher_setup) which usually pull arguments out of the trapframe to call the generic method (most of which have names prefixed by "sys_" and are found in kernel/syscall.c, though many invocations involving the kernel capability are instead found in kernel/monitor.c). some of these invocations are inherently architecture-dependent, e.g. ones dealing with page table cap invocations.
 
@@ -138,3 +142,23 @@ Many are VM-related.
 * PerfmonCmd_Deactivate
 * PerfmonCmd_Write
 * RAMCmd_Identify
+
+## System calls
+### Commonly supported
+* SYSCALL_DEBUG
+* SYSCALL_INVOKE
+* SYSCALL_NOP
+* SYSCALL_PRINT - depends via printf.c on architecture-dependent kputchar
+* SYSCALL_YIELD
+
+### Supported by ARM only
+* SYSCALL_ARMv7_CACHE_CLEAN
+* SYSCALL_ARMv7_CACHE_INVAL
+* SYSCALL_GETCHAR
+
+### Supported by x86_64 only
+* SYSCALL_GET_ABS_TIME
+* SYSCALL_REBOOT
+* SYSCALL_SUSPEND
+* SYSCALL_X86_FPU_TRAP_ON
+* SYSCALL_X86_RELOAD_LDT
