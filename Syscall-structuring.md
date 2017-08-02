@@ -16,6 +16,7 @@ For code synthesis: the common arch-dependent portions of the system call layer 
 # Listings
 For a per-architecture call listing look [here](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details).
 ## Generic system calls
+It's a good bet that these are the necessary/important ones. Look for the ones appearing in both ARM and x86.
 * sys_print
 * sys_yield
 * sys_suspend
