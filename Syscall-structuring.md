@@ -74,9 +74,23 @@ The ones that are actually implemented seem to be due to difference in argument 
 * invoke_get_global_paddr
 * invoke_idcap_identify
 * invoke_vnode_map
-* invoke_dispatcher_setup_guest (not implemented in ARMv7: presumably a compilation measure)
-* invoke_iocap_in (not implemented in ARMv7)
-* invoke_iocap_out (not implemented in ARMv7)
+
+### x86 messiness
+IRQ invocations are only supported by x86 CPU driver but were in the generic invocations.h file.
+* invoke_irqdest_connect
+* invoke_irqdest_get_cpu
+* invoke_irqdest_get_vector
+* invoke_irqsrc_get_vec_end
+* invoke_irqsrc_get_vec_start
+* invoke_irqtable_alloc_dest_cap
+* invoke_irqtable_alloc_vector
+* invoke_irqtable_delete
+* invoke_irqtable_set
+
+These exist in the ARMv7 invocations_arch.h file but are not implemented in ARM: presumably they were included as a compilation measure.
+* invoke_dispatcher_setup_guest
+* invoke_iocap_in
+* invoke_iocap_out
 
 ## Generic handlers
 It's a good bet that these are the necessary/important ones. Look to the ones supported by ARMv7, which I've labeled [ARM]. All but sys_trace_setup appear in x86_64.
