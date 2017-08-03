@@ -25,7 +25,7 @@ For code synthesis: the common arch-dependent portions of the system call layer 
 # Listings
 These look at ARM and x86_64 specifically. These lists are long and tedious but necessary to ferret out the core structure of Barrelfish. Don't pay so much attention to the ones that aren't common between the two architectures.
 
-These will eventually be divided up between subsystems...
+I've labeled some calls where the system call layer interacts with major machine-dependent subsystems. Ones marked "VM-involved" are routed by their machdep handlers to machdep pagetable code. Note that calls involved with VNode identification _do not_ invoke machine dependent code: they simply read information off the capability.
 
 For a per-architecture call listing look [here](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details).
 
@@ -50,7 +50,6 @@ For a per-architecture call listing look [here](https://github.com/Harvard-PRINC
 * SYSCALL_X86_RELOAD_LDT
 
 ## Barrelfish invocations
-Ones marked "VM-involved" are routed by their machdep handlers to machdep pagetable code.
 ### Generically available
 * invoke_cnode_copy
 * invoke_cnode_create
@@ -95,36 +94,38 @@ These exist in the ARMv7 invocations_arch.h file but are not implemented in ARM:
 * invoke_iocap_out
 
 ## Generic handlers
-It's a good bet that these are the necessary/important ones. Look to the ones supported by ARMv7, which I've labeled [ARM]. All but sys_trace_setup appear in x86_64.
+These are the ones called by both ARMv7 and x86_64. Some subset of these are the necessary/important ones. All but sys_trace_setup appear in x86_64.
+* sys_print
+* sys_yield
+* sys_monitor_handle_has_descendants
+* sys_dispatcher_dump_ptables - VM-involved
+* sys_dispatcher_dump_capabilities
+* sys_monitor_get_core_id
+* sys_handle_vnode_identify
+* sys_handle_frame_identify
+* sys_delete
+* sys_revoke
+* sys_get_state
+* sys_get_size_l1cnode
+* sys_idcap_identify
+* sys_handle_kcb_identify
+* sys_monitor_register
+* sys_monitor_domain_id
+* sys_monitor_nullify_cap
+* sys_cap_has_relations
+* sys_monitor_delete_foreigns
+* sys_monitor_revoke_mark_rels
 
-Ones marked "VM-involved" are routed by their machdep handlers to machdep pagetable code.
-* [ARM] sys_print
-* [ARM] sys_yield
+### x86_64 only
+This lists handlers found in the generic portion of the system call code that are only called by x86_64.
 * sys_suspend
-* [ARM] sys_monitor_handle_has_descendants
-* [ARM] sys_dispatcher_dump_ptables - VM-involved
-* [ARM] sys_dispatcher_dump_capabilities
-* [ARM] sys_monitor_get_core_id
 * sys_monitor_get_arch_id
-* [ARM] sys_handle_vnode_identify
-* [ARM] sys_handle_frame_identify
-* [ARM] sys_delete
-* [ARM] sys_revoke
-* [ARM] sys_get_state
-* [ARM] sys_get_size_l1cnode
-* sys_trace_setup (unused...)
-* [ARM] sys_idcap_identify
 * sys_kernel_add_kcb
 * sys_kernel_remove_kcb
 * sys_kernel_suspend_kcb_sched
-* [ARM] sys_handle_kcb_identify
 * sys_get_absolute_time
-* [ARM] sys_monitor_register
-* [ARM] sys_monitor_domain_id
-* [ARM] sys_monitor_nullify_cap
-* [ARM] sys_cap_has_relations
-* [ARM] sys_monitor_delete_foreigns
-* [ARM] sys_monitor_revoke_mark_rels
+
+sys_trace_setup is not used by either x86_64 or ARMv7.
 
 ## Capability invocations
 Ones marked "VM-involved" are routed by their machdep handlers to machdep pagetable code.
