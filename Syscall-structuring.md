@@ -128,8 +128,8 @@ This lists handlers found in the generic portion of the system call code that ar
 sys_trace_setup is not used by either x86_64 or ARMv7.
 
 ## Capability invocations
-Ones marked "VM-involved" are routed by their machdep handlers to machdep pagetable code.
 ### Common to both ARMv7 and x86_64
+These might be considered the core functionality of Barrelfish.
 * CNodeCmd_Copy
 * CNodeCmd_Create
 * CNodeCmd_Delete
