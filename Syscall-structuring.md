@@ -61,20 +61,20 @@ For a per-architecture call listing look [here](https://github.com/Harvard-PRINC
 * invoke_cnode_revoke
 * invoke_dispatcher
 * invoke_dispatcher_dump_capabilities
-* invoke_dispatcher_dump_ptables - VM-involved
+* invoke_dispatcher_dump_ptables - **VM-involved**
 * invoke_dispatcher_properties
 * invoke_frame_identify
 * invoke_kernel_get_core_id
-* invoke_mapping_modify_flags - VM-involved
+* invoke_mapping_modify_flags - **VM-involved**
 * invoke_vnode_identify
-* invoke_vnode_unmap - VM-involved
+* invoke_vnode_unmap - **VM-involved**
 
 ### Arch-specific but present in both ARMv7 and x86
 The ones that are actually implemented seem to be due to difference in argument count. (Their presence here doesn't immediately suggest that their handlers have architecture-specific implementations: in particular, invoke_cnode_retype seems to go directly to generic kernel/capabilities.c.)
 * invoke_cnode_retype
 * invoke_get_global_paddr
 * invoke_idcap_identify
-* invoke_vnode_map - VM-involved
+* invoke_vnode_map - **VM-involved**
 
 ### x86 messiness
 IRQ invocations are only supported by x86 CPU driver but were in the generic invocations.h file.
@@ -98,7 +98,7 @@ These are the ones called by both ARMv7 and x86_64. Some subset of these are the
 * sys_print
 * sys_yield
 * sys_monitor_handle_has_descendants
-* sys_dispatcher_dump_ptables - VM-involved
+* sys_dispatcher_dump_ptables - **VM-involved**
 * sys_dispatcher_dump_capabilities
 * sys_monitor_get_core_id
 * sys_handle_vnode_identify
@@ -140,7 +140,7 @@ These might be considered the core functionality of Barrelfish.
 * CNodeCmd_Retype
 * CNodeCmd_Revoke
 * DispatcherCmd_DumpCapabilities
-* DispatcherCmd_DumpPTables - VM-involved
+* DispatcherCmd_DumpPTables - **VM-involved**
 * DispatcherCmd_Properties
 * DispatcherCmd_Setup
 * FrameCmd_Identify
@@ -174,10 +174,10 @@ These might be considered the core functionality of Barrelfish.
 * KernelCmd_Set_cap_owner
 * KernelCmd_Unlock_cap
 * MappingCmd_Destroy - handler NYI on any architecture
-* MappingCmd_Modify - VM-involved
+* MappingCmd_Modify - **VM-involved**
 * VNodeCmd_Identify
-* VNodeCmd_Map - VM-involved
-* VNodeCmd_Unmap - VM-involved
+* VNodeCmd_Map - **VM-involved**
+* VNodeCmd_Unmap - **VM-involved**
 
 ### Peculiar to ARM
 * DispatcherCmd_PerfMon (though this isn't even implemented...)
