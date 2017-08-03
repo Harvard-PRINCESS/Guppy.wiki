@@ -20,7 +20,7 @@ The contents of the architecture-dependent portions are responsible primarily fo
 For code synthesis: the common arch-dependent portions of the system call layer are mostly responsible for routing arguments between the side facing generic user code (libbarrelfish invocations) and the side facing generic system code: for instance, the argument marshaling can be left up to the synthesizer to decide. The VM portion, unanchored from generic system code, otherwise has to agree with the memory management end of libbarrelfish.
 
 ## TODO
-* subsystem exegeses: debug, printf (kputchar), VM (paging.c)
+* subsystem exegeses: debug, printf (kputchar)
 
 # Listings
 These look at ARM and x86_64 specifically. These lists are long and tedious but necessary to ferret out the core structure of Barrelfish. Don't pay so much attention to the ones that aren't common between the two architectures.
@@ -50,6 +50,7 @@ For a per-architecture call listing look [here](https://github.com/Harvard-PRINC
 * SYSCALL_X86_RELOAD_LDT
 
 ## Barrelfish invocations
+Ones marked "VM-involved" are routed by their machdep handlers to machdep pagetable code.
 ### Generically available
 * invoke_cnode_copy
 * invoke_cnode_create
@@ -61,20 +62,20 @@ For a per-architecture call listing look [here](https://github.com/Harvard-PRINC
 * invoke_cnode_revoke
 * invoke_dispatcher
 * invoke_dispatcher_dump_capabilities
-* invoke_dispatcher_dump_ptables
+* invoke_dispatcher_dump_ptables - VM-involved
 * invoke_dispatcher_properties
 * invoke_frame_identify
 * invoke_kernel_get_core_id
-* invoke_mapping_modify_flags
+* invoke_mapping_modify_flags - VM-involved
 * invoke_vnode_identify
-* invoke_vnode_unmap
+* invoke_vnode_unmap - VM-involved
 
 ### Arch-specific but present in both ARMv7 and x86
 The ones that are actually implemented seem to be due to difference in argument count. (Their presence here doesn't immediately suggest that their handlers have architecture-specific implementations: in particular, invoke_cnode_retype seems to go directly to generic kernel/capabilities.c.)
 * invoke_cnode_retype
 * invoke_get_global_paddr
 * invoke_idcap_identify
-* invoke_vnode_map
+* invoke_vnode_map - VM-involved
 
 ### x86 messiness
 IRQ invocations are only supported by x86 CPU driver but were in the generic invocations.h file.
@@ -95,11 +96,13 @@ These exist in the ARMv7 invocations_arch.h file but are not implemented in ARM:
 
 ## Generic handlers
 It's a good bet that these are the necessary/important ones. Look to the ones supported by ARMv7, which I've labeled [ARM]. All but sys_trace_setup appear in x86_64.
+
+Ones marked "VM-involved" are routed by their machdep handlers to machdep pagetable code.
 * [ARM] sys_print
 * [ARM] sys_yield
 * sys_suspend
 * [ARM] sys_monitor_handle_has_descendants
-* [ARM] sys_dispatcher_dump_ptables
+* [ARM] sys_dispatcher_dump_ptables - VM-involved
 * [ARM] sys_dispatcher_dump_capabilities
 * [ARM] sys_monitor_get_core_id
 * sys_monitor_get_arch_id
@@ -124,6 +127,7 @@ It's a good bet that these are the necessary/important ones. Look to the ones su
 * [ARM] sys_monitor_revoke_mark_rels
 
 ## Capability invocations
+Ones marked "VM-involved" are routed by their machdep handlers to machdep pagetable code.
 ### Common to both ARMv7 and x86_64
 * CNodeCmd_Copy
 * CNodeCmd_Create
@@ -135,7 +139,7 @@ It's a good bet that these are the necessary/important ones. Look to the ones su
 * CNodeCmd_Retype
 * CNodeCmd_Revoke
 * DispatcherCmd_DumpCapabilities
-* DispatcherCmd_DumpPTables
+* DispatcherCmd_DumpPTables - VM-involved
 * DispatcherCmd_Properties
 * DispatcherCmd_Setup
 * FrameCmd_Identify
@@ -168,11 +172,11 @@ It's a good bet that these are the necessary/important ones. Look to the ones su
 * KernelCmd_Revoke_mark_target
 * KernelCmd_Set_cap_owner
 * KernelCmd_Unlock_cap
-* MappingCmd_Destroy
-* MappingCmd_Modify
+* MappingCmd_Destroy - handler NYI on any architecture
+* MappingCmd_Modify - VM-involved
 * VNodeCmd_Identify
-* VNodeCmd_Map
-* VNodeCmd_Unmap
+* VNodeCmd_Map - VM-involved
+* VNodeCmd_Unmap - VM-involved
 
 ### Peculiar to ARM
 * DispatcherCmd_PerfMon (though this isn't even implemented...)
