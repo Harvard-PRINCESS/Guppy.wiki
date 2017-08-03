@@ -1,7 +1,7 @@
 # Overview
 The kernel maps pages into page tables at the command of the user. Orders are received via capability invocations. This is a brief map of the kernel machdep page table handling interface.
 
-Page table handling in Barrelfish is very simple due to the multikernel structure: because each domain belongs to one core, and each core is running at most one domain at a time, page table mappings are only ever locally relevant. No complicated locking or TLB management has to be done when mappings are adjusted.
+Page table handling in Barrelfish is very simple due to the multikernel structure: because physical memory is explicitly managed with capabilities, page table mappings are only ever locally relevant. No complicated locking or TLB management has to be done when mappings are adjusted.
 
 Machine dependent page table handling code may be found:
 * in kernel/arch/armv7/paging.c for ARM
