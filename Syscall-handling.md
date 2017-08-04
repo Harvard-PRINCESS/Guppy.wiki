@@ -25,7 +25,8 @@ For code synthesis: the common arch-dependent portions of the system call layer 
 # Listings
 These look at ARM and x86_64 specifically. These lists are long and tedious but necessary to ferret out the core structure of Barrelfish. Don't pay so much attention to the ones that aren't common between the two architectures.
 
-I've labeled some calls where the system call layer interacts with major machine-dependent subsystems. Ones marked "VM-involved" are routed by their machdep handlers to machdep pagetable code. Note that calls involved with VNode identification _do not_ invoke machine dependent code: they simply read information off the capability.
+I've labeled some calls where the system call layer interacts with major machine-dependent subsystems:
+* **VM subsystem.** The virtual memory management interface exposed by the kernel consists of RAM, Frame, and VNode capability invocations. These allow domains to map memory in their page tables. Calls marked "VM-involved" are routed by their machdep handlers to machdep pagetable code. Note that calls involved with VNode identification actually don't invoke machine dependent code: they simply read information off the capability.
 
 For a per-architecture call listing look [here](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details).
 
