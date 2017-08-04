@@ -36,5 +36,6 @@ The pmap struct used by a given instantiation of libbarrelfish is jacked in with
 In both x86 and ARM, the pmap depends on the domain's "slot allocator" to obtain memory capabilities when it needs more memory. The slot allocator rests on a mass of data structures that provide some amount of storage during domain startup (slab allocator, for bookkeeping memory) and variously cache received memory capabilities for whatever reason (two-level slot allocator). Prising apart the tangled control flow leads the reader to the domain's "RAM allocator", which typically communicates with the memory server to obtain RAM caps when needed.
 
 ## TODO
-* elucidate slot allocator state post-initialization and typical control flow paths
 * fault routing to appropriate memory objects
+* RPC to the memory server
+* elucidate slot allocator state post-initialization and typical control flow paths---not critical for port, since this portion is machine-independent
