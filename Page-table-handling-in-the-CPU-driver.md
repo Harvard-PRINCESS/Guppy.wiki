@@ -14,6 +14,10 @@ There's generic page table handling code at kernel/paging_generic.c. It's respon
 * shared TLB flushing logic
 * looking up mappings in the mdb (mapping database)
 
+## TODO
+* TLB logic and interfaces
+
+# Machine dependency/interface
 Only four invocations have control flows leading to machine dependent page table handling code.
 * DispatcherCmd_DumpPTables - on paging_dump_tables via generic sys_dispatcher_dump_ptables
 * VNodeCmd_Map - on caps_copy_to_vnode via generic sys_map
@@ -24,6 +28,3 @@ MappingCmd_Modify does not pass through generic system code: in ARM, the machine
 * paging_dump_tables
 * caps_copy_to_vnode
 * do_unmap
-
-## TODO
-* TLB logic and interfaces
