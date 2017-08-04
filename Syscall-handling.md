@@ -20,6 +20,7 @@ The contents of the architecture-dependent portions are responsible primarily fo
 For code synthesis: the common arch-dependent portions of the system call layer are mostly responsible for routing arguments between the side facing generic user code (libbarrelfish invocations) and the side facing generic system code: for instance, the argument marshaling can be left up to the synthesizer to decide. The VM portion, unanchored from generic system code, otherwise has to agree with the memory management end of libbarrelfish.
 
 ## TODO
+* exception and trap routing
 * subsystem exegeses: debug, printf (kputchar)
 * map capability handling functions and their machine dependent portions
 
