@@ -21,6 +21,7 @@ For code synthesis: the common arch-dependent portions of the system call layer 
 
 ## TODO
 * subsystem exegeses: debug, printf (kputchar)
+* map capability handling functions and their machine dependent portions
 
 # Listings
 These look at ARM and x86_64 specifically. These lists are long and tedious but necessary to ferret out the core structure of Barrelfish. Don't pay so much attention to the ones that aren't common between the two architectures.
