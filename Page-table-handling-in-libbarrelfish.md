@@ -1,21 +1,28 @@
 # Overview
 Libbarrelfish is responsible for mediating most user interactions with virtual memory. A domain using libbarrelfish never need interact directly with VNode capabilities and invocations on them.
 
-Libbarrelfish's memory model is predicated on four objects:
+Libbarrelfish's memory model is predicated on four types of objects:
 * VSpace - the overall virtual address space, containing a Pmap and a linked list of VRegions, as well as "layout information" like the size of the space and the page granularity.
 * VRegion - contiguous blocks of virtual address space, which are cut out of memory objects (some base and size)
 * Memory Object - manages tracts of memory---catches page faults and gets pmap to allocate memory to deal with them
 * Pmap - keeps code and state that actually deals directly with the VNode caps
 
-The Pmap contains most of the machine-dependent functionality in the system.
+They're related like so:
+* A domain has exactly one vspace
+* A domain has exactly one pmap
+* The vspace may have many vregions
+* Each vregion is a window into exactly one memory object
+* Memory objects might be shared between many vregions, depending on the type
+
+The Pmap contains most of the machine-dependent functionality in the system. The other three objects and almost all of their management (excepting some VSpace initialization to do with the Pmap) are generic.
 
 # Pmap functions and MD interface
 This section summarizes the interface to the machine-dependent code, which has to do with pmap management.
 
-Libbarrelfish's memory model leaves most machine dependency behind a well-defined function interface. This is given in struct pmap_funcs. The function interface consists of:
+Libbarrelfish's memory model leaves most machine dependency behind a well-defined function interface. This interface is given in "struct pmap_funcs". The interface consists of the functions:
 * determine_addr - looks for a place to put a memory object, i.e. a free tract of virtual memory of given size
 * determine_addr_raw - takes size instead of memobj; in ARM, looks at the maintained vnode structure directly instead of considering the VRegion list
-* map - induces a mapping from a virtual address to a location in a frame
+* map - induces a mapping from a virtual address to a location in a frame. ultimately this uses vnode_map from capabilities.c, which calls to the machine-dependent invoke_vnode_map (TODO move this account elsewhere)
 * unmap - unmaps a tract of virtual memory
 * modify_flags - change flags on a given piece of VM
 * lookup - get a "base virtual address"---this isn't even implemented on ARM
@@ -28,7 +35,7 @@ In order to properly initialize pmaps and other memory management structures, th
 * pmap_current_init (include/arch/---/barrelfish/pmap_arch.h)
 * vspace_layout_init (defined in lib/barrelfish/vspace/arch/---/layout.c)
 
-The final constraint I've identified is that "struct pmap" needs to be the first member of the architecture-specific pmap structs, since this generic portion is accessed via pointer casting. The architecture-specific pmap struct definitions live in include/target/---/barrelfish/pmap_target.h.
+The final interfacial constraint I've identified is that "struct pmap" needs to be the first member of the architecture-specific pmap structs, since this generic portion is accessed via pointer casting. The architecture-specific pmap struct definitions live in include/target/---/barrelfish/pmap_target.h.
 
 The pmap struct used by a given instantiation of libbarrelfish is jacked in with include magic: different versions of include/arch/---/barrelfish/core_state_arch.h define struct vspace_state and struct core_state_arch differently.
 
