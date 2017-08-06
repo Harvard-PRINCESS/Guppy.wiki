@@ -5,6 +5,8 @@ A structural overview can be found [here](https://github.com/Harvard-PRINCESS/Gu
 # ARM:
 exceptions.S uses _stmda_ to store multiple registers, and pass the address to param _context_ (struct arch_registers_state_t) to sys_syscall()
 
+(note: stdma can only store into up to K(=9?) consecutive registers off of SP and is pure optimization. synthesis without RTL for stdma will require expanding this instruction to a standard RISC heap push/pop sequence)
+
 ## NYI syscall:
 * handle_dispatcher_perfmon
 * handle_mapping_destroy
