@@ -3,7 +3,7 @@ The Barrelfish system call layer is extensively architecture-dependent but share
 * invocations layer in libbarrelfish: this accepts arguments from the user and structures them (e.g. converting types or bitpacking) for the system call layer on the architecture in use.
     * include/barrelfish/invocations.h for generic ones
     * include/arch/---/barrelfish/invocations_arch.h for specific ones (overriding the generic one in some cases)
-      * generic invocations.h typically depends on invocations_arch.h via *cap_invoke* calls: the invocation itself is a system call and is therefore necessarily architecture-specific
+      * generic invocations.h typically depends on invocations_arch.h via *cap_invoke* calls: the invocation itself wraps a system call and is therefore necessarily architecture-specific
 * exception handling: first instructions post-trap; saves registers and branches to architecture-specific sys_syscall.
     * kernel/arch/armv7/exceptions.S (which goes to sys_syscall via global object table, which I don't understand)
     * kernel/arch/armv8/exceptions.S
