@@ -32,7 +32,7 @@ thread/dispatcher subsystems).
             [L989](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L989)
                 - for example, `handle_copy` ARM-MD system call is mapped to
                 `CNodeCmd_Copy` system call on the `ObjType_L1CNode` capability.
-            - the function `sys_sysall` on [L1287](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L1287) is the system call dispatch routine - it disables the current DCB, loads `syscall_args` from `arch_registers_state_t` argument, runs the system call, then re-enables the DCB.
+            - the function `sys_syscall` on [L1287](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/kernel/arch/armv7/syscall.c#L1287) is the system call dispatch routine - it disables the current DCB, loads `syscall_args` from `arch_registers_state_t` argument, runs the system call, then re-enables the DCB.
 - `arch_registers_state_t` - this is just an opaque reference for `registers_arm` - see [registers_arch.h#L94](https://github.com/Harvard-PRINCESS/Guppy/blob/dev/include/arch/arm/barrelfish_kpi/registers_arch.h#L94)
 
 - `struct dispatcher_shared_arm` is the MD ARM kernel/user shared dispatcher struct - this is the scheduling unit of an ARM thread's domain of execution, and contains the `registers_arm` instances that are used to load/save the trapframe on a context switch.
