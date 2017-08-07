@@ -12,9 +12,9 @@ They're related like so:
 * A domain has exactly one pmap
 * The vspace may have many vregions
 * Each vregion is a window into exactly one memory object
-* Memory objects might be shared between many vregions, depending on the type
+* Memory objects might be shared between many vregions, depending on the type of memory object
 
-The Pmap contains most of the machine-dependent functionality in the system. The other three objects and almost all of their management (excepting some VSpace initialization to do with the Pmap) are generic.
+The Pmap contains most of the machine-dependent functionality in the userland memory-handling system. The other three objects and almost all of their management (excepting some VSpace initialization to do with the Pmap) are generic.
 
 # Pmap functions and MD interface
 This section summarizes the interface to the machine-dependent code, which has to do with pmap management.
