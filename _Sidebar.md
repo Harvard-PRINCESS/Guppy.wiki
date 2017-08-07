@@ -27,7 +27,9 @@
 * [Inventory MD code in Barrelfish (ARM) for lib: spawndomain](https://github.com/Harvard-PRINCESS/Guppy/wiki/Inventory-MD-code-in-Barrelfish-(ARM)-for-lib:-spawndomain)
 * [ARM Trapframe walkthrough](https://github.com/Harvard-PRINCESS/Guppy/wiki/ARM-Trapframe-walkthrough-documentation)
 * [Syscall details](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-details)
-* [Syscall structuring](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-structuring)
+* [Syscall structuring](https://github.com/Harvard-PRINCESS/Guppy/wiki/Syscall-handling)
+* [Page table handling in libbarrelfish](https://github.com/Harvard-PRINCESS/Guppy/wiki/Page-table-handling-in-libbarrelfish)
+* [Page table handling in the CPU driver](https://github.com/Harvard-PRINCESS/Guppy/wiki/Page-table-handling-in-the-CPU-driver)
 
 
 ## DSLs
