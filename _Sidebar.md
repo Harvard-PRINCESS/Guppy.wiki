@@ -32,7 +32,7 @@
 * [Page table handling in the CPU driver](https://github.com/Harvard-PRINCESS/Guppy/wiki/Page-table-handling-in-the-CPU-driver)
 
 ## Porting
-* [Notes on MIPS/Sys161 port](https://github.com/Harvard-PRINCESS/Guppy/wiki/BarrelfishOS-Porting-Guide:-MIPS-Sys161)
+* [Notes on MIPS/sys161 port](https://github.com/Harvard-PRINCESS/Guppy/wiki/BarrelfishOS-Porting-Guide:-MIPS-System-161)
 
 ## DSLs
 * [Barrelfish DSL Summaries](https://github.com/Harvard-PRINCESS/Guppy/wiki/Barrelfish-DSL-Summaries)
