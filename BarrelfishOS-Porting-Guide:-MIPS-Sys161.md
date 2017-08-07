@@ -1,6 +1,16 @@
 @penlu let's take notes here
 
 Branch: [port-mips-sys161](https://github.com/Harvard-PRINCESS/Guppy/tree/port-mips-sys161) (based on jhu-mini-boot)
+Master Ticket: https://github.com/Harvard-PRINCESS/Guppy/issues/99
+
+# Project Tasks
+
+* create docker image for running sys161
+* read OS161 build/config process, to steal the image creation procedure
+* read sys161, for familiarity w/ simulator, devices, and image load process
+* stub code for MIPS port (arch directories in kernel, include, lib/barrelfish)
+* make tools for building sys161 images (multiboot? elf?)
+* make Hakefile + menu.lst for new machine/platform
 
 # Reading
 
