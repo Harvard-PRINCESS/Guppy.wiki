@@ -1,7 +1,7 @@
-@penlu let's take notes here
+# Porting notes: MIPS/sys161
 
-Branch: [port-mips-sys161](https://github.com/Harvard-PRINCESS/Guppy/tree/port-mips-sys161) (based on jhu-mini-boot)
-Master Ticket: https://github.com/Harvard-PRINCESS/Guppy/issues/99
+* **Branch**: [port-mips-sys161](https://github.com/Harvard-PRINCESS/Guppy/tree/port-mips-sys161) (based on jhu-mini-boot)
+* **Master Ticket**: https://github.com/Harvard-PRINCESS/Guppy/issues/99
 
 # Project Tasks
 
