@@ -21,7 +21,9 @@ $ sudo apt-get install build-essential bison flex cmake qemu-system-x86 qemu-sys
 
 $ cabal install bytestring-trie
 
-$ stack install ghc-mtl ghc-paths
+$ stack install ghc-mtl ghc-paths haskell-src-exts 
+
+$ cabal install ghc-mtl ghc-paths haskell-src-exts 
 
 # create the required makefile:
 $ ../hake/hake.sh -s ../ -a x86_64
